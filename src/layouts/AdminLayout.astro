@@ -163,7 +163,7 @@ const finalTitle = formatPageTitle(title);
 
           // Restricción de rutas protegidas para OPERADOR
           const isOperator = userRol === 'OPERADOR' || userRol === 'VENDEDOR';
-          const restrictedForOperator = ['/admin/metricas', '/admin/configuracion', '/admin/usuarios', '/admin/interfaz-web'];
+          const restrictedForOperator = ['/admin/metricas', '/admin/configuracion', '/admin/usuarios', '/admin/interfaz-web', '/admin/cupones'];
           if (isOperator && restrictedForOperator.some((p) => window.location.pathname.startsWith(p))) {
             window.location.replace('/admin/pedidos');
             return;
