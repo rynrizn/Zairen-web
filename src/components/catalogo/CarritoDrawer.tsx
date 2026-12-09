@@ -104,16 +104,23 @@ export function CarritoDrawer() {
 
     setCouponLoading(true);
     setCouponError(null);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000);
+
     try {
       const res = await fetch('/api/cupones/validar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({ codigo: code }),
       });
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok || !data.valid) {
-        const msg = data.message || 'El código de cupón no es válido.';
+        const msg =
+          res.status === 504 || data?.error === 'TIMEOUT'
+            ? 'Intentar de nuevo'
+            : data.message || 'El código de cupón no es válido.';
         setCouponError(msg);
         setAppliedCoupon(null);
         toast.error(msg);
@@ -128,11 +135,15 @@ export function CarritoDrawer() {
       setCouponInput(data.codigo);
       setCouponError(null);
       toast.success(`Cupón ${data.codigo} aplicado (-${data.porcentaje_descuento}%).`);
-    } catch {
-      const msg = 'No se pudo verificar el cupón. Intenta nuevamente.';
+    } catch (err: any) {
+      const msg =
+        err?.name === 'AbortError'
+          ? 'Intentar de nuevo'
+          : 'No se pudo verificar el cupón. Intenta nuevamente.';
       setCouponError(msg);
       toast.error(msg);
     } finally {
+      clearTimeout(timeoutId);
       setCouponLoading(false);
     }
   };
@@ -467,7 +478,7 @@ export function CarritoDrawer() {
                     }
                   }}
                   disabled={!hasCoupon || couponLoading || Boolean(appliedCoupon)}
-                  placeholder={hasCoupon ? 'Ej: ZRN20-K7M4' : 'Marca el check para activar'}
+                  placeholder={hasCoupon ? 'Ej: ZRNXX-XXXX' : 'Marca el check para activar'}
                   maxLength={40}
                   aria-label="Código de cupón"
                   className={`flex-1 px-2.5 py-2 text-xs font-mono uppercase rounded-none border focus:outline-none transition-colors ${
@@ -508,7 +519,12 @@ export function CarritoDrawer() {
                     <Check className="w-3.5 h-3.5" />
                     Cupón <strong>{appliedCoupon.codigo}</strong> (-{appliedCoupon.porcentaje}%)
                   </span>
-                  <span>Válido hasta 31/12/2026</span>
+                  <span>
+                    Válido hasta{' '}
+                    {appliedCoupon.fechaExpiracion
+                      ? new Date(appliedCoupon.fechaExpiracion).toLocaleDateString('es-BO')
+                      : '31/12/2026'}
+                  </span>
                 </div>
               )}
 

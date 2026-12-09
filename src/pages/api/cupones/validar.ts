@@ -55,9 +55,31 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const db = getServiceSupabase();
-    const { data, error } = await db.rpc('validar_cupon_publico', {
+    const rpcPromise = db.rpc('validar_cupon_publico', {
       p_codigo: codigo,
     });
+
+    const timeoutToken = Symbol('timeout');
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeoutPromise = new Promise<typeof timeoutToken>((resolve) => {
+      timer = setTimeout(() => resolve(timeoutToken), 2800);
+    });
+
+    const raceResult = await Promise.race([rpcPromise, timeoutPromise]);
+    if (timer) clearTimeout(timer);
+
+    if (raceResult === timeoutToken) {
+      return new Response(
+        JSON.stringify({
+          valid: false,
+          error: 'TIMEOUT',
+          message: 'Intentar de nuevo',
+        }),
+        { status: 504, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const { data, error } = raceResult;
 
     if (error) {
       console.error('[Validar Cupón] Error RPC:', error);
