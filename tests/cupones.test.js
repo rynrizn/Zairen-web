@@ -4,6 +4,7 @@ import {
   calcularDescuentoCupon,
   esCodigoCuponFormatoValido,
   fechaFinDiaBoliviaIso,
+  fechaInicioDiaBoliviaIso,
   generarCodigoCuponAleatorio,
   normalizarCodigoCupon,
 } from '../src/lib/cupones.ts';
@@ -51,12 +52,16 @@ test('normalizarCodigoCupon y esCodigoCuponFormatoValido limpian y validan corre
   assert.equal(esCodigoCuponFormatoValido('ZRN$20'), false);
 });
 
-test('generarCodigoCuponAleatorio genera códigos válidos con el prefijo esperado', () => {
-  const code = generarCodigoCuponAleatorio('zrn10', 5);
-  assert.match(code, /^ZRN10-[A-HJ-NP-Z2-9]{5}$/);
-  assert.equal(esCodigoCuponFormatoValido(code), true);
+test('generarCodigoCuponAleatorio mantiene el prefijo común con sufijos distintos', () => {
+  const code1 = generarCodigoCuponAleatorio('zrn10', 5);
+  const code2 = generarCodigoCuponAleatorio('zrn10', 5);
+  assert.match(code1, /^ZRN10-[A-HJ-NP-Z2-9]{5}$/);
+  assert.match(code2, /^ZRN10-[A-HJ-NP-Z2-9]{5}$/);
+  assert.notEqual(code1, code2);
+  assert.equal(esCodigoCuponFormatoValido(code1), true);
 });
 
-test('fechaFinDiaBoliviaIso normaliza fechas YYYY-MM-DD a fin de día -04:00', () => {
+test('fechaInicioDiaBoliviaIso y fechaFinDiaBoliviaIso normalizan fechas YYYY-MM-DD a -04:00', () => {
+  assert.equal(fechaInicioDiaBoliviaIso('2026-12-09'), '2026-12-09T00:00:00-04:00');
   assert.equal(fechaFinDiaBoliviaIso('2026-12-31'), '2026-12-31T23:59:59-04:00');
 });

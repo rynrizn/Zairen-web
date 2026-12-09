@@ -92,6 +92,17 @@ export function generarCodigoCuponAleatorio(
 }
 
 /**
+ * Convierte una fecha YYYY-MM-DD al inicio del día en zona horaria Bolivia (-04:00).
+ */
+export function fechaInicioDiaBoliviaIso(dateStr: string): string {
+  const clean = String(dateStr || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+    return `${clean}T00:00:00-04:00`;
+  }
+  return new Date().toISOString();
+}
+
+/**
  * Convierte una fecha YYYY-MM-DD al final del día en zona horaria Bolivia (-04:00).
  */
 export function fechaFinDiaBoliviaIso(dateStr: string): string {

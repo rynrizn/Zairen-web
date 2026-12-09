@@ -5,6 +5,7 @@ import { getServerSupabase, getServiceSupabase } from '../../../lib/supabase';
 import {
   esCodigoCuponFormatoValido,
   fechaFinDiaBoliviaIso,
+  fechaInicioDiaBoliviaIso,
   generarCodigoCuponAleatorio,
   normalizarCodigoCupon,
 } from '../../../lib/cupones';
@@ -51,7 +52,11 @@ async function requireAdmin(request: Request): Promise<AdminAuthResult | AdminAu
     };
   }
 
-  const db = getServiceSupabase();
+  // Si SUPABASE_SERVICE_ROLE_KEY no está configurada (ej. Cloudflare Pages sin esa var),
+  // usar userClient con el JWT del administrador para respetar la política RLS admin_cupon_all
+  // sin caer en el cliente anon.
+  const hasServiceKey = Boolean(import.meta.env.SUPABASE_SERVICE_ROLE_KEY);
+  const db = hasServiceKey ? getServiceSupabase() : userClient;
   const { data: profile, error: profileErr } = await db
     .from('perfil')
     .select('rol, activo')
@@ -77,16 +82,28 @@ export const GET: APIRoute = async ({ request }) => {
     const auth = await requireAdmin(request);
     if (!auth.ok) return auth.response;
 
-    const { data, error } = await auth.db
-      .from('cupon')
-      .select('*')
-      .order('created_at', { ascending: false });
+    const [cuponesRes, pedidosRes] = await Promise.all([
+      auth.db.from('cupon').select('*').order('created_at', { ascending: false }),
+      auth.db
+        .from('pedido')
+        .select('id, numero_orden, cliente_nombre, cupon_id, cupon_codigo, subtotal, descuento, total, estado, created_at')
+        .or('cupon_id.not.is.null,cupon_codigo.not.is.null')
+        .order('created_at', { ascending: false })
+        .limit(200),
+    ]);
 
-    if (error) {
-      return jsonResponse({ success: false, error: error.message }, 500);
+    if (cuponesRes.error) {
+      return jsonResponse({ success: false, error: cuponesRes.error.message }, 500);
     }
 
-    return jsonResponse({ success: true, cupones: data || [] }, 200);
+    return jsonResponse(
+      {
+        success: true,
+        cupones: cuponesRes.data || [],
+        usosHistorial: pedidosRes.error ? [] : pedidosRes.data || [],
+      },
+      200
+    );
   } catch (err: any) {
     return jsonResponse(
       { success: false, error: err?.message || 'Error al cargar cupones' },
@@ -247,17 +264,48 @@ export const PATCH: APIRoute = async ({ request }) => {
     if (!auth.ok) return auth.response;
 
     const body = await request.json().catch(() => ({}));
-    const { id, activo, fechaExpiracion, usosMaximos } = body;
+    const { id, activo, fechaInicio, fechaExpiracion, usosMaximos, nota } = body;
 
     if (!id || typeof id !== 'string') {
       return jsonResponse({ success: false, error: 'ID de cupón requerido.' }, 400);
     }
 
+    const { data: currentRow, error: curErr } = await auth.db
+      .from('cupon')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (curErr || !currentRow) {
+      return jsonResponse({ success: false, error: 'Cupón no encontrado.' }, 404);
+    }
+
     const updates: Record<string, any> = {};
     if (typeof activo === 'boolean') updates.activo = activo;
-    if (typeof fechaExpiracion === 'string' && fechaExpiracion.trim()) {
-      updates.fecha_expiracion = fechaFinDiaBoliviaIso(fechaExpiracion);
+
+    const nextInicio =
+      typeof fechaInicio === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(fechaInicio.trim())
+        ? fechaInicioDiaBoliviaIso(fechaInicio)
+        : currentRow.fecha_inicio;
+    const nextExp =
+      typeof fechaExpiracion === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(fechaExpiracion.trim())
+        ? fechaFinDiaBoliviaIso(fechaExpiracion)
+        : currentRow.fecha_expiracion;
+
+    if (new Date(nextExp).getTime() < new Date(nextInicio).getTime()) {
+      return jsonResponse(
+        { success: false, error: 'La fecha de expiración no puede ser anterior a la fecha de inicio.' },
+        400
+      );
     }
+
+    if (typeof fechaInicio === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(fechaInicio.trim())) {
+      updates.fecha_inicio = nextInicio;
+    }
+    if (typeof fechaExpiracion === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(fechaExpiracion.trim())) {
+      updates.fecha_expiracion = nextExp;
+    }
+
     if (usosMaximos === null) {
       updates.usos_maximos = null;
     } else if (usosMaximos !== undefined) {
@@ -265,7 +313,20 @@ export const PATCH: APIRoute = async ({ request }) => {
       if (!Number.isFinite(parsed) || parsed < 1) {
         return jsonResponse({ success: false, error: 'usosMaximos inválido.' }, 400);
       }
+      if (parsed < (currentRow.usos_actuales || 0)) {
+        return jsonResponse(
+          {
+            success: false,
+            error: `El límite no puede ser menor a los usos actuales (${currentRow.usos_actuales}).`,
+          },
+          400
+        );
+      }
       updates.usos_maximos = parsed;
+    }
+
+    if (nota !== undefined) {
+      updates.nota = typeof nota === 'string' && nota.trim() ? nota.trim() : null;
     }
 
     if (Object.keys(updates).length === 0) {
@@ -317,29 +378,20 @@ export const DELETE: APIRoute = async ({ request }) => {
       return jsonResponse({ success: false, error: 'Cupón no encontrado.' }, 404);
     }
 
-    const { count: pedidosCount } = await auth.db
-      .from('pedido')
-      .select('id', { count: 'exact', head: true })
-      .eq('cupon_id', id);
-
-    if ((cuponRow.usos_actuales || 0) > 0 || (pedidosCount || 0) > 0) {
-      return jsonResponse(
-        {
-          success: false,
-          error: 'CUPON_EN_USO',
-          message: `El cupón "${cuponRow.codigo}" ya tiene usos registrados. Desactívalo en lugar de eliminarlo para preservar el historial.`,
-        },
-        409
-      );
-    }
-
+    const hadUses = (cuponRow.usos_actuales || 0) > 0;
     const { error: delErr } = await auth.db.from('cupon').delete().eq('id', id);
     if (delErr) {
       return jsonResponse({ success: false, error: delErr.message }, 500);
     }
 
     return jsonResponse(
-      { success: true, message: `Cupón "${cuponRow.codigo}" eliminado correctamente.` },
+      {
+        success: true,
+        hadUses,
+        message: hadUses
+          ? `Cupón "${cuponRow.codigo}" eliminado (los pedidos anteriores mantienen su registro histórico).`
+          : `Cupón "${cuponRow.codigo}" eliminado correctamente.`,
+      },
       200
     );
   } catch (err: any) {
