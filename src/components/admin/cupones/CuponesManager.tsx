@@ -1,11 +1,14 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '../../../lib/supabase';
 import type { Cupon } from '../../../types/database';
 import {
   CUPON_PORCENTAJES_PRESET,
   DEFAULT_CUPON_EXPIRACION_DATE,
+  generarCodigoCuponAleatorio,
 } from '../../../lib/cupones';
+import { ModalPortal } from '../../ui/ModalPortal';
+import { useBodyScrollLock } from '../../../hooks/useBodyScrollLock';
 import {
   Ticket,
   Plus,
@@ -16,11 +19,32 @@ import {
   Search,
   Sparkles,
   RefreshCw,
+  Pencil,
+  Calendar,
+  History,
+  Dices,
+  X,
+  AlertCircle,
 } from 'lucide-react';
 
 type EstadoCupon = 'DISPONIBLE' | 'AGOTADO' | 'EXPIRADO' | 'INACTIVO';
+type FiltroEstado = 'TODOS' | 'DISPONIBLE' | 'USADOS' | 'AGOTADO' | 'EXPIRADO' | 'INACTIVO';
 type ModoCreacion = 'lote' | 'individual';
 type TipoUso = 'unico' | 'multiple' | 'ilimitado';
+type VistaAdmin = 'cupones' | 'historial';
+
+interface UsoHistorialItem {
+  id: string;
+  numero_orden: number | null;
+  cliente_nombre: string | null;
+  cupon_id: string | null;
+  cupon_codigo: string | null;
+  subtotal: number;
+  descuento: number;
+  total: number;
+  estado: string;
+  created_at: string;
+}
 
 function getEstadoCupon(cupon: Cupon): EstadoCupon {
   if (!cupon.activo) return 'INACTIVO';
@@ -43,10 +67,45 @@ function formatFechaCorta(iso: string): string {
   }
 }
 
+function formatFechaHora(iso: string): string {
+  try {
+    return new Date(iso).toLocaleString('es-BO', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return iso.slice(0, 16);
+  }
+}
+
+function isoToBoliviaDateInput(iso?: string | null, fallback = DEFAULT_CUPON_EXPIRACION_DATE): string {
+  if (!iso) return fallback;
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return fallback;
+    // Ajustar a UTC-4 (Bolivia) para extraer YYYY-MM-DD exacto
+    const boliviaMs = d.getTime() - 4 * 60 * 60 * 1000;
+    return new Date(boliviaMs).toISOString().slice(0, 10);
+  } catch {
+    return fallback;
+  }
+}
+
+function addDaysFromTodayBolivia(days: number): string {
+  const nowBoliviaMs = Date.now() - 4 * 60 * 60 * 1000 + days * 24 * 60 * 60 * 1000;
+  return new Date(nowBoliviaMs).toISOString().slice(0, 10);
+}
+
 export function CuponesManager() {
   const [cupones, setCupones] = useState<Cupon[]>([]);
+  const [usosHistorial, setUsosHistorial] = useState<UsoHistorialItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [creating, setCreating] = useState<boolean>(false);
+  const [vista, setVista] = useState<VistaAdmin>('cupones');
 
   // Formulario de generación
   const [modo, setModo] = useState<ModoCreacion>('lote');
@@ -54,7 +113,9 @@ export function CuponesManager() {
   const [cantidad, setCantidad] = useState<number>(6);
   const [prefijo, setPrefijo] = useState<string>('ZRN10');
   const [prefijoEditado, setPrefijoEditado] = useState<boolean>(false);
-  const [codigoManual, setCodigoManual] = useState<string>('');
+  const [codigoIndividual, setCodigoIndividual] = useState<string>(() =>
+    generarCodigoCuponAleatorio('ZRN10', 5)
+  );
   const [fechaExpiracion, setFechaExpiracion] = useState<string>(DEFAULT_CUPON_EXPIRACION_DATE);
   const [tipoUso, setTipoUso] = useState<TipoUso>('unico');
   const [usosMultiples, setUsosMultiples] = useState<number>(5);
@@ -66,18 +127,31 @@ export function CuponesManager() {
 
   // Filtros de tabla
   const [search, setSearch] = useState<string>('');
-  const [estadoFiltro, setEstadoFiltro] = useState<'TODOS' | EstadoCupon>('TODOS');
+  const [estadoFiltro, setEstadoFiltro] = useState<FiltroEstado>('TODOS');
   const [porcentajeFiltro, setPorcentajeFiltro] = useState<number | 'TODOS'>('TODOS');
+
+  // Modal edición de duración y límites
+  const [editingCupon, setEditingCupon] = useState<Cupon | null>(null);
+  const [editFechaInicio, setEditFechaInicio] = useState<string>('');
+  const [editFechaExp, setEditFechaExp] = useState<string>(DEFAULT_CUPON_EXPIRACION_DATE);
+  const [editTipoUso, setEditTipoUso] = useState<TipoUso>('unico');
+  const [editUsosMax, setEditUsosMax] = useState<number>(1);
+  const [editActivo, setEditActivo] = useState<boolean>(true);
+  const [editNota, setEditNota] = useState<string>('');
+  const [savingEdit, setSavingEdit] = useState<boolean>(false);
+
+  useBodyScrollLock(Boolean(editingCupon));
 
   const getToken = async (): Promise<string> => {
     const { data } = await supabase.auth.getSession();
     return data?.session?.access_token || '';
   };
 
-  const loadCupones = async () => {
+  const loadCupones = useCallback(async (explicitToken?: string) => {
     setLoading(true);
+    setLoadError(null);
     try {
-      const token = await getToken();
+      const token = explicitToken || (await getToken());
       if (!token) {
         setLoading(false);
         return;
@@ -87,26 +161,61 @@ export function CuponesManager() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) {
-        toast.error(data.error || 'No se pudieron cargar los cupones.');
+        const msg = data.error || 'No se pudieron cargar los cupones.';
+        setLoadError(msg);
+        toast.error(msg);
         return;
       }
       setCupones(data.cupones || []);
+      setUsosHistorial(data.usosHistorial || []);
     } catch (err) {
       console.error('Error cargando cupones:', err);
-      toast.error('Error de red al consultar cupones.');
+      const msg = 'Error de red al consultar cupones.';
+      setLoadError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadCupones();
-  }, []);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.access_token) {
+        loadCupones(session.access_token);
+      }
+    });
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [loadCupones]);
 
   const handleSelectPorcentaje = (pct: number) => {
     setPorcentaje(pct);
+    const nextPrefix = prefijoEditado ? prefijo : `ZRN${pct}`;
     if (!prefijoEditado) {
-      setPrefijo(`ZRN${pct}`);
+      setPrefijo(nextPrefix);
+    }
+    if (modo === 'individual') {
+      setCodigoIndividual(generarCodigoCuponAleatorio(nextPrefix, 5));
+    }
+  };
+
+  const handleChangePrefijo = (val: string) => {
+    const upper = val.toUpperCase();
+    setPrefijoEditado(true);
+    setPrefijo(upper);
+    if (modo === 'individual') {
+      setCodigoIndividual(generarCodigoCuponAleatorio(upper || `ZRN${porcentaje}`, 5));
+    }
+  };
+
+  const handleSwitchModo = (nextModo: ModoCreacion) => {
+    setModo(nextModo);
+    if (nextModo === 'individual') {
+      setCodigoIndividual(generarCodigoCuponAleatorio(prefijo || `ZRN${porcentaje}`, 5));
     }
   };
 
@@ -148,7 +257,7 @@ export function CuponesManager() {
             }
           : {
               modo: 'individual',
-              codigo: codigoManual,
+              codigo: codigoIndividual,
               porcentaje,
               fechaExpiracion,
               usosMaximos,
@@ -174,7 +283,8 @@ export function CuponesManager() {
       setRecentGenerated(created);
       setCupones((prev) => [...created, ...prev]);
       if (modo === 'individual') {
-        setCodigoManual('');
+        // Prepara automáticamente el siguiente código con el mismo formato común pero sufijo distinto
+        setCodigoIndividual(generarCodigoCuponAleatorio(prefijo || `ZRN${porcentaje}`, 5));
       }
       toast.success(
         created.length === 1
@@ -186,6 +296,70 @@ export function CuponesManager() {
       toast.error('Error de conexión al generar cupones.');
     } finally {
       setCreating(false);
+    }
+  };
+
+  const openEditModal = (cupon: Cupon) => {
+    setEditingCupon(cupon);
+    setEditFechaInicio(isoToBoliviaDateInput(cupon.fecha_inicio, addDaysFromTodayBolivia(0)));
+    setEditFechaExp(isoToBoliviaDateInput(cupon.fecha_expiracion, DEFAULT_CUPON_EXPIRACION_DATE));
+    if (cupon.usos_maximos === null) {
+      setEditTipoUso('ilimitado');
+      setEditUsosMax(Math.max(1, cupon.usos_actuales || 1));
+    } else if (cupon.usos_maximos === 1) {
+      setEditTipoUso('unico');
+      setEditUsosMax(1);
+    } else {
+      setEditTipoUso('multiple');
+      setEditUsosMax(cupon.usos_maximos);
+    }
+    setEditActivo(cupon.activo);
+    setEditNota(cupon.nota || '');
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCupon || savingEdit) return;
+
+    const nextUsosMax =
+      editTipoUso === 'unico'
+        ? 1
+        : editTipoUso === 'ilimitado'
+        ? null
+        : Math.max(editingCupon.usos_actuales || 1, Math.floor(Number(editUsosMax) || 1));
+
+    setSavingEdit(true);
+    try {
+      const token = await getToken();
+      const res = await fetch('/api/admin/cupones', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          id: editingCupon.id,
+          activo: editActivo,
+          fechaInicio: editFechaInicio,
+          fechaExpiracion: editFechaExp,
+          usosMaximos: nextUsosMax,
+          nota: editNota,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        toast.error(data.error || 'No se pudo guardar los cambios del cupón.');
+        return;
+      }
+
+      setCupones((prev) => prev.map((c) => (c.id === editingCupon.id ? data.cupon : c)));
+      setEditingCupon(null);
+      toast.success(`Vigencia de ${data.cupon.codigo} actualizada.`);
+    } catch (err) {
+      console.error('Error guardando edición de cupón:', err);
+      toast.error('Error de red al guardar cambios.');
+    } finally {
+      setSavingEdit(false);
     }
   };
 
@@ -216,9 +390,15 @@ export function CuponesManager() {
   };
 
   const handleDelete = async (cupon: Cupon) => {
-    if (!confirm(`¿Eliminar el cupón "${cupon.codigo}"? Esta acción no se puede deshacer.`)) {
+    const confirmMsg =
+      cupon.usos_actuales > 0
+        ? `El cupón "${cupon.codigo}" ya fue usado ${cupon.usos_actuales} vez/veces. ¿Eliminarlo de los cupones registrados? (Los pedidos anteriores conservarán su historial de descuento.)`
+        : `¿Eliminar el cupón "${cupon.codigo}"? Esta acción no se puede deshacer.`;
+
+    if (!confirm(confirmMsg)) {
       return;
     }
+
     try {
       const token = await getToken();
       const res = await fetch('/api/admin/cupones', {
@@ -245,26 +425,31 @@ export function CuponesManager() {
 
   const stats = useMemo(() => {
     let disponibles = 0;
+    let usados = 0;
     let agotados = 0;
-    let inactivosOExpirados = 0;
     let totalUsos = 0;
 
     for (const c of cupones) {
-      totalUsos += c.usos_actuales || 0;
+      const usos = c.usos_actuales || 0;
+      totalUsos += usos;
+      if (usos > 0) usados++;
       const st = getEstadoCupon(c);
       if (st === 'DISPONIBLE') disponibles++;
       else if (st === 'AGOTADO') agotados++;
-      else inactivosOExpirados++;
     }
 
-    return { disponibles, agotados, inactivosOExpirados, totalUsos };
+    return { disponibles, usados, agotados, totalUsos };
   }, [cupones]);
 
   const filteredCupones = useMemo(() => {
     const q = search.trim().toLowerCase();
     return cupones.filter((c) => {
       const st = getEstadoCupon(c);
-      if (estadoFiltro !== 'TODOS' && st !== estadoFiltro) return false;
+      if (estadoFiltro === 'USADOS') {
+        if ((c.usos_actuales || 0) <= 0) return false;
+      } else if (estadoFiltro !== 'TODOS' && st !== estadoFiltro) {
+        return false;
+      }
       if (porcentajeFiltro !== 'TODOS' && c.porcentaje_descuento !== porcentajeFiltro) {
         return false;
       }
@@ -277,6 +462,17 @@ export function CuponesManager() {
     });
   }, [cupones, search, estadoFiltro, porcentajeFiltro]);
 
+  const filteredHistorial = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return usosHistorial;
+    return usosHistorial.filter(
+      (u) =>
+        (u.cupon_codigo || '').toLowerCase().includes(q) ||
+        (u.cliente_nombre || '').toLowerCase().includes(q) ||
+        String(u.numero_orden || '').includes(q)
+    );
+  }, [usosHistorial, search]);
+
   return (
     <div className="flex flex-col gap-6">
       {/* Cabecera */}
@@ -285,20 +481,20 @@ export function CuponesManager() {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 bg-[#dc143c]" />
             <span className="font-mono text-[11px] uppercase tracking-widest text-[#ffb3b3]">
-              PROMOCIONES & DESCUENTOS // TEMPORAL 2026
+              PROMOCIONES & DESCUENTOS // CONTROL TOTAL
             </span>
           </div>
           <h1 className="font-headline text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1">
             Gestión de Cupones
           </h1>
           <p className="font-body text-xs text-[#8F8F8C] mt-1">
-            Genera lotes temporales (5%, 10%, 15%, 20%) válidos hasta el 31/12/2026 con redondeo al entero superior.
+            Genera códigos por lote o individuales con formato común, edita su duración y controla los cupones ya usados.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={loadCupones}
+          onClick={() => loadCupones()}
           disabled={loading}
           className="px-4 py-2.5 rounded-none bg-[#1c1b1b] hover:bg-[#201f1f] border border-white/[0.08] text-xs font-mono uppercase tracking-wider text-white flex items-center gap-2 cursor-pointer self-start sm:self-auto"
         >
@@ -306,6 +502,23 @@ export function CuponesManager() {
           <span>Actualizar</span>
         </button>
       </div>
+
+      {/* Error de carga explícito */}
+      {loadError && (
+        <div className="p-4 bg-[#93000a]/20 border border-[#dc143c]/50 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#ffb4ab]">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-[#dc143c] shrink-0" />
+            <span>Error al cargar cupones: {loadError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => loadCupones()}
+            className="px-3 py-1.5 bg-[#dc143c] text-white font-bold uppercase cursor-pointer"
+          >
+            Reintentar
+          </button>
+        </div>
+      )}
 
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -319,18 +532,18 @@ export function CuponesManager() {
         </div>
         <div className="bg-[#141416] border border-[#201f1f] p-4 rounded-none">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
-            Agotados
+            Cupones Usados
           </span>
           <div className="font-price text-2xl font-bold text-amber-400 mt-1">
-            {stats.agotados}
+            {stats.usados}
           </div>
         </div>
         <div className="bg-[#141416] border border-[#201f1f] p-4 rounded-none">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
-            Expirados / Inactivos
+            Agotados (Límite)
           </span>
           <div className="font-price text-2xl font-bold text-[#8F8F8C] mt-1">
-            {stats.inactivosOExpirados}
+            {stats.agotados}
           </div>
         </div>
         <div className="bg-[#141416] border border-[#201f1f] p-4 rounded-none">
@@ -349,7 +562,7 @@ export function CuponesManager() {
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-4 h-4 text-[#dc143c]" />
             <h2 className="font-headline text-base font-bold uppercase tracking-wide text-white">
-              Generador Rápido de Cupones
+              Generador de Cupones
             </h2>
           </div>
 
@@ -357,7 +570,7 @@ export function CuponesManager() {
           <div className="flex border border-[#201f1f] bg-[#0A0A0A]">
             <button
               type="button"
-              onClick={() => setModo('lote')}
+              onClick={() => handleSwitchModo('lote')}
               className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider cursor-pointer transition-colors ${
                 modo === 'lote'
                   ? 'bg-[#dc143c] text-white font-bold'
@@ -368,14 +581,14 @@ export function CuponesManager() {
             </button>
             <button
               type="button"
-              onClick={() => setModo('individual')}
+              onClick={() => handleSwitchModo('individual')}
               className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider cursor-pointer transition-colors ${
                 modo === 'individual'
                   ? 'bg-[#dc143c] text-white font-bold'
                   : 'text-[#8F8F8C] hover:text-white'
               }`}
             >
-              Código Manual
+              Individual (Formato Común)
             </button>
           </div>
         </div>
@@ -407,14 +620,16 @@ export function CuponesManager() {
                   min={1}
                   max={100}
                   value={porcentaje}
-                  onChange={(e) => setPorcentaje(Math.min(100, Math.max(1, Number(e.target.value) || 1)))}
+                  onChange={(e) =>
+                    handleSelectPorcentaje(Math.min(100, Math.max(1, Number(e.target.value) || 1)))
+                  }
                   aria-label="Porcentaje personalizado"
                   className="w-16 px-2 py-2 text-xs font-mono text-center bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
                 />
               </div>
             </div>
 
-            {/* Cantidad (Lote) o Código (Manual) */}
+            {/* Cantidad + Prefijo (Lote) o Prefijo común + Sufijo único (Individual) */}
             {modo === 'lote' ? (
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1.5">
@@ -434,38 +649,65 @@ export function CuponesManager() {
                 </div>
                 <div className="space-y-1.5">
                   <label htmlFor="cupon-prefijo" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
-                    Prefijo
+                    Formato Base
                   </label>
                   <input
                     id="cupon-prefijo"
                     type="text"
                     maxLength={12}
                     value={prefijo}
-                    onChange={(e) => {
-                      setPrefijoEditado(true);
-                      setPrefijo(e.target.value.toUpperCase());
-                    }}
-                    placeholder="ZRN10"
+                    onChange={(e) => handleChangePrefijo(e.target.value)}
+                    placeholder="ZRNXX"
                     className="w-full px-3 py-2 text-xs font-mono uppercase bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
                   />
                 </div>
               </div>
             ) : (
-              <div className="space-y-1.5">
-                <label htmlFor="cupon-codigo-manual" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
-                  Código Personalizado
-                </label>
-                <input
-                  id="cupon-codigo-manual"
-                  type="text"
-                  required
-                  minLength={3}
-                  maxLength={40}
-                  value={codigoManual}
-                  onChange={(e) => setCodigoManual(e.target.value.toUpperCase())}
-                  placeholder="Ej: ZAIREN-DROP10"
-                  className="w-full px-3 py-2 text-xs font-mono uppercase bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
-                />
+              <div className="grid grid-cols-5 gap-2">
+                <div className="col-span-2 space-y-1.5">
+                  <label htmlFor="cupon-prefijo-ind" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+                    Formato
+                  </label>
+                  <input
+                    id="cupon-prefijo-ind"
+                    type="text"
+                    maxLength={12}
+                    value={prefijo}
+                    onChange={(e) => handleChangePrefijo(e.target.value)}
+                    placeholder="ZRNXX"
+                    className="w-full px-2.5 py-2 text-xs font-mono uppercase bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                  />
+                </div>
+                <div className="col-span-3 space-y-1.5">
+                  <label htmlFor="cupon-codigo-manual" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+                    Código Único
+                  </label>
+                  <div className="flex gap-1">
+                    <input
+                      id="cupon-codigo-manual"
+                      type="text"
+                      required
+                      minLength={3}
+                      maxLength={40}
+                      value={codigoIndividual}
+                      onChange={(e) => setCodigoIndividual(e.target.value.toUpperCase())}
+                      placeholder="Ej: ZRNXX-XXXXX"
+                      className="w-full px-2.5 py-2 text-xs font-mono uppercase bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCodigoIndividual(
+                          generarCodigoCuponAleatorio(prefijo || `ZRN${porcentaje}`, 5)
+                        )
+                      }
+                      title="Generar nuevo sufijo único manteniendo el formato común"
+                      className="px-2.5 py-2 bg-[#1c1b1b] hover:bg-[#dc143c] border border-[#201f1f] text-white cursor-pointer shrink-0"
+                    >
+                      <Dices className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -524,7 +766,7 @@ export function CuponesManager() {
                 maxLength={120}
                 value={nota}
                 onChange={(e) => setNota(e.target.value)}
-                placeholder={`Ej: Lote ${porcentaje}% válido hasta fin de año`}
+                placeholder={`Ej: Cupón ${porcentaje}% campaña temporal`}
                 className="w-full px-3 py-2 text-xs font-body bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
               />
             </div>
@@ -540,7 +782,7 @@ export function CuponesManager() {
                   ? 'Generando...'
                   : modo === 'lote'
                   ? `Generar ${cantidad} Cupón(es)`
-                  : 'Crear Cupón'}
+                  : 'Crear Cupón Único'}
               </span>
             </button>
           </div>
@@ -551,7 +793,8 @@ export function CuponesManager() {
           <div className="p-4 bg-[#0A0A0A] border border-emerald-700/40 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs font-bold uppercase text-emerald-400">
-                ✓ {recentGenerated.length} código(s) listos para compartir ({recentGenerated[0].porcentaje_descuento}% OFF hasta {formatFechaCorta(recentGenerated[0].fecha_expiracion)})
+                ✓ {recentGenerated.length} código(s) listos ({recentGenerated[0].porcentaje_descuento}% OFF hasta{' '}
+                {formatFechaCorta(recentGenerated[0].fecha_expiracion)})
               </span>
               <button
                 type="button"
@@ -589,170 +832,476 @@ export function CuponesManager() {
         )}
       </section>
 
-      {/* Tabla de Cupones */}
+      {/* Sección Principal: Cupones Registrados vs Historial de Usados */}
       <section className="bg-[#141416] border border-[#201f1f] p-5 sm:p-6 rounded-none space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          {/* Filtro Estado */}
-          <div className="flex flex-wrap gap-1.5">
-            {(['TODOS', 'DISPONIBLE', 'AGOTADO', 'EXPIRADO', 'INACTIVO'] as const).map((est) => (
-              <button
-                key={est}
-                type="button"
-                onClick={() => setEstadoFiltro(est)}
-                className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider border cursor-pointer transition-colors ${
-                  estadoFiltro === est
-                    ? 'bg-[#dc143c] text-white border-[#dc143c] font-bold'
-                    : 'bg-[#1c1b1b] text-[#8F8F8C] border-[#201f1f] hover:text-white'
-                }`}
-              >
-                {est}
-              </button>
-            ))}
+        {/* Selector de Vista + Buscador */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
+          <div className="flex border border-[#201f1f] bg-[#0A0A0A] self-start">
+            <button
+              type="button"
+              onClick={() => setVista('cupones')}
+              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors ${
+                vista === 'cupones'
+                  ? 'bg-[#dc143c] text-white font-bold'
+                  : 'text-[#8F8F8C] hover:text-white'
+              }`}
+            >
+              <Ticket className="w-3.5 h-3.5" />
+              <span>Cupones Registrados ({cupones.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setVista('historial')}
+              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors ${
+                vista === 'historial'
+                  ? 'bg-[#dc143c] text-white font-bold'
+                  : 'text-[#8F8F8C] hover:text-white'
+              }`}
+            >
+              <History className="w-3.5 h-3.5" />
+              <span>Historial de Usados ({usosHistorial.length})</span>
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Filtro Porcentaje */}
-            <select
-              value={porcentajeFiltro}
-              onChange={(e) =>
-                setPorcentajeFiltro(e.target.value === 'TODOS' ? 'TODOS' : Number(e.target.value))
-              }
-              aria-label="Filtrar por porcentaje"
-              className="px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
-            >
-              <option value="TODOS">Todos los %</option>
-              {CUPON_PORCENTAJES_PRESET.map((p) => (
-                <option key={p} value={p}>
-                  {p}% OFF
-                </option>
-              ))}
-            </select>
-
-            {/* Buscador */}
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#8F8F8C] absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Buscar código o nota..."
-                className="pl-8 pr-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c] w-56"
-              />
-            </div>
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-[#8F8F8C] absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={vista === 'cupones' ? 'Buscar código o nota...' : 'Buscar código, pedido o cliente...'}
+              className="pl-8 pr-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c] w-full sm:w-64"
+            />
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[#201f1f] text-[10px] font-mono uppercase tracking-wider text-[#ac8888]">
-                <th className="py-3 px-3">Código</th>
-                <th className="py-3 px-3">Descuento</th>
-                <th className="py-3 px-3">Usos</th>
-                <th className="py-3 px-3">Expira</th>
-                <th className="py-3 px-3">Estado</th>
-                <th className="py-3 px-3 hidden md:table-cell">Nota</th>
-                <th className="py-3 px-3 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#201f1f]/60 text-xs font-mono">
-              {loading ? (
-                <tr>
-                  <td colSpan={7} className="py-8 text-center text-[#8F8F8C]">
-                    Cargando cupones...
-                  </td>
-                </tr>
-              ) : filteredCupones.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="py-10 text-center text-[#8F8F8C]">
-                    <div className="flex flex-col items-center gap-2">
-                      <Ticket className="w-6 h-6 text-[#dc143c]" />
-                      <span>No hay cupones que coincidan con el filtro actual.</span>
-                    </div>
-                  </td>
-                </tr>
-              ) : (
-                filteredCupones.map((c) => {
-                  const estado = getEstadoCupon(c);
-                  return (
-                    <tr key={c.id} className="hover:bg-[#1c1b1b]/50 transition-colors">
-                      <td className="py-3 px-3 font-bold text-white whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          <span>{c.codigo}</span>
-                          <button
-                            type="button"
-                            onClick={() => handleCopyText(c.codigo, c.codigo)}
-                            title="Copiar código"
-                            className="text-[#8F8F8C] hover:text-white cursor-pointer"
-                          >
-                            {copiedCode === c.codigo ? (
-                              <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            ) : (
-                              <Copy className="w-3.5 h-3.5" />
-                            )}
-                          </button>
-                        </div>
+        {vista === 'cupones' ? (
+          <>
+            {/* Barra de Filtros */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
+                {(['TODOS', 'DISPONIBLE', 'USADOS', 'AGOTADO', 'EXPIRADO', 'INACTIVO'] as const).map(
+                  (est) => (
+                    <button
+                      key={est}
+                      type="button"
+                      onClick={() => setEstadoFiltro(est)}
+                      className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider border cursor-pointer transition-colors ${
+                        estadoFiltro === est
+                          ? 'bg-[#dc143c] text-white border-[#dc143c] font-bold'
+                          : 'bg-[#1c1b1b] text-[#8F8F8C] border-[#201f1f] hover:text-white'
+                      }`}
+                    >
+                      {est}
+                    </button>
+                  )
+                )}
+              </div>
+
+              <select
+                value={porcentajeFiltro}
+                onChange={(e) =>
+                  setPorcentajeFiltro(e.target.value === 'TODOS' ? 'TODOS' : Number(e.target.value))
+                }
+                aria-label="Filtrar por porcentaje"
+                className="px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c] self-start lg:self-auto"
+              >
+                <option value="TODOS">Todos los %</option>
+                {CUPON_PORCENTAJES_PRESET.map((p) => (
+                  <option key={p} value={p}>
+                    {p}% OFF
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Tabla de Cupones Registrados */}
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#201f1f] text-[10px] font-mono uppercase tracking-wider text-[#ac8888]">
+                    <th className="py-3 px-3">Código</th>
+                    <th className="py-3 px-3">Descuento</th>
+                    <th className="py-3 px-3">Usos</th>
+                    <th className="py-3 px-3">Vigencia</th>
+                    <th className="py-3 px-3">Estado</th>
+                    <th className="py-3 px-3 hidden md:table-cell">Nota</th>
+                    <th className="py-3 px-3 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#201f1f]/60 text-xs font-mono">
+                  {loading ? (
+                    <tr>
+                      <td colSpan={7} className="py-8 text-center text-[#8F8F8C]">
+                        Cargando cupones...
                       </td>
-                      <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 bg-[#dc143c] text-white font-bold text-[11px]">
-                          -{c.porcentaje_descuento}%
-                        </span>
-                      </td>
-                      <td className="py-3 px-3 text-[#FAF9F6] whitespace-nowrap">
-                        {c.usos_actuales} / {c.usos_maximos === null ? '∞' : c.usos_maximos}
-                      </td>
-                      <td className="py-3 px-3 text-[#ac8888] whitespace-nowrap">
-                        {formatFechaCorta(c.fecha_expiracion)}
-                      </td>
-                      <td className="py-3 px-3 whitespace-nowrap">
-                        <span
-                          className={`px-2 py-0.5 text-[10px] font-bold uppercase border ${
-                            estado === 'DISPONIBLE'
-                              ? 'bg-emerald-950/70 text-emerald-300 border-emerald-700/40'
-                              : estado === 'AGOTADO'
-                              ? 'bg-amber-950/70 text-amber-300 border-amber-700/40'
-                              : 'bg-[#1c1b1b] text-[#8F8F8C] border-[#201f1f]'
-                          }`}
-                        >
-                          {estado}
-                        </span>
-                      </td>
-                      <td className="py-3 px-3 text-[#8F8F8C] hidden md:table-cell max-w-[220px] truncate">
-                        {c.nota || '—'}
-                      </td>
-                      <td className="py-3 px-3 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => handleToggleActivo(c)}
-                            title={c.activo ? 'Desactivar cupón' : 'Activar cupón'}
-                            className="p-1.5 bg-[#1c1b1b] hover:bg-[#201f1f] border border-[#201f1f] text-[#ac8888] hover:text-white cursor-pointer"
-                          >
-                            <Power className={`w-3.5 h-3.5 ${c.activo ? 'text-emerald-400' : ''}`} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(c)}
-                            title="Eliminar cupón sin usos"
-                            disabled={c.usos_actuales > 0}
-                            className={`p-1.5 border border-[#201f1f] ${
-                              c.usos_actuales > 0
-                                ? 'bg-[#141416] text-white/20 cursor-not-allowed'
-                                : 'bg-[#1c1b1b] hover:bg-[#dc143c] text-[#ac8888] hover:text-white cursor-pointer'
-                            }`}
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                    </tr>
+                  ) : filteredCupones.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="py-10 text-center text-[#8F8F8C]">
+                        <div className="flex flex-col items-center gap-2">
+                          <Ticket className="w-6 h-6 text-[#dc143c]" />
+                          <span>No hay cupones que coincidan con el filtro actual.</span>
                         </div>
                       </td>
                     </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+                  ) : (
+                    filteredCupones.map((c) => {
+                      const estado = getEstadoCupon(c);
+                      return (
+                        <tr key={c.id} className="hover:bg-[#1c1b1b]/50 transition-colors">
+                          <td className="py-3 px-3 font-bold text-white whitespace-nowrap">
+                            <div className="flex items-center gap-2">
+                              <span>{c.codigo}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyText(c.codigo, c.codigo)}
+                                title="Copiar código"
+                                className="text-[#8F8F8C] hover:text-white cursor-pointer"
+                              >
+                                {copiedCode === c.codigo ? (
+                                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                ) : (
+                                  <Copy className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            </div>
+                          </td>
+                          <td className="py-3 px-3">
+                            <span className="px-2 py-0.5 bg-[#dc143c] text-white font-bold text-[11px]">
+                              -{c.porcentaje_descuento}%
+                            </span>
+                          </td>
+                          <td className="py-3 px-3 text-[#FAF9F6] whitespace-nowrap">
+                            <div className="flex items-center gap-2">
+                              <span>
+                                {c.usos_actuales} / {c.usos_maximos === null ? '∞' : c.usos_maximos}
+                              </span>
+                              {c.usos_actuales > 0 && (
+                                <span className="px-1.5 py-0.5 text-[9px] uppercase bg-amber-950/70 text-amber-300 border border-amber-700/40">
+                                  Usado
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          <td className="py-3 px-3 text-[#ac8888] whitespace-nowrap">
+                            <button
+                              type="button"
+                              onClick={() => openEditModal(c)}
+                              title="Editar duración del cupón"
+                              className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer underline decoration-dotted underline-offset-4"
+                            >
+                              <Calendar className="w-3 h-3 text-[#dc143c]" />
+                              <span>
+                                {formatFechaCorta(c.fecha_inicio)} → {formatFechaCorta(c.fecha_expiracion)}
+                              </span>
+                            </button>
+                          </td>
+                          <td className="py-3 px-3 whitespace-nowrap">
+                            <span
+                              className={`px-2 py-0.5 text-[10px] font-bold uppercase border ${
+                                estado === 'DISPONIBLE'
+                                  ? 'bg-emerald-950/70 text-emerald-300 border-emerald-700/40'
+                                  : estado === 'AGOTADO'
+                                  ? 'bg-amber-950/70 text-amber-300 border-amber-700/40'
+                                  : 'bg-[#1c1b1b] text-[#8F8F8C] border-[#201f1f]'
+                              }`}
+                            >
+                              {estado}
+                            </span>
+                          </td>
+                          <td className="py-3 px-3 text-[#8F8F8C] hidden md:table-cell max-w-[200px] truncate">
+                            {c.nota || '—'}
+                          </td>
+                          <td className="py-3 px-3 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => openEditModal(c)}
+                                title="Editar duración y límites"
+                                className="p-1.5 bg-[#1c1b1b] hover:bg-[#201f1f] border border-[#201f1f] text-[#ac8888] hover:text-white cursor-pointer"
+                              >
+                                <Pencil className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleToggleActivo(c)}
+                                title={c.activo ? 'Desactivar cupón' : 'Activar cupón'}
+                                className="p-1.5 bg-[#1c1b1b] hover:bg-[#201f1f] border border-[#201f1f] text-[#ac8888] hover:text-white cursor-pointer"
+                              >
+                                <Power className={`w-3.5 h-3.5 ${c.activo ? 'text-emerald-400' : ''}`} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(c)}
+                                title="Eliminar cupón"
+                                className="p-1.5 bg-[#1c1b1b] hover:bg-[#dc143c] border border-[#201f1f] text-[#ac8888] hover:text-white cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ) : (
+          /* Tabla de Historial de Cupones Usados */
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#201f1f] text-[10px] font-mono uppercase tracking-wider text-[#ac8888]">
+                  <th className="py-3 px-3">Cupón Usado</th>
+                  <th className="py-3 px-3">Pedido</th>
+                  <th className="py-3 px-3">Cliente</th>
+                  <th className="py-3 px-3">Fecha Canje</th>
+                  <th className="py-3 px-3">Subtotal</th>
+                  <th className="py-3 px-3">Descuento</th>
+                  <th className="py-3 px-3">Total Final</th>
+                  <th className="py-3 px-3">Estado</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#201f1f]/60 text-xs font-mono">
+                {loading ? (
+                  <tr>
+                    <td colSpan={8} className="py-8 text-center text-[#8F8F8C]">
+                      Cargando historial de usos...
+                    </td>
+                  </tr>
+                ) : filteredHistorial.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="py-10 text-center text-[#8F8F8C]">
+                      <div className="flex flex-col items-center gap-2">
+                        <History className="w-6 h-6 text-[#dc143c]" />
+                        <span>Todavía no se han canjeado cupones en pedidos.</span>
+                      </div>
+                    </td>
+                  </tr>
+                ) : (
+                  filteredHistorial.map((item) => (
+                    <tr key={item.id} className="hover:bg-[#1c1b1b]/50 transition-colors">
+                      <td className="py-3 px-3 font-bold text-white whitespace-nowrap">
+                        <span className="px-2 py-0.5 bg-[#dc143c] text-white text-[11px]">
+                          {item.cupon_codigo || 'CUPÓN'}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 font-bold text-white whitespace-nowrap">
+                        #{String(item.numero_orden || 0).padStart(4, '0')}
+                      </td>
+                      <td className="py-3 px-3 text-[#FAF9F6] max-w-[180px] truncate">
+                        {item.cliente_nombre || 'Consulta Web'}
+                      </td>
+                      <td className="py-3 px-3 text-[#ac8888] whitespace-nowrap">
+                        {formatFechaHora(item.created_at)}
+                      </td>
+                      <td className="py-3 px-3 text-[#8F8F8C] whitespace-nowrap">
+                        Bs {Number(item.subtotal || 0).toFixed(2)}
+                      </td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold whitespace-nowrap">
+                        -Bs {Number(item.descuento || 0).toFixed(2)}
+                      </td>
+                      <td className="py-3 px-3 text-white font-bold whitespace-nowrap">
+                        Bs {Number(item.total || 0).toFixed(2)}
+                      </td>
+                      <td className="py-3 px-3 whitespace-nowrap">
+                        <span className="px-2 py-0.5 text-[10px] uppercase bg-[#1c1b1b] border border-[#201f1f] text-[#ac8888]">
+                          {item.estado}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
+
+      {/* Modal de Edición de Duración y Límites */}
+      {editingCupon && (
+        <ModalPortal>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Editar cupón ${editingCupon.codigo}`}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onClick={() => setEditingCupon(null)}
+          >
+            <div
+              className="w-full max-w-lg bg-[#141416] border border-[#201f1f] p-6 rounded-none shadow-2xl space-y-5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#ffb3b3]">
+                    EDITAR DURACIÓN Y CONTROL
+                  </span>
+                  <h3 className="font-headline text-lg font-bold text-white mt-0.5">
+                    {editingCupon.codigo}{' '}
+                    <span className="text-[#dc143c] font-mono text-sm">
+                      (-{editingCupon.porcentaje_descuento}%)
+                    </span>
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEditingCupon(null)}
+                  aria-label="Cerrar modal"
+                  className="w-8 h-8 flex items-center justify-center text-[#8F8F8C] hover:text-white border border-[#201f1f] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <form onSubmit={handleSaveEdit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label htmlFor="edit-inicio" className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                      Válido Desde
+                    </label>
+                    <input
+                      id="edit-inicio"
+                      type="date"
+                      required
+                      value={editFechaInicio}
+                      onChange={(e) => setEditFechaInicio(e.target.value)}
+                      className="w-full px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="edit-exp" className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                      Válido Hasta
+                    </label>
+                    <input
+                      id="edit-exp"
+                      type="date"
+                      required
+                      value={editFechaExp}
+                      onChange={(e) => setEditFechaExp(e.target.value)}
+                      className="w-full px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                    />
+                  </div>
+                </div>
+
+                {/* Atajos rápidos de duración */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-[10px] uppercase text-[#8F8F8C]">
+                    Atajos duración:
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEditFechaExp(addDaysFromTodayBolivia(7))}
+                    className="px-2.5 py-1 text-[11px] font-mono bg-[#1c1b1b] hover:bg-[#dc143c] text-white border border-[#201f1f] cursor-pointer"
+                  >
+                    +7 días
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEditFechaExp(addDaysFromTodayBolivia(30))}
+                    className="px-2.5 py-1 text-[11px] font-mono bg-[#1c1b1b] hover:bg-[#dc143c] text-white border border-[#201f1f] cursor-pointer"
+                  >
+                    +30 días
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEditFechaExp(DEFAULT_CUPON_EXPIRACION_DATE)}
+                    className="px-2.5 py-1 text-[11px] font-mono bg-[#1c1b1b] hover:bg-[#dc143c] text-white border border-[#201f1f] cursor-pointer"
+                  >
+                    31/12/2026
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                      Límite de Usos (Usados: {editingCupon.usos_actuales})
+                    </label>
+                    <div className="flex gap-2">
+                      <select
+                        value={editTipoUso}
+                        onChange={(e) => setEditTipoUso(e.target.value as TipoUso)}
+                        className="flex-1 px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                      >
+                        {editingCupon.usos_actuales <= 1 && (
+                          <option value="unico">1 uso (único)</option>
+                        )}
+                        <option value="multiple">Múltiples usos</option>
+                        <option value="ilimitado">Ilimitado</option>
+                      </select>
+                      {editTipoUso === 'multiple' && (
+                        <input
+                          type="number"
+                          min={Math.max(2, editingCupon.usos_actuales)}
+                          max={10000}
+                          value={editUsosMax}
+                          onChange={(e) =>
+                            setEditUsosMax(
+                              Math.max(editingCupon.usos_actuales || 2, Number(e.target.value) || 2)
+                            )
+                          }
+                          className="w-20 px-2 py-2 text-xs font-mono text-center bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                      Estado
+                    </label>
+                    <label className="flex items-center gap-2.5 px-3 py-2 bg-[#0A0A0A] border border-[#201f1f] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={editActivo}
+                        onChange={(e) => setEditActivo(e.target.checked)}
+                        className="w-4 h-4 accent-[#dc143c] cursor-pointer"
+                      />
+                      <span className="text-xs font-mono text-white">
+                        {editActivo ? 'Cupón Activo' : 'Cupón Desactivado'}
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="edit-nota" className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                    Nota
+                  </label>
+                  <input
+                    id="edit-nota"
+                    type="text"
+                    maxLength={120}
+                    value={editNota}
+                    onChange={(e) => setEditNota(e.target.value)}
+                    className="w-full px-3 py-2 text-xs font-body bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                  />
+                </div>
+
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/[0.06]">
+                  <button
+                    type="button"
+                    onClick={() => setEditingCupon(null)}
+                    className="px-4 py-2 text-xs font-mono uppercase bg-[#1c1b1b] text-[#8F8F8C] hover:text-white border border-[#201f1f] cursor-pointer"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingEdit}
+                    className="px-5 py-2 text-xs font-mono font-bold uppercase bg-[#dc143c] hover:bg-[#b01030] text-white cursor-pointer disabled:opacity-60"
+                  >
+                    {savingEdit ? 'Guardando...' : 'Guardar Cambios'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </ModalPortal>
+      )}
     </div>
   );
 }
