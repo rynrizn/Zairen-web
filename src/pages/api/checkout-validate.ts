@@ -2,6 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getServiceSupabase } from '../../lib/supabase';
+import { calcularDescuentoCupon, normalizarCodigoCupon } from '../../lib/cupones';
 
 // Rate limiter en memoria para limitar peticiones excesivas por IP
 const ipRequestHistory = new Map<string, number[]>();
@@ -42,7 +43,7 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const body = await request.json();
-    const { items, clientName, clientPhone, subtotal, shipping, total, notes, turnstileToken } = body;
+    const { items, clientName, clientPhone, subtotal, shipping, total, notes, couponCode, turnstileToken } = body;
 
     if (!Array.isArray(items) || items.length === 0) {
       return new Response(
@@ -103,26 +104,91 @@ export const POST: APIRoute = async ({ request }) => {
       }
     }
 
-    // 3. Resolver prendas sin descontar stock ni bloquear por inventario
+    // 3. Resolver prendas con precio autoritativo desde Supabase
     const db = getServiceSupabase();
     const resolvedItems: any[] = [];
 
     for (const item of items) {
       const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(item.id);
-      const query = db.from('producto').select('id, nombre, activo, publicado');
+      const query = db.from('producto').select('id, nombre, precio_venta, activo, publicado');
       const { data: prodData } = isUuid
         ? await query.eq('id', item.id).maybeSingle()
         : await query.eq('slug', item.id).maybeSingle();
 
+      const cantidad = Math.max(1, Number(item.cantidad) || 1);
       if (prodData) {
+        const precioUnitario =
+          prodData.precio_venta !== null && prodData.precio_venta !== undefined
+            ? Number(prodData.precio_venta)
+            : Number(item.precio) || 0;
         resolvedItems.push({
           ...item,
           id: prodData.id,
           nombre: prodData.nombre || item.nombre,
+          precio: precioUnitario,
+          cantidad,
         });
       } else {
-        resolvedItems.push(item);
+        resolvedItems.push({
+          ...item,
+          precio: Number(item.precio) || 0,
+          cantidad,
+        });
       }
+    }
+
+    const serverSubtotal = resolvedItems.reduce(
+      (sum, item) => sum + (Number(item.precio) || 0) * (Number(item.cantidad) || 1),
+      0
+    );
+    const effectiveSubtotal = serverSubtotal > 0 ? serverSubtotal : Number(subtotal) || 0;
+    const effectiveShipping = Math.max(0, Number(shipping) || 0);
+
+    // 3.5 Consumir cupón de forma atómica si se envió código
+    let cuponId: string | null = null;
+    let cuponCodigo: string | null = null;
+    let descuentoAplicado = 0;
+    let totalCalculado = Number(total) || effectiveSubtotal;
+
+    const cleanCouponCode = couponCode ? normalizarCodigoCupon(couponCode) : '';
+    if (cleanCouponCode) {
+      const { data: rpcRes, error: rpcErr } = await db.rpc('consumir_cupon_pedido', {
+        p_codigo: cleanCouponCode,
+      });
+
+      if (rpcErr) {
+        console.error('[Consulta Web] Error al consumir cupón en BD:', rpcErr);
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error: 'ERROR_CUPON',
+            message: 'No se pudo aplicar el cupón en el servidor.',
+          }),
+          { status: 500, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+
+      if (!rpcRes?.success) {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error: rpcRes?.error || 'CUPON_INVALIDO',
+            message: rpcRes?.message || 'El cupón ingresado no es válido o ya fue utilizado.',
+          }),
+          { status: 409, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+
+      const calculo = calcularDescuentoCupon(
+        effectiveSubtotal,
+        Number(rpcRes.porcentaje_descuento) || 0
+      );
+      cuponId = rpcRes.cupon_id || null;
+      cuponCodigo = rpcRes.codigo || cleanCouponCode;
+      descuentoAplicado = calculo.descuento;
+      totalCalculado = calculo.totalFinal + effectiveShipping;
+    } else {
+      totalCalculado = effectiveSubtotal + effectiveShipping;
     }
 
     // 4. Registrar la consulta en public.pedido como origen CONSULTA_WEB
@@ -137,9 +203,12 @@ export const POST: APIRoute = async ({ request }) => {
           estado: 'PENDIENTE',
           cliente_nombre: clientName || 'Consulta Web',
           cliente_telefono: clientPhone || null,
-          subtotal: subtotal || 0,
-          envio: shipping || 0,
-          total: total || subtotal || 0,
+          subtotal: effectiveSubtotal,
+          descuento: descuentoAplicado,
+          envio: effectiveShipping,
+          total: totalCalculado,
+          cupon_id: cuponId,
+          cupon_codigo: cuponCodigo,
           observacion: notes || 'Consulta de disponibilidad enviada desde la web',
         })
         .select('id, numero_orden')

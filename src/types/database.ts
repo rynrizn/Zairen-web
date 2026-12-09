@@ -122,13 +122,28 @@ export interface Cliente {
   ultimo_contacto?: string;
 }
 
+export interface Cupon {
+  id: string;
+  codigo: string;
+  porcentaje_descuento: number;
+  activo: boolean;
+  fecha_inicio: string;
+  fecha_expiracion: string;
+  usos_maximos: number | null;
+  usos_actuales: number;
+  nota?: string | null;
+  creado_por?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Pedido {
   id: string;
   numero_orden: number;
   cliente_id?: string;
   cliente_nombre?: string;
   cliente_telefono?: string;
-  origen: 'CATALOGO_WEB' | 'WHATSAPP_DIRECTO' | 'INSTAGRAM' | 'PRESENCIAL';
+  origen: 'CATALOGO_WEB' | 'WHATSAPP_DIRECTO' | 'INSTAGRAM' | 'PRESENCIAL' | 'CONSULTA_WEB';
   estado: 'PENDIENTE' | 'CONFIRMADO' | 'EN_CAMINO' | 'ENTREGADO' | 'CANCELADO';
   estado_reserva: 'SIN_RESERVA' | 'RESERVADO' | 'LIBERADO' | 'CONFIRMADO';
   fecha_limite_reserva?: string;
@@ -136,6 +151,8 @@ export interface Pedido {
   descuento: number;
   envio: number;
   total: number;
+  cupon_id?: string | null;
+  cupon_codigo?: string | null;
   observacion?: string;
   created_at: string;
   updated_at: string;
