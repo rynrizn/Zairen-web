@@ -27,10 +27,18 @@ export function generateWhatsAppProductUrl(params: {
  * Muestra el nombre de la prenda en lugar del SKU, talla y cantidad, sin enlaces individuales.
  * Tono sobrio, estético y sin emojis de acuerdo al manual de marca de Zairen Lab.
  */
+export interface WhatsAppCouponSummary {
+  codigo: string;
+  porcentaje: number;
+  descuento: number;
+  totalFinal: number;
+}
+
 export function generateWhatsAppInquiryUrl(
   items: CartItem[],
   clientNotes?: string,
-  requiresDelivery: boolean = false
+  requiresDelivery: boolean = false,
+  coupon?: WhatsAppCouponSummary
 ): string {
   if (items.length === 0) return '';
 
@@ -59,7 +67,14 @@ export function generateWhatsAppInquiryUrl(
   message += `¡Hola Zairen Lab! Quiero consultar la disponibilidad de las siguientes prendas:\n\n`;
   message += `${itemsList}\n\n`;
   message += `━━━━━━━━━━━━━━━━━━━━\n`;
-  message += `*Total estimado:* Bs ${subtotal.toFixed(2)}\n`;
+
+  if (coupon && coupon.descuento > 0) {
+    message += `*Subtotal:* Bs ${subtotal.toFixed(2)}\n`;
+    message += `*Cupón aplicado:* ${coupon.codigo} (-${coupon.porcentaje}%) — -Bs ${coupon.descuento.toFixed(2)}\n`;
+    message += `*Total estimado con descuento:* Bs ${coupon.totalFinal.toFixed(2)}\n`;
+  } else {
+    message += `*Total estimado:* Bs ${subtotal.toFixed(2)}\n`;
+  }
 
   if (requiresDelivery) {
     message += `*Entrega:* A coordinar envío a domicilio\n`;

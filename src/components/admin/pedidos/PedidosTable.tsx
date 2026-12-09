@@ -31,6 +31,8 @@ export interface Order {
   timeAgo: string;
   total: number;
   subtotal: number;
+  descuento: number;
+  cuponCodigo?: string | null;
   shipping: number;
   notes?: string;
   origen?: string;
@@ -93,6 +95,7 @@ export function PedidosTable() {
             estado,
             subtotal,
             descuento,
+            cupon_codigo,
             envio,
             total,
             observacion,
@@ -179,6 +182,8 @@ export function PedidosTable() {
               timeAgo,
               total: Number(p.total) || 0,
               subtotal: Number(p.subtotal) || Number(p.total) || 0,
+              descuento: Number(p.descuento) || 0,
+              cuponCodigo: p.cupon_codigo || null,
               shipping: Number(p.envio) || 0,
               notes: p.observacion,
               origen: p.origen || 'CATALOGO_WEB',
@@ -739,6 +744,14 @@ export function PedidosTable() {
                   <span>Subtotal Productos</span>
                   <span className="font-price text-xs text-white">Bs {selectedOrder.subtotal.toFixed(2)}</span>
                 </div>
+                {selectedOrder.descuento > 0 && (
+                  <div className="flex justify-between items-center text-xs text-emerald-400">
+                    <span>
+                      Descuento{selectedOrder.cuponCodigo ? ` (Cupón ${selectedOrder.cuponCodigo})` : ''}
+                    </span>
+                    <span className="font-price text-xs">-Bs {selectedOrder.descuento.toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between items-center text-xs text-[#ac8888]">
                   <span className="flex items-center gap-1.5">
                     <span>Envío Express Urbano</span>

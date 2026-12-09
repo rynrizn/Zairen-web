@@ -11,16 +11,26 @@ import {
   validarYLimpiarCarrito,
 } from '../../stores/cartStore';
 import { formatCurrency } from '../../config/site';
+import { calcularDescuentoCupon, normalizarCodigoCupon } from '../../lib/cupones';
 import { generateWhatsAppInquiryUrl } from '../../utils/whatsapp';
 import { TurnstileWidget } from '../common/TurnstileWidget';
 import { toast } from 'sonner';
-import { ShoppingBag, X, Plus, Minus, ArrowRight, Truck } from 'lucide-react';
+import { ShoppingBag, X, Plus, Minus, ArrowRight, Truck, Ticket, Check } from 'lucide-react';
 
 export function CarritoDrawer() {
   const cart = useStore($cart);
   const isOpen = useStore($isDrawerOpen);
   const [requiresDelivery, setRequiresDelivery] = useState<boolean>(false);
   const [clientNotes, setClientNotes] = useState<string>('');
+  const [hasCoupon, setHasCoupon] = useState<boolean>(false);
+  const [couponInput, setCouponInput] = useState<string>('');
+  const [couponLoading, setCouponLoading] = useState<boolean>(false);
+  const [couponError, setCouponError] = useState<string | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    codigo: string;
+    porcentaje: number;
+    fechaExpiracion?: string;
+  } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [honeypotValue, setHoneypotValue] = useState<string>('');
@@ -61,7 +71,77 @@ export function CarritoDrawer() {
   }, []);
 
   const subtotal = getCartSubtotal(cart);
-  const total = subtotal;
+  const couponCalc = appliedCoupon
+    ? calcularDescuentoCupon(subtotal, appliedCoupon.porcentaje)
+    : { subtotal, porcentaje: 0, totalFinal: subtotal, descuento: 0 };
+  const total = couponCalc.totalFinal;
+
+  useEffect(() => {
+    if (cart.length === 0 && (appliedCoupon || hasCoupon || couponInput)) {
+      setHasCoupon(false);
+      setCouponInput('');
+      setAppliedCoupon(null);
+      setCouponError(null);
+    }
+  }, [cart.length]);
+
+  const handleToggleCouponCheck = (checked: boolean) => {
+    setHasCoupon(checked);
+    if (!checked) {
+      setCouponInput('');
+      setAppliedCoupon(null);
+      setCouponError(null);
+    }
+  };
+
+  const handleApplyCoupon = async () => {
+    if (!hasCoupon || couponLoading) return;
+    const code = normalizarCodigoCupon(couponInput);
+    if (code.length < 3) {
+      setCouponError('Ingresa un código válido.');
+      return;
+    }
+
+    setCouponLoading(true);
+    setCouponError(null);
+    try {
+      const res = await fetch('/api/cupones/validar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codigo: code }),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.valid) {
+        const msg = data.message || 'El código de cupón no es válido.';
+        setCouponError(msg);
+        setAppliedCoupon(null);
+        toast.error(msg);
+        return;
+      }
+
+      setAppliedCoupon({
+        codigo: data.codigo,
+        porcentaje: Number(data.porcentaje_descuento),
+        fechaExpiracion: data.fecha_expiracion,
+      });
+      setCouponInput(data.codigo);
+      setCouponError(null);
+      toast.success(`Cupón ${data.codigo} aplicado (-${data.porcentaje_descuento}%).`);
+    } catch {
+      const msg = 'No se pudo verificar el cupón. Intenta nuevamente.';
+      setCouponError(msg);
+      toast.error(msg);
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponInput('');
+    setCouponError(null);
+  };
 
   const handleCheckoutWhatsApp = async () => {
     if (cart.length === 0 || isSubmitting) return;
@@ -85,7 +165,19 @@ export function CarritoDrawer() {
       : clientNotes.trim();
 
     // 3. Generar enlace de WhatsApp de forma inmediata
-    const whatsappUrl = generateWhatsAppInquiryUrl(cart, combinedNotes, requiresDelivery);
+    const whatsappUrl = generateWhatsAppInquiryUrl(
+      cart,
+      combinedNotes,
+      requiresDelivery,
+      appliedCoupon
+        ? {
+            codigo: appliedCoupon.codigo,
+            porcentaje: appliedCoupon.porcentaje,
+            descuento: couponCalc.descuento,
+            totalFinal: couponCalc.totalFinal,
+          }
+        : undefined
+    );
 
     // 4. Apertura SÍNCRONA de WhatsApp para evitar bloqueo de ventanas emergentes
     const isMobile =
@@ -113,6 +205,7 @@ export function CarritoDrawer() {
           shipping: 0,
           total,
           notes: combinedNotes,
+          couponCode: appliedCoupon?.codigo || undefined,
           turnstileToken: turnstileToken || 'bypass_dev',
         }),
       });
@@ -125,7 +218,15 @@ export function CarritoDrawer() {
         clearCart();
         closeDrawer();
         setClientNotes('');
+        setHasCoupon(false);
+        setCouponInput('');
+        setAppliedCoupon(null);
+        setCouponError(null);
         toast.success('Consulta registrada con éxito. Puedes continuar tu atención por WhatsApp.');
+      } else if (response.status === 409 && data?.error) {
+        setAppliedCoupon(null);
+        setCouponError(data.message || 'El cupón ya no está disponible.');
+        toast.error(data.message || 'El cupón aplicado ya fue utilizado o expiró.');
       } else {
         // La consulta por WhatsApp ya se abrió; avisar al usuario de forma no bloqueante
         toast.info('Se abrió WhatsApp con tu mensaje. Puedes continuar tu consulta directamente por el chat.');
@@ -294,7 +395,7 @@ export function CarritoDrawer() {
 
         {/* Pie de Consulta y Checkout */}
         {cart.length > 0 && (
-          <div className="p-4 bg-[#141416] border-t border-[#201f1f] space-y-3">
+          <div className="p-4 bg-[#141416] border-t border-[#201f1f] space-y-3 max-h-[62vh] overflow-y-auto">
             {/* Opción de Envío a Domicilio */}
             <div className="bg-[#0A0A0A] p-3 border border-[#201f1f]">
               <label className="flex items-center gap-2.5 cursor-pointer select-none">
@@ -336,12 +437,102 @@ export function CarritoDrawer() {
               )}
             </div>
 
+            {/* Cupón de Descuento (campo activado únicamente al marcar el check) */}
+            <div className="bg-[#0A0A0A] p-3 border border-[#201f1f]">
+              <label className="flex items-center gap-2.5 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={hasCoupon}
+                  onChange={(e) => handleToggleCouponCheck(e.target.checked)}
+                  className="w-4 h-4 rounded-none bg-[#141416] border border-[#201f1f] text-[#dc143c] focus:ring-0 focus:outline-none accent-[#dc143c] cursor-pointer"
+                />
+                <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#FAF9F6]">
+                  <Ticket className="w-3.5 h-3.5 text-[#dc143c]" />
+                  <span>¿Tienes un cupón de descuento?</span>
+                </div>
+              </label>
+
+              <div className="mt-2.5 flex items-center gap-2">
+                <input
+                  type="text"
+                  value={couponInput}
+                  onChange={(e) => {
+                    setCouponInput(e.target.value.toUpperCase());
+                    if (couponError) setCouponError(null);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleApplyCoupon();
+                    }
+                  }}
+                  disabled={!hasCoupon || couponLoading || Boolean(appliedCoupon)}
+                  placeholder={hasCoupon ? 'Ej: ZRN20-K7M4' : 'Marca el check para activar'}
+                  maxLength={40}
+                  aria-label="Código de cupón"
+                  className={`flex-1 px-2.5 py-2 text-xs font-mono uppercase rounded-none border focus:outline-none transition-colors ${
+                    !hasCoupon
+                      ? 'bg-[#141416]/50 border-[#201f1f]/60 text-[#8F8F8C] cursor-not-allowed opacity-60'
+                      : appliedCoupon
+                      ? 'bg-emerald-950/30 border-emerald-700/50 text-emerald-300 cursor-default'
+                      : 'bg-[#141416] border-[#201f1f] text-[#FAF9F6] focus:border-[#dc143c]'
+                  }`}
+                />
+                {appliedCoupon ? (
+                  <button
+                    type="button"
+                    onClick={handleRemoveCoupon}
+                    className="px-3 py-2 text-[11px] font-mono font-bold uppercase rounded-none bg-[#1c1b1b] hover:bg-[#dc143c] text-[#FAF9F6] border border-[#201f1f] transition-colors cursor-pointer"
+                  >
+                    Quitar
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleApplyCoupon}
+                    disabled={!hasCoupon || couponLoading || couponInput.trim().length < 3}
+                    className={`px-3 py-2 text-[11px] font-mono font-bold uppercase rounded-none border transition-colors ${
+                      !hasCoupon || couponLoading || couponInput.trim().length < 3
+                        ? 'bg-[#1c1b1b] text-[#8F8F8C] border-[#201f1f] cursor-not-allowed opacity-60'
+                        : 'bg-[#dc143c] hover:bg-[#b01030] text-white border-[#dc143c] cursor-pointer'
+                    }`}
+                  >
+                    {couponLoading ? 'Validando...' : 'Aplicar'}
+                  </button>
+                )}
+              </div>
+
+              {appliedCoupon && (
+                <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-emerald-400">
+                  <span className="flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" />
+                    Cupón <strong>{appliedCoupon.codigo}</strong> (-{appliedCoupon.porcentaje}%)
+                  </span>
+                  <span>Válido hasta 31/12/2026</span>
+                </div>
+              )}
+
+              {couponError && (
+                <p className="mt-1.5 text-[11px] font-mono text-[#dc143c]">
+                  {couponError}
+                </p>
+              )}
+            </div>
+
             {/* Desglose Económico */}
             <div className="space-y-1.5 pt-2 border-t border-[#201f1f] text-xs font-mono">
               <div className="flex justify-between text-[#ac8888]">
                 <span>Prendas ({cart.reduce((sum, item) => sum + item.cantidad, 0)})</span>
                 <span>{formatCurrency(subtotal)}</span>
               </div>
+              {appliedCoupon && couponCalc.descuento > 0 && (
+                <div className="flex justify-between text-emerald-400">
+                  <span>
+                    Cupón {appliedCoupon.codigo} (-{appliedCoupon.porcentaje}%)
+                  </span>
+                  <span>-{formatCurrency(couponCalc.descuento)}</span>
+                </div>
+              )}
               {requiresDelivery && (
                 <div className="flex justify-between text-[#ac8888]">
                   <span>Envío</span>
