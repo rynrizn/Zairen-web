@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
 export function ThemeToggle({ className = '' }: { className?: string }) {
@@ -21,24 +21,14 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   }, []);
 
   const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
     setTheme(next);
-    if (typeof window !== 'undefined') {
-      const themeMeta = document.querySelector('meta[name="theme-color"]');
-      if (next === 'light') {
-        document.documentElement.classList.remove('dark');
-        document.documentElement.classList.add('light');
-        localStorage.setItem('zairen_theme', 'light');
-        if (themeMeta) themeMeta.setAttribute('content', '#F6F4EE');
-        window.dispatchEvent(new Event('zairen-theme-change'));
-      } else {
-        document.documentElement.classList.remove('light');
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('zairen_theme', 'dark');
-        if (themeMeta) themeMeta.setAttribute('content', '#0A0A0A');
-        window.dispatchEvent(new Event('zairen-theme-change'));
-      }
-    }
+    root.classList.toggle('dark', next === 'dark');
+    root.classList.toggle('light', next === 'light');
+    localStorage.setItem('zairen_theme', next);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0C0C0C' : '#F4F1E8');
+    window.dispatchEvent(new Event('zairen-theme-change'));
   };
 
   return (
@@ -48,17 +38,10 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       onClick={toggleTheme}
       title={theme === 'dark' ? 'Cambiar a Modo Claro' : 'Cambiar a Modo Oscuro'}
       aria-label="Alternar tema claro/oscuro"
-      className={`theme-toggle-btn w-9 h-9 rounded-none flex items-center justify-center transition-colors cursor-pointer border ${className} ${
-        theme === 'dark'
-          ? 'bg-[#141416] hover:bg-[#201f1f] text-[#8F8F8C] hover:text-[#FAF9F6] border-[#2A2A2A]'
-          : 'bg-[#FFFFFF] hover:bg-[#F0EFEB] text-[#141416] border-[#D4D2CD]'
-      }`}
+      aria-pressed={theme === 'dark'}
+      className={`theme-toggle-btn w-9 h-9 rounded-none flex items-center justify-center transition-colors cursor-pointer border bg-store-raised hover:bg-store-panel text-store-text border-store-border ${className}`}
     >
-      {theme === 'dark' ? (
-        <Sun className="w-4 h-4 text-[#FAF9F6]" />
-      ) : (
-        <Moon className="w-4 h-4 text-[#141416]" />
-      )}
+      {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
     </button>
   );
 }

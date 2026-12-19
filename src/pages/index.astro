@@ -103,7 +103,7 @@ if (isSupabaseConfigured) {
         ].filter((u): u is string => typeof u === 'string' && u.trim().length > 0 && !u.includes('zairen_logo_oficial_nehjev'));
         const finalImages = candidateImgs.length > 0
           ? Array.from(new Set(candidateImgs))
-          : [p.imagen_portada || 'https://res.cloudinary.com/ds4qnoypm/image/upload/v1791690155/zairen_logo_oficial_nehjev.webp'];
+          : [p.imagen_portada || '/brand/zairen-isotipo-claro.svg'];
 
         return {
           id: p.id_producto,
@@ -163,7 +163,7 @@ if (isSupabaseConfigured) {
   <Navbar activePath="/" />
 
   <!-- Pantalla Principal: Catálogo Exclusivo Protagónico -->
-  <main class="min-h-screen bg-[#0A0A0A] pt-20 transition-colors">
+  <main class="min-h-screen bg-store-surface pt-20 transition-colors">
     <CatalogoGrid
       client:load
       initialProducts={products}

@@ -162,7 +162,7 @@ export function ModalDetalleProducto({
             transform: dragOffset > 0 ? `translateY(${dragOffset}px)` : undefined,
             transition: dragOffset > 0 ? 'none' : 'transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease',
           }}
-          className={`relative w-full max-w-5xl max-h-[92dvh] sm:max-h-[88dvh] bg-[#0A0A0A] border-t sm:border border-[#201f1f] rounded-none shadow-[0_24px_80px_rgba(0,0,0,0.95)] flex flex-col z-10 overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-0 ${
+          className={`relative w-full max-w-5xl max-h-[92dvh] sm:max-h-[88dvh] bg-store-surface border-t sm:border border-store-border rounded-none shadow-[0_24px_80px_rgba(0,0,0,0.95)] flex flex-col z-10 overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-0 ${
             isClosing
               ? 'translate-y-full sm:translate-y-6 opacity-0'
               : 'translate-y-0 opacity-100 animate-in slide-in-from-bottom duration-250'
@@ -174,10 +174,10 @@ export function ModalDetalleProducto({
           </div>
 
           {/* Cabecera / Barra Superior con Título y Botón Cerrar "X" DENTRO del modal */}
-          <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3 border-b border-[#201f1f] bg-[#141416]/95 backdrop-blur shrink-0 select-none">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3 border-b border-store-border bg-store-raised/95 backdrop-blur shrink-0 select-none">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-[#dc143c] animate-pulse"></span>
-              <span id="modal-product-title" className="font-mono text-xs text-[#FAF9F6] uppercase font-bold tracking-wider truncate max-w-[240px] sm:max-w-md">
+              <span className="w-2 h-2 bg-store-action animate-pulse"></span>
+              <span id="modal-product-title" className="font-mono text-xs text-store-text uppercase font-bold tracking-wider truncate max-w-[240px] sm:max-w-md">
                 {product.nombre || 'FICHA DE PRENDA'}
               </span>
             </div>
@@ -188,7 +188,7 @@ export function ModalDetalleProducto({
               type="button"
               onClick={handleAnimatedClose}
               aria-label="Cerrar ventana de producto"
-              className="w-8 h-8 rounded-none bg-[#141416] hover:bg-[#dc143c] text-[#ac8888] hover:text-white flex items-center justify-center transition-colors cursor-pointer border border-[#201f1f] shadow-md"
+              className="w-8 h-8 rounded-none bg-store-raised hover:bg-store-action text-store-muted hover:text-store-ink flex items-center justify-center transition-colors cursor-pointer border border-store-border shadow-md"
             >
               <X className="w-4 h-4" />
             </button>

@@ -90,22 +90,22 @@ export function RecentProductsCarousel({ products }: RecentProductsCarouselProps
   };
 
   return (
-    <section className="w-full bg-[#0A0A0A] py-20 px-4 md:px-8 border-t border-[#1C1B1B] relative overflow-hidden">
+    <section className="w-full bg-store-surface py-20 px-4 md:px-8 border-t border-store-border relative overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
         
         {/* Encabezado de Sección // ÚLTIMOS LANZAMIENTOS */}
         <div className="flex flex-col items-center mb-8 relative">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold uppercase tracking-tight text-[#FAF9F6] text-center">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold uppercase tracking-tight text-store-text text-center">
             ÚLTIMOS LANZAMIENTOS
           </h2>
-          <span className="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mt-2 block">
+          <span className="text-xs font-mono text-store-muted uppercase tracking-widest mt-2 block">
             PIEZAS RECIENTES // EDICIÓN LIMITADA
           </span>
 
           <div className="w-full flex justify-end mt-4 sm:mt-0 sm:absolute sm:right-0 sm:bottom-0">
             <a
               href="/catalogo"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FAF9F6] hover:text-[#8F8F8C] transition-colors group"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-store-text hover:text-store-muted transition-colors group"
             >
               <span>VER CATÁLOGO COMPLETO</span>
               <span className="transform group-hover:translate-x-1 transition-transform">→</span>
@@ -150,12 +150,12 @@ export function RecentProductsCarousel({ products }: RecentProductsCarouselProps
               return (
                 <div
                   key={product.id}
-                  className="w-[260px] sm:w-[290px] md:w-[320px] shrink-0 bg-[#141416] border border-[#201f1f] hover:border-[#4A4A4A] transition-all duration-300 flex flex-col group relative"
+                  className="w-[260px] sm:w-[290px] md:w-[320px] shrink-0 bg-store-raised border border-store-border hover:border-store-border transition-all duration-300 flex flex-col group relative"
                 >
                   {/* Contenedor Fotográfico 4:5 */}
                   <a
                     href={productUrl}
-                    className="relative w-full aspect-[4/5] bg-[#0E0F11] overflow-hidden block"
+                    className="relative w-full aspect-[4/5] bg-store-surface overflow-hidden block"
                   >
                     <img
                       src={product.imagen}
@@ -177,22 +177,22 @@ export function RecentProductsCarousel({ products }: RecentProductsCarouselProps
                   </a>
 
                   {/* Ficha Inferior con Datos y Botón de Acción Rápida */}
-                  <div className="p-4 bg-[#141416] flex items-center justify-between border-t border-[#201f1f] relative">
+                  <div className="p-4 bg-store-raised flex items-center justify-between border-t border-store-border relative">
                     <div className="space-y-1 pr-3 overflow-hidden">
                       <a
                         href={productUrl}
-                        className="text-xs font-mono text-[#FAF9F6] font-bold block truncate hover:text-[#8F8F8C] transition-colors uppercase tracking-wider"
+                        className="text-xs font-mono text-store-text font-bold block truncate hover:text-store-muted transition-colors uppercase tracking-wider"
                       >
                         {product.nombre}
                       </a>
                       <div className="flex items-center gap-3">
-                        <span className="text-sm font-mono text-[#FAF9F6] font-bold">
+                        <span className="text-sm font-mono text-store-text font-bold">
                           Bs. {product.precio.toFixed(0)}
                         </span>
                         {/* Swatches de Color */}
                         <div className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[#0A0A0A] border border-white/40"></span>
-                          <span className="w-2 h-2 rounded-full bg-[#FAF9F6]"></span>
+                          <span className="w-2 h-2 rounded-full bg-store-surface border border-white/40"></span>
+                          <span className="w-2 h-2 rounded-full bg-store-action"></span>
                           <span className="w-2 h-2 rounded-full bg-[#4A4A4A]"></span>
                         </div>
                       </div>
@@ -203,7 +203,7 @@ export function RecentProductsCarousel({ products }: RecentProductsCarouselProps
                       type="button"
                       onClick={(e) => handleQuickAdd(e, product)}
                       title="Añadir a la bolsa"
-                      className="w-9 h-9 shrink-0 bg-[#FAF9F6] hover:bg-[#dc143c] text-[#0A0A0A] hover:text-white flex items-center justify-center font-bold text-lg transition-colors cursor-pointer border border-[#FAF9F6]"
+                      className="w-9 h-9 shrink-0 bg-store-action hover:bg-store-action text-store-ink hover:text-store-ink flex items-center justify-center font-bold text-lg transition-colors cursor-pointer border border-[#FAF9F6]"
                     >
                       +
                     </button>
@@ -221,8 +221,8 @@ export function RecentProductsCarousel({ products }: RecentProductsCarouselProps
             onClick={() => setSelectedFilter('todos')}
             className={`px-5 py-2 text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
               selectedFilter === 'todos'
-                ? 'bg-[#FAF9F6] text-[#0A0A0A] font-bold'
-                : 'bg-[#141416] text-[#8F8F8C] hover:text-[#FAF9F6] border border-[#2A2A2A]'
+                ? 'bg-store-action text-store-ink font-bold'
+                : 'bg-store-raised text-store-muted hover:text-store-text border border-store-border'
             }`}
           >
             Todos
@@ -232,8 +232,8 @@ export function RecentProductsCarousel({ products }: RecentProductsCarouselProps
             onClick={() => setSelectedFilter('limpias')}
             className={`px-5 py-2 text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
               selectedFilter === 'limpias'
-                ? 'bg-[#FAF9F6] text-[#0A0A0A] font-bold'
-                : 'bg-[#141416] text-[#8F8F8C] hover:text-[#FAF9F6] border border-[#2A2A2A]'
+                ? 'bg-store-action text-store-ink font-bold'
+                : 'bg-store-raised text-store-muted hover:text-store-text border border-store-border'
             }`}
           >
             Poleras Limpias
@@ -243,8 +243,8 @@ export function RecentProductsCarousel({ products }: RecentProductsCarouselProps
             onClick={() => setSelectedFilter('diseno')}
             className={`px-5 py-2 text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
               selectedFilter === 'diseno'
-                ? 'bg-[#FAF9F6] text-[#0A0A0A] font-bold'
-                : 'bg-[#141416] text-[#8F8F8C] hover:text-[#FAF9F6] border border-[#2A2A2A]'
+                ? 'bg-store-action text-store-ink font-bold'
+                : 'bg-store-raised text-store-muted hover:text-store-text border border-store-border'
             }`}
           >
             Diseño Propio
@@ -254,8 +254,8 @@ export function RecentProductsCarousel({ products }: RecentProductsCarouselProps
             onClick={() => setSelectedFilter('edicion')}
             className={`px-5 py-2 text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
               selectedFilter === 'edicion'
-                ? 'bg-[#FAF9F6] text-[#0A0A0A] font-bold'
-                : 'bg-[#141416] text-[#8F8F8C] hover:text-[#FAF9F6] border border-[#2A2A2A]'
+                ? 'bg-store-action text-store-ink font-bold'
+                : 'bg-store-raised text-store-muted hover:text-store-text border border-store-border'
             }`}
           >
             Edición Especial

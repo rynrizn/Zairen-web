@@ -61,7 +61,7 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
         onClick={onClose}
       >
         <div
-          className="size-guide-modal relative bg-[#141416] border-t sm:border border-white/[0.12] w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto p-5 sm:p-6 rounded-none shadow-2xl space-y-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6"
+          className="size-guide-modal relative bg-store-raised border-t sm:border border-white/[0.12] w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto p-5 sm:p-6 rounded-none shadow-2xl space-y-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Barra superior de arrastre visual en móvil */}
@@ -71,16 +71,16 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
           <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-white/[0.08]">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-[#dc143c] shrink-0" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#ac8888] font-bold">
+                <span className="w-2 h-2 bg-store-action shrink-0" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-store-muted font-bold">
                   ZAIREN LAB // MEDIDAS EN CM
                 </span>
               </div>
               <h3
                 id="guia-tallas-title"
-                className="font-display text-lg sm:text-xl font-extrabold uppercase text-white tracking-wider flex items-center gap-2"
+                className="font-display text-lg sm:text-xl font-extrabold uppercase text-store-text tracking-wider flex items-center gap-2"
               >
-                <Ruler className="w-4 h-4 text-[#dc143c] shrink-0" />
+                <Ruler className="w-4 h-4 text-store-accent shrink-0" />
                 <span>Guía de Tallas</span>
               </h3>
             </div>
@@ -88,7 +88,7 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-none bg-[#201f1f] hover:bg-[#dc143c] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-white/[0.08]"
+              className="w-9 h-9 rounded-none bg-store-panel hover:bg-store-action text-store-text flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-white/[0.08]"
               title="Cerrar guía de tallas"
               aria-label="Cerrar guía de tallas"
             >
@@ -99,7 +99,7 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
           {/* Bloque Superior: Diagrama Técnico SVG + Selector Interactivo de Talla */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             {/* Diagrama técnico fiel a las cotas X, Y, T, Θ */}
-            <div className="md:col-span-6 size-guide-diagram-box border border-white/[0.08] bg-[#0E0F11] p-4 flex flex-col items-center justify-center">
+            <div className="md:col-span-6 size-guide-diagram-box border border-white/[0.08] bg-store-surface p-4 flex flex-col items-center justify-center">
               <svg
                 viewBox="0 0 320 235"
                 className="w-full max-w-[260px] h-auto select-none"
@@ -239,10 +239,10 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
             {/* Selector Rápido de Talla + Tarjetas de Medida Activa */}
             <div className="md:col-span-6 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#ac8888] font-bold">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-store-muted font-bold">
                   Selecciona tu talla
                 </span>
-                <span className="font-mono text-xs font-bold text-[#dc143c] uppercase">
+                <span className="font-mono text-xs font-bold text-store-accent uppercase">
                   Talla {activeRow.size}
                 </span>
               </div>
@@ -259,8 +259,8 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
                       onClick={() => setSelectedSize(row.size)}
                       className={`h-10 rounded-none font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border ${
                         isActive
-                          ? 'bg-[#dc143c] text-white border-[#dc143c] shadow-[0_0_12px_rgba(220,20,60,0.35)]'
-                          : 'bg-[#1c1b1b] text-[#e5e2e1] border-white/[0.08] hover:border-[#dc143c]'
+                          ? 'bg-store-action text-store-ink border-store-edge shadow-[0_0_12px_rgba(184,149,79,0.35)]'
+                          : 'bg-store-panel text-store-text border-white/[0.08] hover:border-store-edge'
                       }`}
                     >
                       {row.size}
@@ -271,35 +271,35 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
 
               {/* Tarjetas 2x2 de las 4 cotas de la talla activa */}
               <div className="grid grid-cols-2 gap-2 pt-1">
-                <div className="p-2.5 bg-[#1c1b1b] border border-white/[0.08]">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
-                    <strong className="text-[#dc143c]">X</strong> · Ancho
+                <div className="p-2.5 bg-store-panel border border-white/[0.08]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-store-muted">
+                    <strong className="text-store-accent">X</strong> · Ancho
                   </span>
-                  <span className="block font-mono text-sm font-bold text-white mt-0.5">
+                  <span className="block font-mono text-sm font-bold text-store-text mt-0.5">
                     {activeRow.ancho}
                   </span>
                 </div>
-                <div className="p-2.5 bg-[#1c1b1b] border border-white/[0.08]">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
-                    <strong className="text-[#dc143c]">Y</strong> · Largo
+                <div className="p-2.5 bg-store-panel border border-white/[0.08]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-store-muted">
+                    <strong className="text-store-accent">Y</strong> · Largo
                   </span>
-                  <span className="block font-mono text-sm font-bold text-white mt-0.5">
+                  <span className="block font-mono text-sm font-bold text-store-text mt-0.5">
                     {activeRow.largo}
                   </span>
                 </div>
-                <div className="p-2.5 bg-[#1c1b1b] border border-white/[0.08]">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
-                    <strong className="text-[#dc143c]">T</strong> · Ancho manga
+                <div className="p-2.5 bg-store-panel border border-white/[0.08]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-store-muted">
+                    <strong className="text-store-accent">T</strong> · Ancho manga
                   </span>
-                  <span className="block font-mono text-sm font-bold text-white mt-0.5">
+                  <span className="block font-mono text-sm font-bold text-store-text mt-0.5">
                     {activeRow.anchoManga}
                   </span>
                 </div>
-                <div className="p-2.5 bg-[#1c1b1b] border border-white/[0.08]">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
-                    <strong className="text-[#dc143c]">Θ</strong> · Largo manga
+                <div className="p-2.5 bg-store-panel border border-white/[0.08]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-store-muted">
+                    <strong className="text-store-accent">Θ</strong> · Largo manga
                   </span>
-                  <span className="block font-mono text-sm font-bold text-white mt-0.5">
+                  <span className="block font-mono text-sm font-bold text-store-text mt-0.5">
                     {activeRow.largoManga}
                   </span>
                 </div>
@@ -310,7 +310,7 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
           {/* Tabla Completa Comparativa (Scroll Horizontal Seguro en Pantallas Muy Estrechas) */}
           <div className="overflow-x-auto border border-white/[0.08]">
             <table className="w-full text-center font-mono text-xs min-w-[420px]">
-              <thead className="bg-[#1c1b1b] text-[#dc143c] uppercase text-[11px] border-b border-white/[0.08]">
+              <thead className="bg-store-panel text-store-accent uppercase text-[11px] border-b border-white/[0.08]">
                 <tr>
                   <th className="py-2.5 px-3 text-left">Talla</th>
                   <th className="py-2.5 px-2.5">
@@ -348,21 +348,21 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
                       onClick={() => setSelectedSize(row.size)}
                       className={`cursor-pointer transition-colors ${
                         isActive
-                          ? 'size-guide-row-active bg-[#dc143c]/12'
+                          ? 'size-guide-row-active bg-store-action/12'
                           : 'hover:bg-white/[0.03]'
                       }`}
                     >
                       <td
                         className={`py-2.5 px-3 text-left font-bold ${
-                          isActive ? 'text-[#dc143c]' : 'text-white'
+                          isActive ? 'text-store-accent' : 'text-store-text'
                         }`}
                       >
                         {row.size}
                       </td>
-                      <td className="py-2.5 px-2.5 text-[#e5e2e1]">{row.ancho}</td>
-                      <td className="py-2.5 px-2.5 text-[#e5e2e1]">{row.largo}</td>
-                      <td className="py-2.5 px-2.5 text-[#e5e2e1]">{row.anchoManga}</td>
-                      <td className="py-2.5 px-2.5 text-[#e5e2e1]">{row.largoManga}</td>
+                      <td className="py-2.5 px-2.5 text-store-text">{row.ancho}</td>
+                      <td className="py-2.5 px-2.5 text-store-text">{row.largo}</td>
+                      <td className="py-2.5 px-2.5 text-store-text">{row.anchoManga}</td>
+                      <td className="py-2.5 px-2.5 text-store-text">{row.largoManga}</td>
                     </tr>
                   );
                 })}
@@ -371,7 +371,7 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
           </div>
 
           {/* Nota Legal de Medición en Plano */}
-          <p className="text-[11px] font-mono text-[#ac8888] text-center leading-relaxed">
+          <p className="text-[11px] font-mono text-store-muted text-center leading-relaxed">
             {SIZE_CHART_FOOTNOTE}
           </p>
         </div>

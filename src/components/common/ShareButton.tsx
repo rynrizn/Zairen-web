@@ -21,7 +21,7 @@ export function ShareButton({ className = '', showText = false }: ShareButtonPro
         title="Compartir y ver QR"
         className={`relative flex items-center justify-center rounded-none transition-all cursor-pointer ${className}`}
       >
-        <QrCode className="w-4 h-4 text-[#FAF9F6] group-hover:text-[#dc143c] transition-colors" />
+        <QrCode className="w-4 h-4 text-store-text group-hover:text-store-accent transition-colors" />
         {showText && <span className="ml-2 text-xs font-mono uppercase tracking-wider">Compartir</span>}
       </button>
 
