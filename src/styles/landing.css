@@ -100,22 +100,6 @@
   line-height: .97;
 }
 
-.lab-section-list { display: grid; gap: .625rem; }
-.lab-section-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 3.5rem;
-  padding: .8rem 1rem;
-  border: 1px solid var(--store-border);
-  background: var(--store-raised);
-  color: var(--store-text);
-}
-.lab-section-link:hover { border-color: var(--store-accent); color: var(--store-accent); }
-.lab-section-link strong, .lab-section-link small { display: block; }
-.lab-section-link small { color: var(--store-muted); }
-.lab-arrow { font-size: 1.2rem; color: var(--store-accent); }
-
 .lab-story p, .lab-faq-list p {
   margin: 0 0 1rem;
   color: var(--store-muted);

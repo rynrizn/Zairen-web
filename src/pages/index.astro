@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/common/Navbar.astro';
 import Footer from '../components/common/Footer.astro';
 import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
+import SectionSpiral from '../components/home/SectionSpiral.astro';
 import { legacyCatalogUrl } from '../lib/storefrontRoutes';
 import '../styles/landing.css';
 
@@ -49,14 +50,7 @@ const sections = [
       <div>
         <h2 id="explore-title">Explora<br />Zairen Lab.</h2>
       </div>
-      <nav aria-label="Secciones de Zairen Lab" class="lab-section-list">
-        {sections.map(({ title, detail, href }) => (
-          <a href={href} class="lab-section-link">
-            <span><strong>{title}</strong><small>{detail}</small></span>
-            <span class="lab-arrow" aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </nav>
+      <SectionSpiral sections={sections} />
     </section>
 
     <section id="manifiesto" class="lab-story" aria-labelledby="story-title">
