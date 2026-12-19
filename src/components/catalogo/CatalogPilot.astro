@@ -1,0 +1,101 @@
+---
+import { pilotColors } from '../../lib/catalogPilot';
+
+interface Props { listingSlugs: Partial<Record<'blanco' | 'negro', string>>; }
+const { listingSlugs } = Astro.props;
+---
+
+<catalog-pilot class="catalog-pilot" aria-labelledby="pilot-name">
+  <div class="pilot-media">
+    {pilotColors.map((color, index) => (
+      <figure data-pilot-image={color.id} data-color={color.id} hidden={index !== 0}>
+        <img src={color.image} width="625" height="625" loading="lazy" decoding="async" alt={`Polera Logo F4 en color ${color.label.toLowerCase()}`} />
+      </figure>
+    ))}
+  </div>
+  <div class="pilot-copy">
+    <h2 id="pilot-name">Polera Logo F4</h2>
+    <fieldset>
+      <legend>Color</legend>
+      <div class="pilot-colors">
+        {pilotColors.map((color, index) => (
+          <label>
+            <input type="radio" name="pilot-color" value={color.id} checked={index === 0} />
+            <span class="pilot-swatch" data-color={color.id} aria-hidden="true"></span>
+            {color.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    {pilotColors.map((color, index) => (
+      <div data-pilot-info={color.id} hidden={index !== 0}>
+        {listingSlugs[color.id] ? <a href={`/producto/${encodeURIComponent(listingSlugs[color.id] ?? '')}`}>Ver ficha de la polera {color.label.toLowerCase()}</a> : <p>Vista previa del producto.</p>}
+      </div>
+    ))}
+  </div>
+</catalog-pilot>
+
+<script>
+  class CatalogPilot extends HTMLElement {
+    private events?: AbortController;
+
+    connectedCallback() {
+      this.events?.abort();
+      this.events = new AbortController();
+
+      const sync = () => {
+        const chosen = this.querySelector<HTMLInputElement>('input[name="pilot-color"]:checked')?.value;
+        for (const picture of this.querySelectorAll<HTMLElement>('[data-pilot-image]')) {
+          picture.hidden = picture.dataset.pilotImage !== chosen;
+        }
+        for (const info of this.querySelectorAll<HTMLElement>('[data-pilot-info]')) {
+          info.hidden = info.dataset.pilotInfo !== chosen;
+        }
+      };
+
+      this.addEventListener('change', sync, { signal: this.events.signal });
+      sync();
+    }
+
+    disconnectedCallback() { this.events?.abort(); }
+  }
+  if (!customElements.get('catalog-pilot')) customElements.define('catalog-pilot', CatalogPilot);
+</script>
+
+<style>
+  .catalog-pilot {
+    display: grid;
+    grid-template-columns: minmax(0, 21rem) 1fr;
+    gap: clamp(1rem, 4vw, 3rem);
+    align-items: center;
+    max-width: 82rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    margin: 0 auto 1.25rem;
+    border-bottom: 1px solid var(--store-border);
+  }
+  .pilot-media figure {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    aspect-ratio: 1;
+    box-shadow: inset 0 0 0 1px #8885;
+  }
+  .pilot-media figure[hidden] { display: none; }
+  .pilot-media img { width: 94%; height: 94%; object-fit: contain; filter: drop-shadow(0 10px 22px #0004); }
+  .pilot-media [data-color="blanco"] { background: #3b3733; }
+  .pilot-media [data-color="negro"] { background: #dcd5c8; }
+  .pilot-copy h2 { font: 700 clamp(1.7rem, 4vw, 3rem)/1.04 Poppins, sans-serif; margin-bottom: 1rem; }
+  .pilot-copy fieldset { margin-bottom: .75rem; }
+  .pilot-copy legend { font-weight: 650; }
+  .pilot-colors { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pilot-colors label { display: flex; position: relative; align-items: center; gap: .5rem; min-height: 44px; border: 1px solid var(--store-border); padding: .5rem .7rem; cursor: pointer; }
+  .pilot-colors label:has(:checked) { border-color: var(--store-accent); }
+  .pilot-colors label:has(:focus-visible) { outline: 2px solid var(--store-accent); outline-offset: 2px; }
+  .pilot-colors input { position: absolute; opacity: 0; }
+  .pilot-swatch { width: .85rem; height: .85rem; border: 1px solid #888; }
+  .pilot-swatch[data-color="blanco"] { background: #f4f1e8; }
+  .pilot-swatch[data-color="negro"] { background: #0c0c0c; }
+  .pilot-copy p { color: var(--store-muted); }
+  .pilot-copy a { color: var(--store-accent); text-decoration: underline; text-underline-offset: .25em; }
+  @media (max-width: 600px) { .catalog-pilot { grid-template-columns: 1fr; } }
+</style>

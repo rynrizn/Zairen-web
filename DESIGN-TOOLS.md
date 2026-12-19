@@ -15,3 +15,7 @@ Desde la raíz del proyecto, la instalación de la guía de plataforma se puede 
 ## Comprobación local
 
 Ejecutar `pnpm check`, `pnpm test` y `pnpm build`. La vista previa del catálogo puede usar la API pública de Supabase configurada o los datos del piloto. No se requieren credenciales administrativas para desarrollar la interfaz.
+
+## Piloto de catálogo
+
+Los dos enlaces WebP de Logo F4 respondieron con el formato RIFF/WEBP y canal alfa. En desarrollo o en una vista previa del rediseño, el catálogo presenta el diseño con selector blanco/negro. Para vincularlo a fichas reales, configura `PUBLIC_PILOT_WHITE_SLUG` y `PUBLIC_PILOT_BLACK_SLUG` con los slugs de los dos productos ya publicados en el entorno de prueba. Cada ficha conserva su registro, su precio, sus tallas, su stock y su galería.

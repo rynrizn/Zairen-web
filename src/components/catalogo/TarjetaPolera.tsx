@@ -1,3 +1,4 @@
+import { catalogImageSurface } from '../../lib/catalogPilot';
 import React, { useState, useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import { toast } from 'sonner';
@@ -212,7 +213,7 @@ export function TarjetaPolera({
       <div className="absolute bottom-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-store-action via-store-action-hover to-store-action group-hover:w-full transition-all duration-500 ease-out pointer-events-none z-20" />
 
       {/* Contenedor Fotográfico Orthogonal 4:5 con ajuste neutral para no recortar mangas */}
-      <div className="relative w-full aspect-[4/5] bg-store-surface overflow-hidden group/img">
+      <div className="relative w-full aspect-[4/5] bg-store-surface overflow-hidden group/img" data-product-surface={catalogImageSurface(activeImage)}>
         <a
           href={productUrl}
           onClick={handleCardClick}
