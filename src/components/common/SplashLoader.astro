@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../../config/site';
+import BrandMark from './BrandMark.astro';
 ---
 
 <div
@@ -14,13 +14,7 @@ import { siteConfig } from '../../config/site';
 
   <div class="w-full max-w-xs flex flex-col items-center text-center space-y-6">
     <!-- Logotipo Oficial Vectorial Limpio (Sin cajas ni marcos alrededor) -->
-    <div class="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center animate-fade-in">
-      <img
-        src="https://res.cloudinary.com/ds4qnoypm/image/upload/v1791690155/zairen_logo_oficial_nehjev.webp"
-        alt="Zairen Lab Logo Oficial"
-        class="w-full h-full object-contain filter drop-shadow-[0_0_20px_rgba(220,20,60,0.4)]"
-      />
-    </div>
+    <BrandMark variant="horizontal" alt="Zairen Lab" class="w-56 sm:w-64 animate-fade-in" />
 
     <!-- Barra de Progreso Minimalista -->
     <div class="w-full space-y-2 pt-2">

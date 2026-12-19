@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '../../config/site';
+import BrandMark from './BrandMark.astro';
 ---
 
 <footer class="footer-container relative z-10 w-full bg-[#0A0A0A] border-t border-[#1C1B1B] pt-16 pb-12 mt-auto transition-colors">
@@ -11,14 +12,7 @@ import { siteConfig } from '../../config/site';
       {/* Bloque de Marca (Sin cajas ni bordes que encierren el logo) */}
       <div class="lg:col-span-6 space-y-3">
         <a href="/" class="flex items-center gap-3 group w-fit">
-          <img
-            src="https://res.cloudinary.com/ds4qnoypm/image/upload/v1791690155/zairen_logo_oficial_nehjev.webp"
-            alt="Zairen Lab"
-            class="w-9 h-9 object-contain transition-transform group-hover:scale-105"
-          />
-          <span class="footer-brand-title font-display text-2xl font-extrabold uppercase tracking-widest text-[#FAF9F6]">
-            {siteConfig.name}
-          </span>
+          <BrandMark variant="horizontal" alt="Zairen Lab" class="w-56 sm:w-64 transition-transform group-hover:scale-105" />
         </a>
         <p class="font-mono text-xs text-[#8F8F8C] uppercase tracking-widest">
           EVOLUCIÓN CONSTANTE // IDENTIDAD PROPIA // NO DEFAULT.

@@ -1,0 +1,40 @@
+---
+interface Props {
+  variant?: 'symbol' | 'horizontal';
+  alt?: string;
+  class?: string;
+}
+
+const { variant = 'symbol', alt = '', class: className } = Astro.props;
+const asset = variant === 'horizontal' ? 'zairen-horizontal-rojo-contorno-oro' : 'zairen-isotipo';
+const width = variant === 'horizontal' ? 160 : 40;
+const height = variant === 'horizontal' ? 39 : 40;
+---
+
+<span class:list={['brand-mark', className]}>
+  <img class="brand-mark-dark" src={`/brand/${asset}-oscuro.svg`} width={width} height={height} alt={alt} />
+  <img class="brand-mark-light" src={`/brand/${asset}-claro.svg`} width={width} height={height} alt={alt} />
+</span>
+
+<style>
+  .brand-mark {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+  }
+
+  .brand-mark img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .brand-mark-light,
+  :global(html.light) .brand-mark-dark {
+    display: none;
+  }
+
+  :global(html.light) .brand-mark-light {
+    display: block;
+  }
+</style>
