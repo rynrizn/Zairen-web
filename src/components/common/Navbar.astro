@@ -22,41 +22,35 @@ const { activePath = '/' } = Astro.props;
     class="w-full bg-store-raised text-store-text border-b border-store-edge/40 text-center py-1.5 px-4 font-mono text-[11px] uppercase tracking-wider relative z-50 flex items-center justify-center gap-3 transition-colors"
   >
     <span class="w-1.5 h-1.5 rounded-none bg-store-heritage animate-pulse shrink-0"></span>
-    <a id="top-promo-banner-link" href="#catalogo" class="hover:text-store-accent transition-colors truncate">
+    <a id="top-promo-banner-link" href="/catalogo#catalogo" class="hover:text-store-accent transition-colors truncate">
       <span id="top-promo-banner-text">NUEVO DROP 2026 // ENVÍOS A TODA BOLIVIA</span>
     </a>
   </div>
   <div class="h-16 w-full max-w-[1440px] mx-auto px-4 md:px-8 flex items-center justify-between">
     
     <!-- Logotipo Oficial Suelto & Limpio (Sin cajas ni marcos que lo encierren) -->
-    <a href="/" class="flex items-center gap-3 group">
+    <a href="/" aria-label="Zairen Lab, inicio" class="flex shrink-0 items-center gap-3 group">
       <BrandMark class="w-8 sm:w-9 transition-transform duration-300 group-hover:scale-105" />
-      <span class="navbar-logo-text font-display text-base md:text-lg font-extrabold text-store-text tracking-widest uppercase transition-colors">
+      <span class="navbar-logo-text hidden sm:inline font-display text-base md:text-lg font-extrabold text-store-text tracking-widest uppercase transition-colors">
         {siteConfig.name}
       </span>
     </a>
 
     <!-- Enlaces Centrales (Desktop) - Catálogo y Contacto -->
-    <nav class="hidden md:flex items-center gap-8">
+    <nav class="flex items-center gap-1 min-[380px]:gap-2 md:gap-8" aria-label="Navegación principal">
       <a
-        href="/"
-        aria-current={activePath === '/' || activePath === '/catalogo' ? 'page' : undefined}
-        class={`navbar-link text-xs font-mono uppercase tracking-widest transition-colors ${
-          activePath === '/' || activePath === '/catalogo'
-            ? 'text-store-text font-bold border-b-2 border-store-edge pb-1'
-            : 'text-store-muted hover:text-store-text'
-        }`}
+        href="/catalogo"
+        aria-current={activePath === '/catalogo' ? 'page' : undefined}
+        class="navbar-link"
       >
         Catálogo
       </a>
       <a
-        href={`https://wa.me/${siteConfig.whatsapp.number}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="navbar-link text-xs font-mono uppercase tracking-widest text-store-muted hover:text-store-text transition-colors flex items-center gap-1.5"
+        href="/contacto"
+        aria-current={activePath === '/contacto' ? 'page' : undefined}
+        class="navbar-link"
       >
-        <span class="w-1.5 h-1.5 rounded-none bg-emerald-400"></span>
-        <span>Contacto</span>
+        Contacto
       </a>
     </nav>
 
@@ -90,9 +84,32 @@ const { activePath = '/' } = Astro.props;
   :global(body.has-promo-banner) main {
     padding-top: 6.5rem !important;
   }
-  .navbar-link[aria-current="page"] {
+  .navbar-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: clamp(.2rem, 1vw, .7rem);
+    color: var(--store-muted);
+    font-size: clamp(.7rem, 1vw, .875rem);
+    font-weight: 600;
+    transition: color .24s ease;
+  }
+  .navbar-link::after {
+    position: absolute;
+    content: "";
+    inset: auto .2rem .35rem;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--store-accent);
+    transform: scaleX(0);
+    transition: transform .24s ease;
+  }
+  .navbar-link:is(:hover, [aria-current="page"]) {
     color: var(--store-accent);
   }
+  .navbar-link:is(:focus-visible, [aria-current="page"])::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .navbar-link, .navbar-link::after { transition: none; } }
   :global(html.light) #mobile-top-menu {
     background-color: rgba(255, 255, 255, 0.98) !important;
     border-color: #DCD9D2 !important;

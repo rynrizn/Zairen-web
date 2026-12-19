@@ -76,7 +76,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
     setSelectedProductForModal(product);
     if (typeof window !== 'undefined') {
       const productPath = `/producto/${product.slug || product.id}`;
-      window.history.pushState({ modalOpen: true, id: product.id }, '', productPath);
+      window.history.pushState({ ...window.history.state, zairenCatalogModal: true }, '', productPath);
     }
   };
 
@@ -84,17 +84,14 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
   const handleCloseProductModal = () => {
     setSelectedProductForModal(null);
     if (typeof window !== 'undefined') {
-      if (window.location.pathname.startsWith('/producto')) {
-        const search = window.location.search;
-        window.history.pushState({}, '', '/' + search);
-      }
+      if (window.history.state?.zairenCatalogModal) window.history.back();
     }
   };
 
   // Escuchar popstate para sincronización con historial (Atrás/Adelante)
   useEffect(() => {
     const handlePopStateModal = () => {
-      if (window.location.pathname.startsWith('/producto')) {
+      if (window.location.pathname.startsWith('/producto/')) {
         const slugOrId = window.location.pathname.replace('/producto/', '').replace(/\/$/, '');
         const found = initialProducts.find((p) => p.slug === slugOrId || p.id === slugOrId);
         if (found) {
@@ -140,13 +137,15 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
   // 2. Escuchar cambios de historial en el navegador (botón Atrás / Adelante)
   useEffect(() => {
     const handlePopState = () => {
+      if (window.location.pathname.replace(/\/$/, '') !== '/catalogo') return;
       const params = new URLSearchParams(window.location.search);
-      const col = params.get('coleccion') || 'todas';
-      setSelectedCollection(col);
+      const col = params.get('coleccion')?.toLowerCase();
+      setSelectedCollection(collections.find((item) => item.slug.toLowerCase() === col)?.slug ?? 'todas');
+      if (params.get('filtro') === 'favoritos') setCommercialFilter('favoritos');
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [collections]);
 
   // 3. Handler de selección con sincronización pushState
   const handleCollectionSelect = (slug: string) => {

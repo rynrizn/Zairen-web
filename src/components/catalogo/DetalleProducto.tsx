@@ -123,7 +123,7 @@ export function DetalleProducto({
             La prenda solicitada no cuenta con un identificador válido o ha sido retirada del catálogo.
           </p>
           <a
-            href="/"
+            href="/catalogo"
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-store-action hover:bg-store-action text-store-ink hover:text-store-ink font-mono text-xs font-bold uppercase tracking-wider transition-colors"
           >
             ← Volver al Catálogo
@@ -285,7 +285,7 @@ export function DetalleProducto({
       {!isModal && (
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <a
-            href="/"
+            href="/catalogo"
             className="inline-flex items-center gap-2.5 px-4 py-2 text-xs font-mono uppercase tracking-wider font-bold text-store-text bg-store-raised hover:bg-store-action hover:text-store-ink border border-store-border hover:border-store-edge transition-all cursor-pointer group shadow-sm rounded-none"
           >
             <span className="transform group-hover:-translate-x-1 transition-transform">←</span>
@@ -293,7 +293,7 @@ export function DetalleProducto({
           </a>
 
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-store-muted">
-            <a href="/" className="hover:text-white transition-colors">Catálogo</a>
+            <a href="/catalogo" className="hover:text-white transition-colors">Catálogo</a>
             <span>/</span>
             <span className="text-store-accent font-bold uppercase">{seccionTexto}</span>
             <span>/</span>
