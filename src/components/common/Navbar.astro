@@ -22,7 +22,7 @@ const { activePath = '/' } = Astro.props;
     class="w-full bg-store-raised text-store-text border-b border-store-edge/40 text-center py-1.5 px-4 font-mono text-[11px] uppercase tracking-wider relative z-50 flex items-center justify-center gap-3 transition-colors"
   >
     <span class="w-1.5 h-1.5 rounded-none bg-store-heritage animate-pulse shrink-0"></span>
-    <a id="top-promo-banner-link" href="#catalogo" class="hover:text-store-accent transition-colors truncate">
+    <a id="top-promo-banner-link" href="/catalogo#catalogo" class="hover:text-store-accent transition-colors truncate">
       <span id="top-promo-banner-text">NUEVO DROP 2026 // ENVÍOS A TODA BOLIVIA</span>
     </a>
   </div>
@@ -39,10 +39,10 @@ const { activePath = '/' } = Astro.props;
     <!-- Enlaces Centrales (Desktop) - Catálogo y Contacto -->
     <nav class="hidden md:flex items-center gap-8">
       <a
-        href="/"
-        aria-current={activePath === '/' || activePath === '/catalogo' ? 'page' : undefined}
+        href="/catalogo"
+        aria-current={activePath === '/catalogo' ? 'page' : undefined}
         class={`navbar-link text-xs font-mono uppercase tracking-widest transition-colors ${
-          activePath === '/' || activePath === '/catalogo'
+          activePath === '/catalogo'
             ? 'text-store-text font-bold border-b-2 border-store-edge pb-1'
             : 'text-store-muted hover:text-store-text'
         }`}
@@ -50,12 +50,10 @@ const { activePath = '/' } = Astro.props;
         Catálogo
       </a>
       <a
-        href={`https://wa.me/${siteConfig.whatsapp.number}`}
-        target="_blank"
-        rel="noopener noreferrer"
+        href="/contacto"
         class="navbar-link text-xs font-mono uppercase tracking-widest text-store-muted hover:text-store-text transition-colors flex items-center gap-1.5"
       >
-        <span class="w-1.5 h-1.5 rounded-none bg-emerald-400"></span>
+        <span class="w-1.5 h-1.5 bg-store-heritage" aria-hidden="true"></span>
         <span>Contacto</span>
       </a>
     </nav>

@@ -30,14 +30,14 @@ export function BottomNavMobile() {
 
           {/* 2. Marca & Drops */}
           <a
-            href="/marca"
+            href="/catalogo"
             className="flex flex-col items-center gap-1 py-1 px-3 text-store-text hover:text-store-accent transition-colors"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
               <line x1="7" y1="7" x2="7.01" y2="7" />
             </svg>
-            <span className="text-[10px] font-mono tracking-wider uppercase font-medium">Marca</span>
+            <span className="text-[10px] font-mono tracking-wider uppercase font-medium">Catálogo</span>
           </a>
 
           {/* 3. Compartir / QR */}
