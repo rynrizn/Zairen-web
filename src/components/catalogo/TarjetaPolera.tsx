@@ -202,17 +202,17 @@ export function TarjetaPolera({
 
   return (
     <article
-      className={`group relative flex flex-col bg-[#141416] border transition-all duration-300 ease-out p-3 shadow-lg hover:-translate-y-1.5 overflow-hidden ${
+      className={`group relative flex flex-col bg-store-raised border transition-all duration-300 ease-out p-3 shadow-lg hover:-translate-y-1.5 overflow-hidden ${
         isSoldOut
           ? 'border-red-950/40 opacity-70 grayscale-[25%]'
-          : 'border-[#201f1f] hover:border-[#dc143c]/60 hover:shadow-[0_16px_36px_rgba(220,20,60,0.20)]'
+          : 'border-store-border hover:border-store-edge/60 hover:shadow-[0_16px_36px_rgba(184,149,79,0.20)]'
       }`}
     >
       {/* Micro-línea de acento carmesí Zen en la base al hacer hover */}
-      <div className="absolute bottom-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-[#dc143c] via-[#ff2d55] to-[#dc143c] group-hover:w-full transition-all duration-500 ease-out pointer-events-none z-20" />
+      <div className="absolute bottom-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-store-action via-store-action-hover to-store-action group-hover:w-full transition-all duration-500 ease-out pointer-events-none z-20" />
 
       {/* Contenedor Fotográfico Orthogonal 4:5 con ajuste neutral para no recortar mangas */}
-      <div className="relative w-full aspect-[4/5] bg-[#0E0F11] overflow-hidden group/img">
+      <div className="relative w-full aspect-[4/5] bg-store-surface overflow-hidden group/img">
         <a
           href={productUrl}
           onClick={handleCardClick}
@@ -248,7 +248,7 @@ export function TarjetaPolera({
                 setActiveImgIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
               }}
               aria-label="Ver imagen anterior"
-              className="absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/75 hover:bg-[#dc143c] text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-20 cursor-pointer rounded-none border border-white/10"
+              className="absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/75 hover:bg-store-action text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-20 cursor-pointer rounded-none border border-white/10"
             >
               <span className="text-xs">‹</span>
             </button>
@@ -262,7 +262,7 @@ export function TarjetaPolera({
                 setActiveImgIndex((prev) => (prev + 1) % allImages.length);
               }}
               aria-label="Ver imagen siguiente"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/75 hover:bg-[#dc143c] text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-20 cursor-pointer rounded-none border border-white/10"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/75 hover:bg-store-action text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-20 cursor-pointer rounded-none border border-white/10"
             >
               <span className="text-xs">›</span>
             </button>
@@ -281,7 +281,7 @@ export function TarjetaPolera({
                   aria-label={`Ver foto ${idx + 1}`}
                   className={`h-1 transition-all cursor-pointer rounded-none ${
                     activeImgIndex === idx
-                      ? 'w-4 bg-[#dc143c]'
+                      ? 'w-4 bg-store-action'
                       : 'w-1.5 bg-white/40 hover:bg-white/80'
                   }`}
                 />
@@ -304,7 +304,7 @@ export function TarjetaPolera({
                 </span>
               )}
               {estadoComercial === 'promocion' && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#dc143c]/90 text-white border border-[#ff4d6d]/40 backdrop-blur-sm shadow-[0_0_8px_rgba(220,20,60,0.5)]">
+                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-action text-store-ink border border-store-edge">
                   PROMO
                 </span>
               )}
@@ -314,12 +314,12 @@ export function TarjetaPolera({
                 </span>
               )}
               {estadoComercial === 'nuevo' && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#047857]/90 text-[#a7f3d0] border border-[#10b981]/40 backdrop-blur-sm shadow-[0_0_8px_rgba(16,185,129,0.3)]">
+                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-raised text-store-accent border border-store-edge/60">
                   NUEVO
                 </span>
               )}
               {(estadoComercial === 'ninguno' || estadoComercial === 'disponible') && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#141416]/90 text-[#FAF9F6] border border-white/20 backdrop-blur-sm">
+                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-raised/90 text-store-text border border-white/20 backdrop-blur-sm">
                   DISPONIBLE
                 </span>
               )}
@@ -339,31 +339,31 @@ export function TarjetaPolera({
           title={isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}
           className={`absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-none border flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm ${
             isFav
-              ? 'bg-[#dc143c] border-[#dc143c] text-white shadow-[0_0_12px_rgba(220,20,60,0.6)]'
-              : 'bg-[#141416]/80 hover:bg-[#141416] text-[#ac8888] hover:text-white border-white/20 hover:border-[#dc143c]'
+              ? 'bg-store-action border-store-edge text-store-ink shadow-[0_0_12px_rgba(184,149,79,0.6)]'
+              : 'bg-store-raised/80 hover:bg-store-raised text-store-muted hover:text-white border-white/20 hover:border-store-edge'
           }`}
         >
-          <Heart className={`w-4 h-4 ${isFav ? 'fill-current text-white' : ''}`} />
+          <Heart className={`w-4 h-4 ${isFav ? 'fill-current text-store-text' : ''}`} />
         </button>
       </div>
 
       {/* Ficha Inferior con Información de Prenda */}
       <div className="flex flex-col flex-1 justify-between gap-3 pt-3 px-1">
         <div>
-          <span className="text-[10px] font-mono text-[#dc143c] uppercase tracking-widest block font-bold">
+          <span className="text-[10px] font-mono text-store-accent uppercase tracking-widest block font-bold">
             {coleccion}
           </span>
           <a href={productUrl} onClick={handleCardClick} className="block mt-0.5">
-            <h3 className="font-display text-sm md:text-base font-bold text-[#FAF9F6] uppercase tracking-tight line-clamp-1 group-hover:text-[#dc143c] transition-colors">
+            <h3 className="font-display text-sm md:text-base font-bold text-store-text uppercase tracking-tight line-clamp-1 group-hover:text-store-accent transition-colors">
               {nombre}
             </h3>
           </a>
-          <p className="text-xs font-body text-[#ac8888] line-clamp-1 mt-0.5">
+          <p className="text-xs font-body text-store-muted line-clamp-1 mt-0.5">
             {subtitulo}
           </p>
         </div>
 
-        <div className="pt-2 flex flex-col gap-2.5 border-t border-[#201f1f]">
+        <div className="pt-2 flex flex-col gap-2.5 border-t border-store-border">
           {/* Selector de Tallas Cuadrado / Ortogonal */}
           <div className="flex items-center gap-1.5">
             {tallas.map((talla) => {
@@ -379,10 +379,10 @@ export function TarjetaPolera({
                   title={isTallaAgotada ? `Talla ${talla} agotada` : `Talla ${talla}`}
                   className={`w-7 h-7 text-xs font-mono font-bold flex items-center justify-center transition-all border ${
                     isTallaAgotada
-                      ? 'bg-[#141416]/50 text-[#8F8F8C]/40 border-white/[0.04] line-through cursor-not-allowed opacity-30 pointer-events-none'
+                      ? 'bg-store-raised/50 text-store-muted/40 border-white/[0.04] line-through cursor-not-allowed opacity-30 pointer-events-none'
                       : isSelected
-                      ? 'bg-[#dc143c] text-white border-[#dc143c] shadow-[0_0_10px_rgba(220,20,60,0.5)] cursor-pointer active:scale-90'
-                      : 'bg-[#1c1b1b] text-[#e6bdbc] hover:bg-[#2a2a2a] hover:text-white border-white/[0.08] cursor-pointer active:scale-90'
+                      ? 'bg-store-action text-store-ink border-store-edge shadow-[0_0_10px_rgba(184,149,79,0.5)] cursor-pointer active:scale-90'
+                      : 'bg-store-panel text-store-accent hover:bg-store-panel hover:text-white border-white/[0.08] cursor-pointer active:scale-90'
                   }`}
                 >
                   {talla}
@@ -394,10 +394,10 @@ export function TarjetaPolera({
           {/* Precio y Botón Agregar Carrito Cuadrado / Ortogonal */}
           <div className="flex items-center justify-between pt-1">
             <div className="flex flex-col">
-              <span className="text-[9px] font-mono text-[#ac8888] uppercase tracking-wider">
+              <span className="text-[9px] font-mono text-store-muted uppercase tracking-wider">
                 PRECIO
               </span>
-              <span className="font-mono text-base md:text-lg font-bold text-[#FAF9F6] tracking-tight">
+              <span className="font-mono text-base md:text-lg font-bold text-store-text tracking-tight">
                 {formatCurrency(precio)}
               </span>
             </div>
@@ -423,12 +423,12 @@ export function TarjetaPolera({
                 onClick={(e) => e.stopPropagation()}
                 title={`Consultar por ${priorityChannel.name}`}
                 aria-label={`Consultar ${nombre} por ${priorityChannel.name}`}
-                className="w-9 h-9 shrink-0 flex items-center justify-center font-bold transition-all border bg-[#141416] hover:bg-[#201f1f] text-[#ac8888] hover:text-[#dc143c] border-[#201f1f] hover:border-[#dc143c] cursor-pointer active:scale-95 mr-1.5 rounded-none"
+                className="w-9 h-9 shrink-0 flex items-center justify-center font-bold transition-all border bg-store-raised hover:bg-store-panel text-store-muted hover:text-store-accent border-store-border hover:border-store-edge cursor-pointer active:scale-95 mr-1.5 rounded-none"
               >
                 {priorityChannel.type === 'whatsapp' ? (
                   <MessageCircle className="w-4 h-4 text-emerald-400" />
                 ) : (
-                  <AtSign className="w-4 h-4 text-[#ac8888]" />
+                  <AtSign className="w-4 h-4 text-store-muted" />
                 )}
               </a>
             )}
@@ -440,10 +440,10 @@ export function TarjetaPolera({
               title="Añadir a la bolsa"
               className={`w-9 h-9 shrink-0 flex items-center justify-center font-bold transition-all cursor-pointer border active:scale-95 ${
                 isSoldOut
-                  ? 'bg-[#1c1b1b] text-[#5c3f3f] border-[#201f1f] cursor-not-allowed'
+                  ? 'bg-store-panel text-[#5c3f3f] border-store-border cursor-not-allowed'
                   : isAdded
-                  ? 'bg-[#047857] text-white border-[#10b981]'
-                  : 'bg-[#FAF9F6] hover:bg-[#dc143c] text-[#0A0A0A] hover:text-white border-[#FAF9F6] hover:border-[#dc143c]'
+                  ? 'bg-[#047857] text-store-text border-[#10b981]'
+                  : 'bg-store-action hover:bg-store-action text-store-ink hover:text-store-ink border-[#FAF9F6] hover:border-store-edge'
               }`}
             >
               <MorphIcon

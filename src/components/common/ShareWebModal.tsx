@@ -198,7 +198,7 @@ export function ShareWebModal({ isOpen, onClose }: ShareWebModalProps) {
         {/* Contenedor de la Tarjeta del Modal con 'relative' estricto para anclar la 'X' dentro del cuadro */}
         <div
           ref={modalRef}
-          className="relative w-full sm:max-w-md max-h-[90dvh] overflow-y-auto bg-[#0A0A0A] border-t sm:border border-[#201f1f] rounded-none p-5 sm:p-6 shadow-[0_24px_64px_rgba(0,0,0,0.95)] flex flex-col items-center text-center space-y-4 animate-in slide-in-from-bottom duration-300 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6"
+          className="relative w-full sm:max-w-md max-h-[90dvh] overflow-y-auto bg-store-surface border-t sm:border border-store-border rounded-none p-5 sm:p-6 shadow-[0_24px_64px_rgba(0,0,0,0.95)] flex flex-col items-center text-center space-y-4 animate-in slide-in-from-bottom duration-300 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6"
           style={{
             transform: dragOffset > 0 ? `translateY(${dragOffset}px)` : undefined,
             transition: dragOffset > 0 ? 'none' : 'transform 200ms ease-out',
@@ -217,27 +217,27 @@ export function ShareWebModal({ isOpen, onClose }: ShareWebModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
-            className="absolute top-3.5 right-3.5 w-8 h-8 rounded-none bg-[#141416] hover:bg-[#dc143c] text-[#ac8888] hover:text-white flex items-center justify-center transition-colors cursor-pointer z-20 border border-[#201f1f] shadow-md"
+            className="absolute top-3.5 right-3.5 w-8 h-8 rounded-none bg-store-raised hover:bg-store-action text-store-muted hover:text-store-ink flex items-center justify-center transition-colors cursor-pointer z-20 border border-store-border shadow-md"
           >
             <X className="w-4 h-4" />
           </button>
 
           {/* Encabezado */}
           <div className="space-y-1 pt-1 pr-6">
-            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-none bg-[#dc143c]/15 text-[#ffb3b3] border border-[#dc143c]/30 text-[10px] font-mono uppercase tracking-widest font-bold">
-              <span className="w-1.5 h-1.5 rounded-none bg-[#dc143c] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-none bg-store-action/15 text-store-accent border border-store-edge/30 text-[10px] font-mono uppercase tracking-widest font-bold">
+              <span className="w-1.5 h-1.5 rounded-none bg-store-action animate-pulse" />
               COMPARTIR TIENDA OFICIAL
             </div>
-            <h3 id="share-modal-title" className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-[#FAF9F6] pt-1">
+            <h3 id="share-modal-title" className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-store-text pt-1">
               {siteConfig.name}
             </h3>
-            <p className="text-[11px] font-mono text-[#ac8888]">
+            <p className="text-[11px] font-mono text-store-muted">
               Evolución constante // Escanea para ingresar al catálogo
             </p>
           </div>
 
           {/* Contenedor Código QR Local (Generación instantánea DataURL en memoria) */}
-          <div className="relative p-3 rounded-none bg-white border border-[#201f1f] shadow-inner shrink-0 flex items-center justify-center min-w-[240px] min-h-[240px]">
+          <div className="relative p-3 rounded-none bg-white border border-store-border shadow-inner shrink-0 flex items-center justify-center min-w-[240px] min-h-[240px]">
             {isGenerating || !qrCodeDataUrl ? (
               <div className="absolute inset-0 flex items-center justify-center bg-white/95 z-10">
                 <span className="w-5 h-5 border-2 border-black/20 border-t-black rounded-none animate-spin" />
@@ -252,7 +252,7 @@ export function ShareWebModal({ isOpen, onClose }: ShareWebModalProps) {
             )}
           </div>
 
-          <div className="text-[10px] font-mono text-[#ac8888] tracking-wider uppercase -mt-2">
+          <div className="text-[10px] font-mono text-store-muted tracking-wider uppercase -mt-2">
             Escaneo instantáneo con cámara móvil
           </div>
 
@@ -260,16 +260,16 @@ export function ShareWebModal({ isOpen, onClose }: ShareWebModalProps) {
           <button
             type="button"
             onClick={handleDownloadQR}
-            className="w-full py-2 px-3 rounded-none bg-[#141416] hover:bg-[#201f1f] border border-[#201f1f] hover:border-[#dc143c] text-xs font-mono text-[#FAF9F6] uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full py-2 px-3 rounded-none bg-store-raised hover:bg-store-panel border border-store-border hover:border-store-edge text-xs font-mono text-store-text uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#dc143c]" />
+            <Download className="w-3.5 h-3.5 text-store-accent" />
             <span>Descargar QR en Alta Calidad (PNG)</span>
           </button>
 
           {/* Input con URL & Botón Copiar */}
           <div className="w-full space-y-2.5">
-            <div className="flex items-center gap-2 p-1.5 pl-3 rounded-none bg-[#141416] border border-[#201f1f]">
-              <span className="text-[11px] font-mono text-[#ac8888] truncate flex-1 text-left select-all">
+            <div className="flex items-center gap-2 p-1.5 pl-3 rounded-none bg-store-raised border border-store-border">
+              <span className="text-[11px] font-mono text-store-muted truncate flex-1 text-left select-all">
                 {shareUrl}
               </span>
               <button
@@ -278,7 +278,7 @@ export function ShareWebModal({ isOpen, onClose }: ShareWebModalProps) {
                 className={`px-3.5 py-1.5 rounded-none text-xs font-mono uppercase tracking-wider font-bold transition-all cursor-pointer shrink-0 border flex items-center gap-1.5 ${
                   copied
                     ? 'bg-emerald-600 text-white border-emerald-600'
-                    : 'bg-[#dc143c] hover:bg-[#b01030] text-white border-[#dc143c]'
+                    : 'bg-store-action hover:bg-store-action-hover text-store-ink border-store-edge'
                 }`}
               >
                 {copied ? (
@@ -303,7 +303,7 @@ export function ShareWebModal({ isOpen, onClose }: ShareWebModalProps) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-2.5 px-2 rounded-none bg-[#141416] hover:bg-[#201f1f] text-[#FAF9F6] border border-[#201f1f] text-[10px] font-mono uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-1.5"
+                className="py-2.5 px-2 rounded-none bg-store-raised hover:bg-store-panel text-store-text border border-store-border text-[10px] font-mono uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-1.5"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
                 <span>WhatsApp</span>
@@ -312,9 +312,9 @@ export function ShareWebModal({ isOpen, onClose }: ShareWebModalProps) {
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="py-2.5 px-2 rounded-none bg-[#141416] hover:bg-[#201f1f] text-[#FAF9F6] border border-[#201f1f] text-[10px] font-mono uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-2.5 px-2 rounded-none bg-store-raised hover:bg-store-panel text-store-text border border-store-border text-[10px] font-mono uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Share2 className="w-3.5 h-3.5 text-[#dc143c]" />
+                <Share2 className="w-3.5 h-3.5 text-store-accent" />
                 <span>Más Opciones...</span>
               </button>
             </div>

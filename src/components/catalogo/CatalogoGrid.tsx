@@ -352,12 +352,12 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
       {/* ========================================================== */}
       <div className="relative flex flex-col justify-center mb-8 py-6 sm:py-8">
         {/* Halo de Brillo Radial Difuso Completo (Sin cortes de overflow) */}
-        <div className="absolute right-0 sm:right-6 md:right-10 top-1/2 -translate-y-1/2 w-48 sm:w-60 md:w-72 h-48 sm:h-60 md:h-72 bg-[radial-gradient(ellipse_at_center,_rgba(220,20,60,0.25)_0%,_rgba(220,20,60,0.08)_45%,_transparent_75%)] pointer-events-none z-0 blur-xl select-none" />
+        <div className="absolute right-0 sm:right-6 md:right-10 top-1/2 -translate-y-1/2 w-48 sm:w-60 md:w-72 h-48 sm:h-60 md:h-72 bg-[radial-gradient(ellipse_at_center,_rgba(184,149,79,0.25)_0%,_rgba(184,149,79,0.08)_45%,_transparent_75%)] pointer-events-none z-0 blur-xl select-none" />
 
         {/* Isotipo Hexagonal Watermark (Entero, sin cortes, con opacidad visible y resplandor carmesí completo) */}
-        <div className="absolute right-2 sm:right-6 md:right-10 top-1/2 -translate-y-1/2 pointer-events-none z-0 opacity-55 select-none h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 filter contrast-110 drop-shadow-[0_0_28px_rgba(220,20,60,0.5)]">
+        <div className="absolute right-2 sm:right-6 md:right-10 top-1/2 -translate-y-1/2 pointer-events-none z-0 opacity-55 select-none h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 filter contrast-110 drop-shadow-[0_0_28px_rgba(184,149,79,0.5)]">
           <img
-            src="https://res.cloudinary.com/ds4qnoypm/image/upload/v1791690155/zairen_logo_oficial_nehjev.webp"
+            src="/brand/zairen-isotipo-claro.svg"
             alt="Zairen Lab Isotipo Hexagonal"
             className="w-full h-full object-contain"
           />
@@ -366,15 +366,15 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
         {/* Tipografía de Cabecera al Frente */}
         <div className="relative z-10 space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-none bg-[#dc143c]"></span>
-            <span className="text-[11px] font-mono text-[#ffb3b3] uppercase tracking-widest font-bold">
+            <span className="w-2 h-2 rounded-none bg-store-action"></span>
+            <span className="text-[11px] font-mono text-store-accent uppercase tracking-widest font-bold">
               CATÁLOGO OFICIAL
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-[#FAF9F6] uppercase">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-store-text uppercase">
             ZAIREN <span className="font-normal tracking-wider font-['Noto_Sans_JP',sans-serif]" style={{ color: '#DC143C', WebkitTextStroke: '1.5px #B8954F', paintOrder: 'stroke fill' }}>ザイレン</span>
           </h1>
-          <p className="text-xs sm:text-sm font-mono text-[#ac8888] tracking-wider pt-1">
+          <p className="text-xs sm:text-sm font-mono text-store-muted tracking-wider pt-1">
             Evolving Without Losing Identity
           </p>
         </div>
@@ -397,13 +397,13 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar prenda o colección..."
-              className="w-full h-11 bg-[#141416] border border-[#201f1f] focus:border-[#dc143c] rounded-none px-4 py-2.5 pr-11 text-xs md:text-sm font-mono text-[#e5e2e1] placeholder:text-[#ac8888] focus:outline-none transition-colors"
+              className="w-full h-11 bg-store-raised border border-store-border focus:border-store-edge rounded-none px-4 py-2.5 pr-11 text-xs md:text-sm font-mono text-store-text placeholder:text-store-muted focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 text-xs text-[#ac8888] hover:text-white cursor-pointer flex items-center justify-center transition-colors"
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 text-xs text-store-muted hover:text-white cursor-pointer flex items-center justify-center transition-colors"
                 aria-label="Limpiar búsqueda"
               >
                 <X className="w-4 h-4" />
@@ -418,7 +418,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
             title="Crea tu propio diseño en una polera con CustomyTee"
             className="customizer-cta-btn group h-11 px-4 sm:px-5 rounded-none font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 shrink-0 transition-all cursor-pointer"
           >
-            <Shirt className="w-4 h-4 text-[#dc143c] group-hover:text-white transition-colors shrink-0" />
+            <Shirt className="w-4 h-4 text-store-accent group-hover:text-white transition-colors shrink-0" />
             <span className="whitespace-nowrap">Personalizar Polera</span>
             <ArrowUpRight className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
           </a>
@@ -447,7 +447,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
               aria-label="Ordenar catálogo por"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="h-10 sm:h-9 bg-[#141416] border border-[#201f1f] text-[#e5e2e1] text-xs font-mono rounded-none px-3 py-2 focus:outline-none focus:border-[#dc143c] cursor-pointer flex-1 sm:flex-initial"
+              className="h-10 sm:h-9 bg-store-raised border border-store-border text-store-text text-xs font-mono rounded-none px-3 py-2 focus:outline-none focus:border-store-edge cursor-pointer flex-1 sm:flex-initial"
             >
               <option value="recientes">Más Recientes</option>
               <option value="disponibles">Disponibles Primero</option>
@@ -462,21 +462,21 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
               type="button"
               onClick={() => setIsGuiaOpen(true)}
               title="Ver medidas en centímetros de prendas"
-              className="h-10 sm:h-9 px-3 py-2 bg-[#141416] hover:bg-[#201f1f] border border-[#201f1f] hover:border-[#dc143c] text-[#e5e2e1] text-xs font-mono rounded-none flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+              className="h-10 sm:h-9 px-3 py-2 bg-store-raised hover:bg-store-panel border border-store-border hover:border-store-edge text-store-text text-xs font-mono rounded-none flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
             >
-              <Ruler className="w-4 h-4 text-[#dc143c]" />
+              <Ruler className="w-4 h-4 text-store-accent" />
               <span className="hidden sm:inline">Guía de Tallas</span>
               <span className="sm:hidden">Tallas</span>
             </button>
 
             {/* Toggle de Densidad Móvil (1 o 2 columnas) */}
-            <div className="flex sm:hidden items-center bg-[#141416] border border-[#201f1f] p-0.5 shrink-0 h-10">
+            <div className="flex sm:hidden items-center bg-store-raised border border-store-border p-0.5 shrink-0 h-10">
               <button
                 type="button"
                 onClick={() => setMobileDensity('compact')}
                 title="2 Columnas compactas"
                 className={`h-full px-2.5 text-[10px] font-mono uppercase cursor-pointer flex items-center justify-center ${
-                  mobileDensity === 'compact' ? 'bg-[#dc143c] text-white font-bold' : 'text-[#ac8888]'
+                  mobileDensity === 'compact' ? 'bg-store-action text-store-ink font-bold' : 'text-store-muted'
                 }`}
               >
                 2 Col
@@ -486,7 +486,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
                 onClick={() => setMobileDensity('large')}
                 title="1 Columna grande"
                 className={`h-full px-2.5 text-[10px] font-mono uppercase cursor-pointer flex items-center justify-center ${
-                  mobileDensity === 'large' ? 'bg-[#dc143c] text-white font-bold' : 'text-[#ac8888]'
+                  mobileDensity === 'large' ? 'bg-store-action text-store-ink font-bold' : 'text-store-muted'
                 }`}
               >
                 1 Col
@@ -499,9 +499,9 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
                 type="button"
                 onClick={toggleAllSections}
                 title={areAllCollapsed ? 'Expandir todas las secciones' : 'Contraer todas las secciones'}
-                className="h-10 sm:h-9 px-3 py-2 bg-[#141416] hover:bg-[#201f1f] border border-[#201f1f] hover:border-[#dc143c] text-[#e5e2e1] text-xs font-mono rounded-none flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                className="h-10 sm:h-9 px-3 py-2 bg-store-raised hover:bg-store-panel border border-store-border hover:border-store-edge text-store-text text-xs font-mono rounded-none flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
               >
-                <span className="text-[#dc143c] font-bold">{areAllCollapsed ? '⊞' : '⊟'}</span>
+                <span className="text-store-accent font-bold">{areAllCollapsed ? '⊞' : '⊟'}</span>
                 <span className="hidden sm:inline">{areAllCollapsed ? 'Expandir Todo' : 'Contraer Todo'}</span>
               </button>
             )}
@@ -520,8 +520,8 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
             onClick={() => setCommercialFilter('todos')}
             className={`px-3 py-1 rounded-none text-[11px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer border whitespace-nowrap ${
               commercialFilter === 'todos'
-                ? 'bg-[#FAF9F6] text-black border-[#FAF9F6]'
-                : 'bg-[#141416] text-[#b3b3b3] hover:text-white border-[#2A2A2A]'
+                ? 'bg-store-action text-store-ink border-store-edge'
+                : 'bg-store-raised text-store-muted hover:text-white border-store-border'
             }`}
           >
             Todos ({commercialCounts.todos})
@@ -533,11 +533,11 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
             onClick={() => setCommercialFilter('favoritos')}
             className={`px-3 py-1 rounded-none text-[11px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer border whitespace-nowrap flex items-center gap-1.5 ${
               commercialFilter === 'favoritos'
-                ? 'bg-[#dc143c] text-white border-[#dc143c] shadow-[0_0_10px_rgba(220,20,60,0.5)]'
-                : 'bg-[#141416] text-[#b3b3b3] hover:text-[#dc143c] border-[#2A2A2A]'
+                ? 'bg-store-action text-store-ink border-store-edge shadow-[0_0_10px_rgba(184,149,79,0.5)]'
+                : 'bg-store-raised text-store-muted hover:text-store-accent border-store-border'
             }`}
           >
-            <Heart className={`w-3.5 h-3.5 ${commercialFilter === 'favoritos' || favorites.length > 0 ? 'fill-current text-[#dc143c]' : ''} ${commercialFilter === 'favoritos' ? 'text-white fill-white' : ''}`} />
+            <Heart className={`w-3.5 h-3.5 ${commercialFilter === 'favoritos' || favorites.length > 0 ? 'fill-current text-store-accent' : ''} ${commercialFilter === 'favoritos' ? 'text-store-text fill-white' : ''}`} />
             <span>Favoritos ({favorites.length})</span>
           </button>
 
@@ -548,8 +548,8 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
               onClick={() => setCommercialFilter('preventa')}
               className={`px-3 py-1 rounded-none text-[11px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer border whitespace-nowrap ${
                 commercialFilter === 'preventa'
-                  ? 'bg-[#6d28d9] text-white border-[#8b5cf6] shadow-[0_0_10px_rgba(139,92,246,0.5)]'
-                  : 'bg-[#141416] text-[#b3b3b3] hover:text-white border-[#2A2A2A]'
+                  ? 'bg-[#6d28d9] text-store-text border-[#8b5cf6] shadow-[0_0_10px_rgba(139,92,246,0.5)]'
+                  : 'bg-store-raised text-store-muted hover:text-white border-store-border'
               }`}
             >
               Pre-Order ({commercialCounts.preventa})
@@ -563,8 +563,8 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
               onClick={() => setCommercialFilter('nuevo')}
               className={`px-3 py-1 rounded-none text-[11px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer border whitespace-nowrap ${
                 commercialFilter === 'nuevo'
-                  ? 'bg-[#047857] text-white border-[#10b981] shadow-[0_0_10px_rgba(16,185,129,0.4)]'
-                  : 'bg-[#141416] text-[#b3b3b3] hover:text-white border-[#2A2A2A]'
+                  ? 'bg-[#047857] text-store-text border-[#10b981] shadow-[0_0_10px_rgba(16,185,129,0.4)]'
+                  : 'bg-store-raised text-store-muted hover:text-white border-store-border'
               }`}
             >
               Nuevo Drop ({commercialCounts.nuevo})
@@ -578,8 +578,8 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
               onClick={() => setCommercialFilter('promocion')}
               className={`px-3 py-1 rounded-none text-[11px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer border whitespace-nowrap ${
                 commercialFilter === 'promocion'
-                  ? 'bg-[#dc143c] text-white border-[#dc143c] shadow-[0_0_10px_rgba(220,20,60,0.5)]'
-                  : 'bg-[#141416] text-[#b3b3b3] hover:text-white border-[#2A2A2A]'
+                  ? 'bg-store-action text-store-ink border-store-edge shadow-[0_0_10px_rgba(184,149,79,0.5)]'
+                  : 'bg-store-raised text-store-muted hover:text-white border-store-border'
               }`}
             >
               Promoción ({commercialCounts.promocion})
@@ -594,7 +594,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
               className={`px-3 py-1 rounded-none text-[11px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer border whitespace-nowrap ${
                 commercialFilter === 'oferta'
                   ? 'bg-[#b91c1c] text-white border-[#ef4444] shadow-[0_0_10px_rgba(239,68,68,0.4)]'
-                  : 'bg-[#141416] text-[#b3b3b3] hover:text-white border-[#2A2A2A]'
+                  : 'bg-store-raised text-store-muted hover:text-white border-store-border'
               }`}
             >
               Oferta ({commercialCounts.oferta})
@@ -620,19 +620,19 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
                 {/* Encabezado de Sección Colapsable */}
                 <div
                   onClick={() => toggleSection(section.id)}
-                  className="flex items-center justify-between p-4 md:px-6 md:py-4 bg-[#141416]/90 backdrop-blur-md border border-white/[0.08] hover:border-[#dc143c]/50 transition-all cursor-pointer select-none group mb-5 shadow-sm"
+                  className="flex items-center justify-between p-4 md:px-6 md:py-4 bg-store-raised/90 backdrop-blur-md border border-white/[0.08] hover:border-store-edge/50 transition-all cursor-pointer select-none group mb-5 shadow-sm"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-2.5 h-2.5 bg-[#dc143c]"></span>
-                    <h3 className="font-display font-bold text-base md:text-lg uppercase tracking-wider text-[#FAF9F6] group-hover:text-white transition-colors">
+                    <span className="w-2.5 h-2.5 bg-store-action"></span>
+                    <h3 className="font-display font-bold text-base md:text-lg uppercase tracking-wider text-store-text group-hover:text-white transition-colors">
                       {section.name}
                     </h3>
-                    <span className="px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider bg-[#201f1f] text-[#ffb3b3] border border-white/[0.06]">
+                    <span className="px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider bg-store-panel text-store-accent border border-white/[0.06]">
                       {section.products.length} {section.products.length === 1 ? 'PRENDA' : 'PRENDAS'}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[#8F8F8C] group-hover:text-white transition-colors">
+                  <div className="flex items-center gap-2 text-store-muted group-hover:text-white transition-colors">
                     <span className="text-[10px] font-mono uppercase tracking-wider hidden sm:inline">
                       {isCollapsed ? 'MOSTRAR' : 'CONTRAER'}
                     </span>
@@ -673,14 +673,14 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
         </div>
       ) : (
         /* Estado Vacío Ortogonal */
-        <div className="text-center py-20 px-4 rounded-none bg-[#141416] border border-[#201f1f]">
-          <div className="w-12 h-12 rounded-none bg-[#201f1f] text-[#dc143c] flex items-center justify-center mx-auto mb-3 font-mono text-xl border border-[#dc143c]/30">
+        <div className="text-center py-20 px-4 rounded-none bg-store-raised border border-store-border">
+          <div className="w-12 h-12 rounded-none bg-store-panel text-store-accent flex items-center justify-center mx-auto mb-3 font-mono text-xl border border-store-edge/30">
             ∅
           </div>
-          <h3 className="text-lg font-bold font-display uppercase text-[#e5e2e1] mb-1">
+          <h3 className="text-lg font-bold font-display uppercase text-store-text mb-1">
             No se encontraron prendas
           </h3>
-          <p className="text-xs font-mono text-[#ac8888] max-w-sm mx-auto">
+          <p className="text-xs font-mono text-store-muted max-w-sm mx-auto">
             Prueba ajustando el término de búsqueda o cambiando el filtro de colección.
           </p>
           <button
@@ -691,7 +691,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
               setSearchQuery('');
               setSortBy('recientes');
             }}
-            className="mt-4 px-5 py-2 rounded-none bg-[#dc143c] hover:bg-[#ff2d55] text-white text-xs font-mono uppercase tracking-wider font-bold cursor-pointer border border-[#dc143c]"
+            className="mt-4 px-5 py-2 rounded-none bg-store-action hover:bg-store-action-hover text-store-ink text-xs font-mono uppercase tracking-wider font-bold cursor-pointer border border-store-edge"
           >
             Restablecer Filtros
           </button>

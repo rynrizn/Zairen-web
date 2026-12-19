@@ -4,6 +4,7 @@ import { CartBadge } from './CartBadge';
 import { FavoritesBadge } from './FavoritesBadge';
 import { ShareButton } from './ShareButton';
 import { ThemeToggle } from './ThemeToggle';
+import BrandMark from './BrandMark.astro';
 
 interface Props {
   activePath?: string;
@@ -13,15 +14,15 @@ const { activePath = '/' } = Astro.props;
 ---
 
 <!-- Header Superior Flotante Minimalista -->
-<header class="navbar-header fixed top-2 sm:top-3 left-2 sm:left-4 right-2 sm:right-4 z-40 max-w-7xl mx-auto bg-[#0A0A0A]/90 backdrop-blur-md border border-[#201f1f] shadow-2xl transition-all rounded-none">
+<header class="navbar-header fixed top-2 sm:top-3 left-2 sm:left-4 right-2 sm:right-4 z-40 max-w-7xl mx-auto bg-store-surface/90 backdrop-blur-md border border-store-border shadow-2xl transition-all rounded-none">
   <!-- Barra Promocional Superior Fija (Si está activa en Supabase / LocalStorage) -->
   <div
     id="top-promo-banner"
     style="display: none;"
-    class="w-full bg-[#141416] text-[#FAF9F6] border-b border-[#dc143c]/40 text-center py-1.5 px-4 font-mono text-[11px] uppercase tracking-wider relative z-50 flex items-center justify-center gap-3 transition-colors"
+    class="w-full bg-store-raised text-store-text border-b border-store-edge/40 text-center py-1.5 px-4 font-mono text-[11px] uppercase tracking-wider relative z-50 flex items-center justify-center gap-3 transition-colors"
   >
-    <span class="w-1.5 h-1.5 rounded-none bg-[#dc143c] animate-pulse shrink-0"></span>
-    <a id="top-promo-banner-link" href="#catalogo" class="hover:text-[#dc143c] transition-colors truncate">
+    <span class="w-1.5 h-1.5 rounded-none bg-store-heritage animate-pulse shrink-0"></span>
+    <a id="top-promo-banner-link" href="#catalogo" class="hover:text-store-accent transition-colors truncate">
       <span id="top-promo-banner-text">NUEVO DROP 2026 // ENVÍOS A TODA BOLIVIA</span>
     </a>
   </div>
@@ -29,12 +30,8 @@ const { activePath = '/' } = Astro.props;
     
     <!-- Logotipo Oficial Suelto & Limpio (Sin cajas ni marcos que lo encierren) -->
     <a href="/" class="flex items-center gap-3 group">
-      <img
-        src="https://res.cloudinary.com/ds4qnoypm/image/upload/v1791690155/zairen_logo_oficial_nehjev.webp"
-        alt="Zairen Lab Logo Oficial"
-        class="w-9 h-9 object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
-      />
-      <span class="navbar-logo-text font-display text-base md:text-lg font-extrabold text-[#FAF9F6] tracking-widest uppercase transition-colors">
+      <BrandMark class="w-8 sm:w-9 transition-transform duration-300 group-hover:scale-105" />
+      <span class="navbar-logo-text font-display text-base md:text-lg font-extrabold text-store-text tracking-widest uppercase transition-colors">
         {siteConfig.name}
       </span>
     </a>
@@ -43,10 +40,11 @@ const { activePath = '/' } = Astro.props;
     <nav class="hidden md:flex items-center gap-8">
       <a
         href="/"
+        aria-current={activePath === '/' || activePath === '/catalogo' ? 'page' : undefined}
         class={`navbar-link text-xs font-mono uppercase tracking-widest transition-colors ${
           activePath === '/' || activePath === '/catalogo'
-            ? 'text-[#FAF9F6] font-bold border-b-2 border-[#dc143c] pb-1'
-            : 'text-[#8F8F8C] hover:text-[#FAF9F6]'
+            ? 'text-store-text font-bold border-b-2 border-store-edge pb-1'
+            : 'text-store-muted hover:text-store-text'
         }`}
       >
         Catálogo
@@ -55,7 +53,7 @@ const { activePath = '/' } = Astro.props;
         href={`https://wa.me/${siteConfig.whatsapp.number}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="navbar-link text-xs font-mono uppercase tracking-widest text-[#8F8F8C] hover:text-[#FAF9F6] transition-colors flex items-center gap-1.5"
+        class="navbar-link text-xs font-mono uppercase tracking-widest text-store-muted hover:text-store-text transition-colors flex items-center gap-1.5"
       >
         <span class="w-1.5 h-1.5 rounded-none bg-emerald-400"></span>
         <span>Contacto</span>
@@ -70,7 +68,7 @@ const { activePath = '/' } = Astro.props;
       <!-- Botón Compartir QR Ortogonal -->
       <ShareButton
         client:load
-        className="w-9 h-9 bg-[#141416] hover:bg-[#201f1f] text-[#FAF9F6] border border-[#2A2A2A] rounded-none"
+        className="w-9 h-9 bg-store-raised hover:bg-store-panel text-store-text border border-store-border rounded-none"
       />
 
       <!-- Acceso Rápido a Favoritos -->
@@ -85,37 +83,27 @@ const { activePath = '/' } = Astro.props;
 
 <style>
   :global(html.light) #top-promo-banner {
-    background-color: #FAF9F6 !important;
-    border-color: rgba(220, 20, 60, 0.3) !important;
-    color: #141416 !important;
+    background-color: var(--store-raised) !important;
+    border-color: var(--store-border) !important;
+    color: var(--store-text) !important;
   }
   :global(body.has-promo-banner) main {
     padding-top: 6.5rem !important;
   }
-  :global(html.light) .navbar-header {
-    background-color: rgba(248, 247, 244, 0.95) !important;
-    border-color: #DCD9D2 !important;
-  }
-  :global(html.light) .navbar-logo-text {
-    color: #141416 !important;
-  }
-  :global(html.light) .navbar-link {
-    color: #555558 !important;
-  }
-  :global(html.light) .navbar-link:hover {
-    color: #141416 !important;
+  .navbar-link[aria-current="page"] {
+    color: var(--store-accent);
   }
   :global(html.light) #mobile-top-menu {
     background-color: rgba(255, 255, 255, 0.98) !important;
     border-color: #DCD9D2 !important;
   }
   :global(html.light) .mobile-nav-link {
-    color: #141416 !important;
+    color: var(--store-text) !important;
   }
   :global(html.light) #mobile-menu-toggle-btn {
-    background-color: #FFFFFF !important;
+    background-color: var(--store-raised) !important;
     border-color: #DCD9D2 !important;
-    color: #141416 !important;
+    color: var(--store-text) !important;
   }
 </style>
 

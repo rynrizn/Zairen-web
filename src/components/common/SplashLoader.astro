@@ -4,12 +4,12 @@ import BrandMark from './BrandMark.astro';
 
 <div
   id="splash-loader"
-  class="fixed inset-0 z-50 bg-[#0A0A0A] text-[#FAF9F6] flex flex-col items-center justify-center p-6 transition-opacity duration-300 pointer-events-none opacity-0"
+  class="fixed inset-0 z-50 bg-store-surface text-store-text flex flex-col items-center justify-center p-6 transition-opacity duration-300 pointer-events-none opacity-0"
   style="display: none;"
 >
   <!-- Halo sutil de fondo -->
   <div class="fixed inset-0 pointer-events-none -z-10 flex items-center justify-center overflow-hidden">
-    <div class="w-[360px] h-[360px] rounded-full bg-[#dc143c] blur-[140px] opacity-20"></div>
+    <div class="w-[360px] h-[360px] rounded-full bg-store-action blur-[140px] opacity-20"></div>
   </div>
 
   <div class="w-full max-w-xs flex flex-col items-center text-center space-y-6">
@@ -19,9 +19,9 @@ import BrandMark from './BrandMark.astro';
     <!-- Barra de Progreso Minimalista -->
     <div class="w-full space-y-2 pt-2">
       <div class="relative w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
-        <div id="splash-bar" class="absolute top-0 left-0 bottom-0 bg-[#dc143c] rounded-full w-0 transition-all duration-300 ease-out shadow-[0_0_8px_rgba(220,20,60,0.8)]"></div>
+        <div id="splash-bar" class="absolute top-0 left-0 bottom-0 bg-store-action rounded-full w-0 transition-all duration-300 ease-out shadow-[0_0_8px_rgba(184,149,79,0.8)]"></div>
       </div>
-      <div class="flex items-center justify-between text-[10px] font-mono text-[#8F8F8C] tracking-widest">
+      <div class="flex items-center justify-between text-[10px] font-mono text-store-muted tracking-widest">
         <span>CARGANDO</span>
         <span id="splash-percent">0%</span>
       </div>

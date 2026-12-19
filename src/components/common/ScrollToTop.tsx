@@ -42,7 +42,7 @@ export function ScrollToTop() {
       onClick={scrollToTop}
       aria-label="Volver arriba"
       title="Volver arriba"
-      className={`fixed bottom-6 right-6 z-30 w-10 h-10 rounded-none bg-[#141416]/90 hover:bg-[#dc143c] text-[#FAF9F6] border border-[#201f1f] hover:border-[#dc143c] flex items-center justify-center transition-all duration-300 shadow-lg cursor-pointer backdrop-blur-sm active:scale-95 ${
+      className={`fixed bottom-6 right-6 z-30 w-10 h-10 rounded-none bg-store-raised/90 hover:bg-store-action text-store-text hover:text-store-ink border border-store-border hover:border-store-edge flex items-center justify-center transition-all duration-300 shadow-lg cursor-pointer backdrop-blur-sm active:scale-95 ${
         isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
       }`}
     >
