@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/common/Navbar.astro';
 import Footer from '../components/common/Footer.astro';
 import SplashLoader from '../components/common/SplashLoader.astro';
+import ZaryGuide from '../components/home/ZaryGuide.astro';
 import { CatalogoGrid } from '../components/catalogo/CatalogoGrid';
 import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
 import { siteConfig } from '../config/site';
@@ -170,6 +171,8 @@ if (isSupabaseConfigured) {
       collections={collections}
     />
   </main>
+
+  <ZaryGuide mode="catalog" />
 
   <!-- Carrito Drawer Global Diferido a client:idle -->
   <CarritoDrawer client:idle />

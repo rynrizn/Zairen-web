@@ -6,6 +6,7 @@ import Navbar from '../components/common/Navbar.astro';
 import Footer from '../components/common/Footer.astro';
 import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
 import SectionSpiral from '../components/home/SectionSpiral.astro';
+import ZaryGuide from '../components/home/ZaryGuide.astro';
 import { legacyCatalogUrl } from '../lib/storefrontRoutes';
 import '../styles/landing.css';
 
@@ -44,6 +45,14 @@ const sections = [
         />
         <div class="lab-opening-mark" aria-hidden="true">ZAIREN<br />LAB</div>
       </div>
+    </section>
+
+    <section class="lab-zary" aria-labelledby="meet-zary">
+      <div>
+        <h2 id="meet-zary">Conoce a <em>ZARY.</em></h2>
+        <p>Tu guía para moverte entre colecciones, tallas y preguntas de la tienda.</p>
+      </div>
+      <ZaryGuide mode="landing" />
     </section>
 
     <section id="catalogo" class="lab-explore" aria-labelledby="explore-title">

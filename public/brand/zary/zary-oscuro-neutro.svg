@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="540" viewBox="-125 -135 250 270" role="img" aria-labelledby="titulo">
+<title id="titulo">Zary vector · oscuro · estática</title>
+
+<g class="vector estatica">
+  <g class="lift"><g class="rot">
+<path xmlns="http://www.w3.org/2000/svg" fill="#F4F1E8" d="M-34 -105 Q-29 -113 -22 -105 L-13 -90 Q0 -93 13 -90 L22 -105 Q29 -113 34 -105 L48 -88 Q64 -70 74 -48 L85 -22 Q89 -13 88 8 Q83 25 72 40 L56 56 Q47 63 32 64 H-32 Q-47 63 -56 56 L-72 40 Q-83 25 -88 8 Q-89 -13 -85 -22 L-74 -48 Q-64 -70 -48 -88Z" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M-13 -70 Q0 -74 13 -70" fill="none" stroke="#DC143C" stroke-width="6" stroke-linecap="round" />
+
+<g class="triangle"><path xmlns="http://www.w3.org/2000/svg" fill="#DC143C" d="M-8 5 H8 L0 17 Z" />
+ </g>
+<g class="gaze"><g class="eyes"><rect xmlns="http://www.w3.org/2000/svg" x="-39" y="-24" width="15" height="19" rx="7.5" fill="#0C0C0C" /><rect xmlns="http://www.w3.org/2000/svg" x="24" y="-24" width="15" height="19" rx="7.5" fill="#0C0C0C" />
+ </g></g>
+<g class="gold"><g class="ear"><path xmlns="http://www.w3.org/2000/svg" d="M-31 -96 Q-25 -92 -20 -83 M31 -96 Q25 -92 20 -83" fill="none" stroke="#B8954F" stroke-width="6" stroke-linecap="round" class="metal" />
+ </g><g><path xmlns="http://www.w3.org/2000/svg" d="M43 -48 l2 -5 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 Z" fill="#B8954F" class="metal-fill" />
+</g></g>
+  </g></g>
+</g>
+</svg>

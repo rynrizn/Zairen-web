@@ -1,0 +1,152 @@
+---
+import { siteConfig } from '../../config/site';
+
+interface Props { mode: 'landing' | 'catalog'; }
+const { mode } = Astro.props;
+const dialogId = `zary-menu-${mode}`;
+const actions = [
+  { label: 'Colecciones', description: 'Explora las prendas y filtra por colección.', href: '/catalogo', next: 'Ver catálogo' },
+  { label: 'Tallas', description: 'En el catálogo puedes abrir la guía y comparar las medidas.', href: '/#tallas', next: 'Ver ayuda sobre tallas' },
+  { label: 'Preguntas', description: 'Consulta cómo funcionan los pedidos y la disponibilidad.', href: '/#preguntas', next: 'Ver preguntas frecuentes' },
+  { label: 'Correo', description: 'Cuéntanos qué necesitas desde el formulario de la tienda.', href: '/contacto', next: 'Ir a Contáctanos' },
+  { label: 'WhatsApp', description: 'Abre el chat oficial para hablar con Zairen Lab.', href: `https://wa.me/${siteConfig.whatsapp.number}`, next: 'Abrir WhatsApp' },
+];
+---
+
+<zary-guide class:list={['zary-guide', mode === 'catalog' ? 'zary-guide--floating' : 'zary-guide--editorial']}>
+  <button type="button" class="zary-toggle" aria-label="Abrir menú de ZARY" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded="false" data-zary-open>
+    <span class="zary-portrait" aria-hidden="true">
+      <img class="zary-light" src="/brand/zary/zary-claro-reposo.svg" width="110" height="118" alt="" data-zary-theme="claro" />
+      <img class="zary-dark" src="/brand/zary/zary-oscuro-reposo.svg" width="110" height="118" alt="" data-zary-theme="oscuro" />
+    </span>
+    <span class="zary-toggle-text">Abrir menú de ZARY</span>
+  </button>
+
+  <dialog id={dialogId} aria-labelledby={`${dialogId}-title`} data-zary-dialog>
+    <div class="zary-dialog-head">
+      <div>
+        <h2 id={`${dialogId}-title`}>ZARY</h2>
+        <p>¿Qué quieres explorar?</p>
+      </div>
+      <button type="button" data-zary-close aria-label="Cerrar menú de ZARY" autofocus>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" /></svg>
+      </button>
+    </div>
+    <div class="zary-dialog-portrait" aria-hidden="true">
+      <img class="zary-light" src="/brand/zary/zary-claro-neutro.svg" width="114" height="123" alt="" data-zary-theme="claro" loading="lazy" />
+      <img class="zary-dark" src="/brand/zary/zary-oscuro-neutro.svg" width="114" height="123" alt="" data-zary-theme="oscuro" loading="lazy" />
+    </div>
+    <div class="zary-options" aria-label="Destinos">
+      {actions.map(({ label, description, href, next }) => (
+        <button type="button" data-zary-action data-description={description} data-next={next} data-href={href} aria-pressed="false">{label}</button>
+      ))}
+    </div>
+    <p class="zary-answer" data-zary-answer aria-live="polite"></p>
+    <a class="zary-next" data-zary-next hidden></a>
+    <button type="button" class="zary-pause" data-zary-pause aria-pressed="false">Pausar animación</button>
+  </dialog>
+</zary-guide>
+
+<script>
+  class ZaryGuide extends HTMLElement {
+    private events?: AbortController;
+    private timer?: number;
+
+    connectedCallback() {
+      this.events?.abort();
+      this.events = new AbortController();
+      const signal = this.events.signal;
+      const dialog = this.querySelector<HTMLDialogElement>('[data-zary-dialog]');
+      const opener = this.querySelector<HTMLButtonElement>('[data-zary-open]');
+      const close = this.querySelector<HTMLButtonElement>('[data-zary-close]');
+      const answer = this.querySelector<HTMLElement>('[data-zary-answer]');
+      const next = this.querySelector<HTMLAnchorElement>('[data-zary-next]');
+      const pause = this.querySelector<HTMLButtonElement>('[data-zary-pause]');
+      const actions = this.querySelectorAll<HTMLButtonElement>('[data-zary-action]');
+      if (!dialog || !opener || !close || !answer || !next || !pause) return;
+
+      const preferredMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let paused = preferredMotion.matches;
+      let state = 'reposo';
+
+      const refresh = () => {
+        for (const image of this.querySelectorAll<HTMLImageElement>('[data-zary-theme]')) {
+          const pose = paused ? 'neutro' : image.closest('dialog') && dialog.open ? state : 'reposo';
+          const src = `/brand/zary/zary-${image.dataset.zaryTheme}-${pose}.svg`;
+          if (image.getAttribute('src') !== src) image.setAttribute('src', src);
+        }
+        pause.setAttribute('aria-pressed', String(paused));
+        pause.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+      };
+      const animate = (pose: string) => {
+        window.clearTimeout(this.timer);
+        state = pose;
+        refresh();
+        this.timer = window.setTimeout(() => { state = 'reposo'; refresh(); }, 1350);
+      };
+
+      opener.addEventListener('click', () => {
+        if (dialog.open) return;
+        dialog.showModal();
+        opener.setAttribute('aria-expanded', 'true');
+        animate('bienvenida');
+      }, { signal });
+      close.addEventListener('click', () => dialog.close(), { signal });
+      dialog.addEventListener('close', () => {
+        opener.setAttribute('aria-expanded', 'false');
+        opener.focus();
+        refresh();
+      }, { signal });
+      next.addEventListener('click', () => dialog.close(), { signal });
+      pause.addEventListener('click', () => { paused = !paused; refresh(); }, { signal });
+      preferredMotion.addEventListener('change', ({ matches }) => { paused = matches; refresh(); }, { signal });
+
+      for (const action of actions) {
+        action.addEventListener('click', () => {
+          for (const item of actions) item.setAttribute('aria-pressed', String(item === action));
+          answer.textContent = action.dataset.description ?? '';
+          next.href = action.dataset.href ?? '/catalogo';
+          next.textContent = action.dataset.next ?? 'Continuar';
+          next.hidden = false;
+          animate('orienta');
+        }, { signal });
+      }
+      refresh();
+    }
+
+    disconnectedCallback() {
+      this.events?.abort();
+      window.clearTimeout(this.timer);
+    }
+  }
+
+  if (!customElements.get('zary-guide')) customElements.define('zary-guide', ZaryGuide);
+</script>
+
+<style>
+  .zary-guide { display: block; }
+  .zary-guide--floating { position: fixed; z-index: 45; left: clamp(.75rem, 3vw, 2rem); bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+  .zary-toggle { display: inline-flex; gap: .6rem; align-items: center; color: var(--store-text); min-height: 44px; }
+  .zary-toggle-text { font-weight: 650; }
+  .zary-portrait { display: grid; place-items: center; }
+  .zary-guide--floating .zary-toggle { background: var(--store-raised); border: 1px solid var(--store-border); border-radius: 50%; width: 64px; height: 64px; justify-content: center; }
+  .zary-guide--floating .zary-portrait img { width: 48px; height: 51px; }
+  .zary-guide--floating .zary-toggle-text { position: absolute; clip-path: inset(50%); }
+  .zary-dark { display: none; }
+  :global(html.dark) .zary-light { display: none; }
+  :global(html.dark) .zary-dark { display: block; }
+  dialog { max-width: min(27rem, calc(100vw - 1.75rem)); max-height: calc(100dvh - 2rem); overflow: auto; width: 100%; padding: 1.25rem; margin: auto; color: var(--store-text); background: var(--store-raised); border: 1px solid var(--store-border); }
+  dialog::backdrop { background: #0c0c0c9c; }
+  .zary-dialog-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+  .zary-dialog-head h2 { font: 700 1.9rem/1 Poppins, sans-serif; }
+  .zary-dialog-head p { color: var(--store-muted); padding-top: .45rem; }
+  .zary-dialog-head button { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+  .zary-dialog-portrait { display: grid; place-items: center; min-height: 8rem; }
+  .zary-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .zary-options button { min-height: 44px; padding: .35rem .6rem; border: 1px solid var(--store-border); }
+  .zary-options button[aria-pressed=true] { border-color: var(--store-accent); color: var(--store-accent); }
+  .zary-answer { margin-top: .8rem; min-height: 1.5rem; color: var(--store-muted); }
+  .zary-next:not([hidden]), .zary-pause { display: inline-flex; align-items: center; min-height: 44px; color: var(--store-accent); text-decoration: underline; text-underline-offset: .25em; }
+  .zary-pause { display: flex; margin-top: .4rem; }
+  @media (prefers-reduced-motion: reduce) { .zary-pause { display: none; } }
+</style>
