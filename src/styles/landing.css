@@ -84,6 +84,22 @@
   pointer-events: none;
 }
 
+.lab-zary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--store-border);
+}
+.lab-zary p {
+  max-width: 42ch;
+  margin-top: .8rem;
+  color: var(--store-muted);
+  line-height: 1.6;
+}
+
 .lab-explore,
 .lab-story,
 .lab-faq {
