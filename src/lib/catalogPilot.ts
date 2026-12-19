@@ -14,3 +14,8 @@ export const pilotColors = [
 export function shouldShowCatalogPilot(development: boolean, previewFlag: string | undefined, branch: string | undefined) {
   return development || previewFlag === 'true' || Boolean(branch?.startsWith('redesign/'));
 }
+export function catalogImageSurface(image: string): 'ink' | 'paper' | undefined {
+  const filename = image.split('?')[0].split('/').pop();
+  const color = pilotColors.find((option) => option.image.split('/').pop() === filename);
+  return color?.id === 'blanco' ? 'ink' : color?.id === 'negro' ? 'paper' : undefined;
+}

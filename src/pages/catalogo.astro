@@ -6,6 +6,8 @@ import Navbar from '../components/common/Navbar.astro';
 import Footer from '../components/common/Footer.astro';
 import SplashLoader from '../components/common/SplashLoader.astro';
 import ZaryGuide from '../components/home/ZaryGuide.astro';
+import CatalogPilot from '../components/catalogo/CatalogPilot.astro';
+import { shouldShowCatalogPilot } from '../lib/catalogPilot';
 import { CatalogoGrid } from '../components/catalogo/CatalogoGrid';
 import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
 import { siteConfig } from '../config/site';
@@ -154,6 +156,19 @@ if (isSupabaseConfigured) {
     console.warn('Error al cargar catálogo desde Supabase:', e);
   }
 }
+
+const previewEnv = Astro.locals.runtime?.env;
+const showPilot = shouldShowCatalogPilot(
+  import.meta.env.DEV,
+  previewEnv?.PUBLIC_CATALOG_PILOT ?? import.meta.env.PUBLIC_CATALOG_PILOT,
+  previewEnv?.CF_PAGES_BRANCH ?? import.meta.env.CF_PAGES_BRANCH,
+);
+const findPilotSlug = (slug: string | undefined) =>
+  slug ? products.find((product) => product.slug === slug)?.slug : undefined;
+const pilotSlugs = {
+  blanco: findPilotSlug(previewEnv?.PUBLIC_PILOT_WHITE_SLUG ?? import.meta.env.PUBLIC_PILOT_WHITE_SLUG),
+  negro: findPilotSlug(previewEnv?.PUBLIC_PILOT_BLACK_SLUG ?? import.meta.env.PUBLIC_PILOT_BLACK_SLUG),
+};
 ---
 
 <Layout title="Catálogo" description="Explora el catálogo de indumentaria de Zairen Lab por colección, talla y disponibilidad.">
@@ -165,6 +180,7 @@ if (isSupabaseConfigured) {
 
   <!-- Catálogo dinámico -->
   <main class="min-h-screen bg-store-surface pt-20 transition-colors">
+    {showPilot && <CatalogPilot listingSlugs={pilotSlugs} />}
     <CatalogoGrid
       client:load
       initialProducts={products}

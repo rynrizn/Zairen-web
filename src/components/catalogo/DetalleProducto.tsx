@@ -1,3 +1,4 @@
+import { catalogImageSurface } from '../../lib/catalogPilot';
 import React, { useState, useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import { toast } from 'sonner';
@@ -309,7 +310,7 @@ export function DetalleProducto({
 
         {/* ===== BOX 1: HERO IMAGE (Spans rows) ===== */}
         <div className="bento-cell bento-image">
-          <div className="bento-image-viewport">
+          <div className="bento-image-viewport" data-product-surface={catalogImageSurface(currentImage)}>
             {/* Imagen Principal con transición y zoom suave */}
             <img
               key={activeImageIndex}
@@ -624,6 +625,7 @@ export function DetalleProducto({
             src={currentImage}
             alt={safeNombre}
             className="max-w-[95vw] max-h-[90vh] object-contain rounded-none shadow-2xl"
+            data-product-surface={catalogImageSurface(currentImage)}
           />
         </div>
       )}

@@ -107,3 +107,6 @@ html.light .storefront :is(.size-guide-label-accent, .size-guide-arrow-fill) {
 html.light .storefront .size-guide-row-active {
   background: #B8954F20 !important;
 }
+/* Superficies para prendas recortadas identificadas en el catálogo. */
+.storefront [data-product-surface="ink"] { background: #3b3733; }
+.storefront [data-product-surface="paper"] { background: #dcd5c8; }
