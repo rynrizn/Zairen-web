@@ -7,9 +7,10 @@ import Footer from '../components/common/Footer.astro';
 import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
 import { siteConfig } from '../config/site';
 
-const siteKey = Astro.locals.runtime?.env?.PUBLIC_CONTACT_TURNSTILE_SITE_KEY
-  ?? import.meta.env.PUBLIC_CONTACT_TURNSTILE_SITE_KEY
-  ?? '';
+const contactEnvironment = Astro.locals.runtime?.env;
+const siteKey = contactEnvironment?.CONTACT_EMAIL_ENABLED === 'true'
+  ? contactEnvironment.PUBLIC_CONTACT_TURNSTILE_SITE_KEY || ''
+  : '';
 ---
 
 <Layout title="Contacto" description="Consulta por una prenda, un pedido o las colecciones de Zairen Lab.">
@@ -17,11 +18,11 @@ const siteKey = Astro.locals.runtime?.env?.PUBLIC_CONTACT_TURNSTILE_SITE_KEY
   <main class="contact-page">
     <section class="contact-intro" aria-labelledby="contact-title">
       <h1 id="contact-title">Contáctanos.</h1>
-      <p>Escríbenos para consultar por una prenda, una talla o un pedido.</p>
+      <p>Escríbenos por WhatsApp para consultar por una prenda, una talla o un pedido.</p>
       <a href={`https://wa.me/${siteConfig.whatsapp.number}`}>Abrir WhatsApp</a>
     </section>
-    <section aria-label="Enviar un mensaje">
-      {siteKey ? (
+    {siteKey && (
+      <section aria-label="Enviar un mensaje por correo">
         <contact-form data-site-key={siteKey}>
           <form method="post" action="/api/contacto">
             <label for="contact-email">Tu correo</label>
@@ -34,8 +35,8 @@ const siteKey = Astro.locals.runtime?.env?.PUBLIC_CONTACT_TURNSTILE_SITE_KEY
           </form>
           <noscript><p>Activa JavaScript para verificar el envío o escríbenos por WhatsApp.</p></noscript>
         </contact-form>
-      ) : <p>El formulario por correo todavía no está disponible. Puedes escribirnos por WhatsApp.</p>}
-    </section>
+      </section>
+    )}
   </main>
   <CarritoDrawer client:idle />
   <Footer />

@@ -3,6 +3,7 @@ import { siteConfig } from '../../config/site';
 import { CartBadge } from './CartBadge';
 import { FavoritesBadge } from './FavoritesBadge';
 import { ShareButton } from './ShareButton';
+import { StoreNav } from './StoreNav';
 import { ThemeToggle } from './ThemeToggle';
 import BrandMark from './BrandMark.astro';
 
@@ -36,23 +37,7 @@ const { activePath = '/' } = Astro.props;
       </span>
     </a>
 
-    <!-- Enlaces Centrales (Desktop) - Catálogo y Contacto -->
-    <nav class="flex items-center gap-1 min-[380px]:gap-2 md:gap-8" aria-label="Navegación principal">
-      <a
-        href="/catalogo"
-        aria-current={activePath === '/catalogo' ? 'page' : undefined}
-        class="navbar-link"
-      >
-        Catálogo
-      </a>
-      <a
-        href="/contacto"
-        aria-current={activePath === '/contacto' ? 'page' : undefined}
-        class="navbar-link"
-      >
-        Contacto
-      </a>
-    </nav>
+    <StoreNav client:load activePath={activePath} />
 
     <!-- Acciones Derecha (Tema, Compartir, Favoritos, Carrito, Menú Hamburguesa Móvil) -->
     <div class="flex items-center gap-2 sm:gap-3">
@@ -84,32 +69,6 @@ const { activePath = '/' } = Astro.props;
   :global(body.has-promo-banner) main {
     padding-top: 6.5rem !important;
   }
-  .navbar-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: clamp(.2rem, 1vw, .7rem);
-    color: var(--store-muted);
-    font-size: clamp(.7rem, 1vw, .875rem);
-    font-weight: 600;
-    transition: color .24s ease;
-  }
-  .navbar-link::after {
-    position: absolute;
-    content: "";
-    inset: auto .2rem .35rem;
-    height: 2px;
-    border-radius: 50%;
-    background: var(--store-accent);
-    transform: scaleX(0);
-    transition: transform .24s ease;
-  }
-  .navbar-link:is(:hover, [aria-current="page"]) {
-    color: var(--store-accent);
-  }
-  .navbar-link:is(:focus-visible, [aria-current="page"])::after { transform: scaleX(1); }
-  @media (prefers-reduced-motion: reduce) { .navbar-link, .navbar-link::after { transition: none; } }
   :global(html.light) #mobile-top-menu {
     background-color: rgba(255, 255, 255, 0.98) !important;
     border-color: #DCD9D2 !important;
