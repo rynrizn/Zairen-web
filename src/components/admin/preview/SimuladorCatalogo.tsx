@@ -101,7 +101,7 @@ export function SimuladorCatalogo() {
           </button>
 
           <a
-            href="/"
+            href="/catalogo"
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-1.5 rounded-none bg-[#dc143c] hover:bg-[#ff2d55] text-white font-headline text-xs font-bold uppercase flex items-center gap-1.5 transition-all shadow-[0_4px_16px_rgba(220,20,60,0.35)]"

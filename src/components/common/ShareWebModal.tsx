@@ -25,7 +25,7 @@ export function ShareWebModal({ isOpen, onClose }: ShareWebModalProps) {
   // Determinar URL de la tienda
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      setShareUrl(window.location.origin);
+      setShareUrl(new URL('/catalogo', window.location.origin).href);
     }
   }, []);
 

@@ -16,14 +16,14 @@ export function FavoritesBadge() {
     e.preventDefault();
     if (typeof window === 'undefined') return;
 
-    if (window.location.pathname === '/' || window.location.pathname === '/catalogo') {
+    if (['/catalogo', '/catalogo/'].includes(window.location.pathname)) {
       window.dispatchEvent(new CustomEvent('zairen-filter-favorites'));
       const catEl = document.getElementById('catalogo') || document.querySelector('section');
       if (catEl) {
         catEl.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
-      window.location.href = '/?filtro=favoritos#catalogo';
+      window.location.href = '/catalogo?filtro=favoritos#catalogo';
     }
   };
 

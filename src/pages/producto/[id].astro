@@ -12,7 +12,7 @@ import { siteConfig } from '../../config/site';
 const { id } = Astro.params;
 
 if (!id) {
-  return Astro.redirect('/');
+  return Astro.redirect('/catalogo');
 }
 
 // Validar si el identificador es un UUID o un slug
@@ -206,7 +206,7 @@ if (dbProd) {
 
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <a
-            href="/"
+            href="/catalogo"
             class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#FAF9F6] hover:bg-[#dc143c] text-[#0A0A0A] hover:text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors duration-200 border border-transparent hover:border-[#dc143c]"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

@@ -240,7 +240,7 @@ const toggleCollapsed = () => {
         {/* Acciones Móviles con Targets Táctiles de 44px */}
         <div className="flex items-center gap-2">
           <a
-            href="/"
+            href="/catalogo"
             target="_blank"
             rel="noopener noreferrer"
             title="Ver tienda web"
@@ -338,7 +338,7 @@ const toggleCollapsed = () => {
             {/* Footer Drawer */}
             <div className="pt-4 border-t border-white/[0.06] space-y-3">
               <a
-                href="/"
+                href="/catalogo"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2.5 px-3 rounded-none bg-[#1c1b1b] text-white text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#201f1f] border border-[#2A2A2A]"
@@ -473,7 +473,7 @@ const toggleCollapsed = () => {
         <div className="p-3 border-t border-white/[0.06] space-y-2">
           {/* Enlace Tienda Web */}
           <a
-            href="/"
+            href="/catalogo"
             target="_blank"
             rel="noopener noreferrer"
             title="Abrir tienda web pública"

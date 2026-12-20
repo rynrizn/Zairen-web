@@ -1,4 +1,47 @@
 ---
-// Redirección canónica a la página principal (donde reside el catálogo unificado)
-return Astro.redirect('/');
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/common/Navbar.astro';
+import Footer from '../components/common/Footer.astro';
+import SplashLoader from '../components/common/SplashLoader.astro';
+import { CatalogoGrid } from '../components/catalogo/CatalogoGrid';
+import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
+import { loadCatalog } from '../lib/catalogo';
+
+// Cabeceras de caché Edge para Cloudflare Pages (*.pages.dev y dominios personalizados):
+// max-age=0 para navegadores (siempre consultan al Edge), s-maxage=3 para Cloudflare CDN edge con revalidación suave
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, max-age=0, s-maxage=3, stale-while-revalidate=5'
+);
+Astro.response.headers.set(
+  'CDN-Cache-Control',
+  'public, max-age=3, stale-while-revalidate=5'
+);
+
+const { products, collections } = await loadCatalog(Astro.response.headers);
 ---
+
+<Layout title="Zairen" isCatalog={true}>
+  <!-- Pantalla de Carga Inicial Simplificada -->
+  <SplashLoader />
+
+  <!-- Navbar Minimalista Fijo -->
+  <Navbar activePath="/catalogo" />
+
+  <!-- Pantalla Principal: Catálogo Exclusivo Protagónico -->
+  <main class="min-h-screen bg-store-surface pt-20 transition-colors">
+    <CatalogoGrid
+      client:load
+      initialProducts={products}
+      collections={collections}
+    />
+  </main>
+
+  <!-- Carrito Drawer Global Diferido a client:idle -->
+  <CarritoDrawer client:idle />
+
+  <!-- Footer Oficial -->
+  <Footer />
+</Layout>

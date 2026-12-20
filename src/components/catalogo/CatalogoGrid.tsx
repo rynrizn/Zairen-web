@@ -76,7 +76,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
     setSelectedProductForModal(product);
     if (typeof window !== 'undefined') {
       const productPath = `/producto/${product.slug || product.id}`;
-      window.history.pushState({ modalOpen: true, id: product.id }, '', productPath);
+      window.history.pushState({ modalOpen: true, id: product.id, catalogUrl: window.location.href }, '', productPath);
     }
   };
 
@@ -85,8 +85,8 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
     setSelectedProductForModal(null);
     if (typeof window !== 'undefined') {
       if (window.location.pathname.startsWith('/producto')) {
-        const search = window.location.search;
-        window.history.pushState({}, '', '/' + search);
+        const catalogUrl = window.history.state?.catalogUrl || '/catalogo';
+        window.history.replaceState({}, '', catalogUrl);
       }
     }
   };
