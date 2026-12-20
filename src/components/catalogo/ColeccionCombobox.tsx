@@ -128,7 +128,7 @@ export function ColeccionCombobox({
       className="relative inline-block w-full sm:w-80 text-left select-none max-w-full"
       onKeyDown={handleKeyDown}
     >
-      <label className="block text-[10px] font-mono uppercase tracking-wider text-[#ac8888] mb-1.5 font-bold">
+      <label className="block text-[10px] font-mono uppercase tracking-wider text-store-muted mb-1.5 font-bold">
         COLECCIÓN ACTIVA
       </label>
 
@@ -143,22 +143,22 @@ export function ColeccionCombobox({
         aria-activedescendant={highlightedIndex >= 0 ? `${listboxId}-opt-${highlightedIndex}` : undefined}
         aria-label="Seleccionar colección de prendas"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 bg-[#141416] hover:bg-[#1c1b1b] text-white font-mono text-xs rounded-none border border-[#201f1f] hover:border-[#dc143c] focus:border-[#dc143c] focus:outline-none transition-all cursor-pointer shadow-md"
+        className="w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 bg-store-raised hover:bg-store-panel text-store-text font-mono text-xs rounded-none border border-store-border hover:border-store-edge focus:border-store-edge focus:outline-none transition-all cursor-pointer shadow-md"
       >
         <div className="flex items-center gap-2 min-w-0 pr-2">
-          <span className="w-1.5 h-1.5 bg-[#dc143c] shrink-0"></span>
-          <span className="truncate uppercase font-bold text-[#FAF9F6] text-[11px] sm:text-xs">
+          <span className="w-1.5 h-1.5 bg-store-action shrink-0"></span>
+          <span className="truncate uppercase font-bold text-store-text text-[11px] sm:text-xs">
             {activeCollection.nombre}
           </span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="px-1.5 py-0.5 bg-[#201f1f] text-[#ffb3b3] font-mono text-[10px] font-bold">
+          <span className="px-1.5 py-0.5 bg-store-panel text-store-accent font-mono text-[10px] font-bold">
             {activeCollection.count}
           </span>
           <svg
-            className={`w-4 h-4 text-[#ac8888] transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-[#dc143c]' : ''
+            className={`w-4 h-4 text-store-muted transition-transform duration-200 ${
+              isOpen ? 'rotate-180 text-store-accent' : ''
             }`}
             viewBox="0 0 24 24"
             fill="none"
@@ -176,11 +176,11 @@ export function ColeccionCombobox({
           id={listboxId}
           role="listbox"
           aria-label="Lista de colecciones disponibles"
-          className="absolute z-40 left-0 right-0 mt-1 bg-[#141416] border border-[#dc143c]/40 shadow-[0_12px_36px_rgba(0,0,0,0.85)] max-h-72 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150"
+          className="absolute z-40 left-0 right-0 mt-1 bg-store-raised border border-store-edge/40 shadow-[0_12px_36px_rgba(0,0,0,0.85)] max-h-72 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150"
         >
           {/* Input de filtro interactivo */}
           <div className="p-2.5 border-b border-white/[0.08] bg-[#1a191b] flex items-center gap-2">
-            <svg className="w-3.5 h-3.5 text-[#ac8888] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-3.5 h-3.5 text-store-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
@@ -196,13 +196,13 @@ export function ColeccionCombobox({
               onChange={(e) => setFilterText(e.target.value)}
               placeholder="Buscar colección..."
               aria-label="Filtrar colecciones por nombre"
-              className="w-full bg-transparent text-white font-mono text-xs placeholder:text-[#666] focus:outline-none"
+              className="w-full bg-transparent text-store-text font-mono text-xs placeholder:text-[#666] focus:outline-none"
             />
             {filterText && (
               <button
                 type="button"
                 onClick={() => setFilterText('')}
-                className="text-[#ac8888] hover:text-white font-mono text-xs px-1"
+                className="text-store-muted hover:text-white font-mono text-xs px-1"
                 aria-label="Limpiar búsqueda"
               >
                 ✕
@@ -227,15 +227,15 @@ export function ColeccionCombobox({
                     onMouseEnter={() => setHighlightedIndex(idx)}
                     className={`min-h-[40px] px-3.5 py-2.5 flex items-center justify-between text-xs font-mono transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#dc143c]/15 text-[#ffb3b3] border-l-2 border-[#dc143c]'
+                        ? 'bg-store-action/15 text-store-accent border-l-2 border-store-edge'
                         : isHighlighted
-                        ? 'bg-[#1c1b1b] text-white'
-                        : 'text-[#ac8888] hover:text-white'
+                        ? 'bg-store-panel text-store-text'
+                        : 'text-store-muted hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2 truncate pr-2">
                       {isSelected && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#dc143c] shrink-0"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-store-action shrink-0"></span>
                       )}
                       <span className="uppercase font-bold truncate text-[11px] sm:text-xs">
                         {col.nombre}
@@ -245,8 +245,8 @@ export function ColeccionCombobox({
                     <span
                       className={`font-mono text-[10px] px-1.5 py-0.5 shrink-0 ${
                         isSelected
-                          ? 'bg-[#dc143c] text-white font-bold'
-                          : 'bg-[#201f1f] text-[#888]'
+                          ? 'bg-store-action text-store-ink font-bold'
+                          : 'bg-store-panel text-[#888]'
                       }`}
                     >
                       {col.count} {col.count === 1 ? 'prenda' : 'prendas'}
@@ -255,7 +255,7 @@ export function ColeccionCombobox({
                 );
               })
             ) : (
-              <div className="p-4 text-center text-xs font-mono text-[#ac8888]">
+              <div className="p-4 text-center text-xs font-mono text-store-muted">
                 No se encontraron colecciones con "{filterText}"
               </div>
             )}

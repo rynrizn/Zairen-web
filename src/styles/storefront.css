@@ -1,0 +1,109 @@
+/* Zairen Lab · Brand/Web/web-design.json */
+@theme inline {
+  --color-store-surface: var(--store-surface, #0C0C0C);
+  --color-store-raised: var(--store-raised, #191919);
+  --color-store-panel: var(--store-panel, #201F1F);
+  --color-store-text: var(--store-text, #F4F1E8);
+  --color-store-muted: var(--store-muted, #B5B1AA);
+  --color-store-accent: var(--store-accent, #D8B978);
+  --color-store-border: var(--store-border, #4A4A4A);
+  --color-store-edge: var(--store-edge, #B8954F);
+  --color-store-action: #B8954F;
+  --color-store-action-hover: #C9A663;
+  --color-store-ink: #0C0C0C;
+  --color-store-paper: #F4F1E8;
+  --color-store-heritage: #DC143C;
+}
+
+.storefront {
+  --store-surface: #0C0C0C;
+  --store-raised: #191919;
+  --store-panel: #201F1F;
+  --store-text: #F4F1E8;
+  --store-muted: #B5B1AA;
+  --store-accent: #D8B978;
+  --store-border: #4A4A4A;
+  --store-edge: #B8954F;
+  --bento-action: #B8954F;
+  --bento-action-hover: #C9A663;
+  --bento-action-text: #0C0C0C;
+  --bento-accent-rgb: 184 149 79;
+  background: var(--store-surface);
+  color: var(--store-text);
+}
+
+html.light .storefront {
+  --store-surface: #F4F1E8;
+  --store-raised: #F8F5EE;
+  --store-panel: #EDE8DF;
+  --store-text: #0C0C0C;
+  --store-muted: #4A4A4A;
+  --store-accent: #745821;
+  --store-border: #D6D6D3;
+  --store-edge: #745821;
+  background: var(--store-surface) !important;
+  color: var(--store-text) !important;
+}
+
+html:has(.storefront) {
+  background: #0C0C0C;
+}
+
+html.light:has(.storefront) {
+  background: #F4F1E8;
+}
+
+.storefront ::selection {
+  background: #B8954F;
+  color: #0C0C0C;
+}
+
+.storefront :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--store-accent);
+  outline-offset: 3px;
+}
+
+html.light .storefront :is(input, select, textarea) {
+  background: var(--store-raised) !important;
+  color: var(--store-text) !important;
+  border-color: var(--store-border) !important;
+}
+
+html.light .storefront :is(input, select, textarea):focus {
+  border-color: var(--store-accent) !important;
+}
+
+html.light .storefront :is(input, textarea)::placeholder {
+  color: var(--store-muted) !important;
+}
+
+html.light .storefront select option {
+  background: var(--store-raised) !important;
+  color: var(--store-text) !important;
+}
+
+html.light .storefront aside {
+  background: var(--store-raised) !important;
+  border-color: var(--store-border) !important;
+}
+
+.storefront .customizer-cta-btn,
+html.light .storefront .customizer-cta-btn {
+  background: #B8954F !important;
+  border-color: var(--store-edge) !important;
+  color: #0C0C0C !important;
+}
+
+.storefront .customizer-cta-btn:hover,
+html.light .storefront .customizer-cta-btn:hover {
+  background: #C9A663 !important;
+}
+
+.storefront :is(.size-guide-label-accent, .size-guide-arrow-fill),
+html.light .storefront :is(.size-guide-label-accent, .size-guide-arrow-fill) {
+  fill: var(--store-accent);
+}
+
+html.light .storefront .size-guide-row-active {
+  background: #B8954F20 !important;
+}

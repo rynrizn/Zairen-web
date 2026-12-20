@@ -111,20 +111,20 @@ export function DetalleProducto({
   if (!safeId && !slug) {
     return (
       <div className="detail-bento-container py-12 flex flex-col items-center text-center">
-        <div className="border border-[#201f1f] bg-[#141416] p-8 max-w-md w-full relative">
-          <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#dc143c]"></div>
-          <span className="text-xs font-mono font-bold text-[#dc143c] uppercase tracking-widest block mb-2">
+        <div className="border border-store-border bg-store-raised p-8 max-w-md w-full relative">
+          <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-store-action"></div>
+          <span className="text-xs font-mono font-bold text-store-accent uppercase tracking-widest block mb-2">
             ERROR // PRENDA NO DISPONIBLE
           </span>
-          <h2 className="font-display text-xl font-bold text-[#FAF9F6] uppercase mb-4">
+          <h2 className="font-display text-xl font-bold text-store-text uppercase mb-4">
             Prenda no encontrada
           </h2>
-          <p className="text-xs font-body text-[#ac8888] mb-6">
+          <p className="text-xs font-body text-store-muted mb-6">
             La prenda solicitada no cuenta con un identificador válido o ha sido retirada del catálogo.
           </p>
           <a
             href="/catalogo"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FAF9F6] hover:bg-[#dc143c] text-[#0A0A0A] hover:text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-store-action hover:bg-store-action text-store-ink hover:text-store-ink font-mono text-xs font-bold uppercase tracking-wider transition-colors"
           >
             ← Volver al Catálogo
           </a>
@@ -286,18 +286,18 @@ export function DetalleProducto({
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <a
             href="/catalogo"
-            className="inline-flex items-center gap-2.5 px-4 py-2 text-xs font-mono uppercase tracking-wider font-bold text-[#FAF9F6] bg-[#141416] hover:bg-[#dc143c] hover:text-white border border-[#201f1f] hover:border-[#dc143c] transition-all cursor-pointer group shadow-sm rounded-none"
+            className="inline-flex items-center gap-2.5 px-4 py-2 text-xs font-mono uppercase tracking-wider font-bold text-store-text bg-store-raised hover:bg-store-action hover:text-store-ink border border-store-border hover:border-store-edge transition-all cursor-pointer group shadow-sm rounded-none"
           >
             <span className="transform group-hover:-translate-x-1 transition-transform">←</span>
             <span>Volver al Catálogo</span>
           </a>
 
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-[#ac8888]">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-store-muted">
             <a href="/catalogo" className="hover:text-white transition-colors">Catálogo</a>
             <span>/</span>
-            <span className="text-[#dc143c] font-bold uppercase">{seccionTexto}</span>
+            <span className="text-store-accent font-bold uppercase">{seccionTexto}</span>
             <span>/</span>
-            <span className="text-white truncate max-w-[180px] sm:max-w-none">{safeNombre}</span>
+            <span className="text-store-text truncate max-w-[180px] sm:max-w-none">{safeNombre}</span>
           </nav>
         </div>
       )}
@@ -336,7 +336,7 @@ export function DetalleProducto({
               title="Ver en pantalla completa (Zoom)"
               className="bento-fullscreen-btn z-30"
             >
-              <Maximize2 className="w-4 h-4 text-white" />
+              <Maximize2 className="w-4 h-4 text-store-text" />
             </button>
 
             {/* Flechas Ortogonales Zen Minimalistas (si hay > 1 imagen) */}
@@ -346,7 +346,7 @@ export function DetalleProducto({
                   type="button"
                   onClick={handlePrevImage}
                   aria-label="Imagen anterior"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-none bg-[#0e0e10]/85 hover:bg-[#dc143c] text-[#FAF9F6] hover:text-white flex items-center justify-center border border-white/10 hover:border-[#dc143c] transition-all cursor-pointer z-20 backdrop-blur-md shadow-lg"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-none bg-[#0e0e10]/85 hover:bg-store-action text-store-text hover:text-store-ink flex items-center justify-center border border-white/10 hover:border-store-edge transition-all cursor-pointer z-20 backdrop-blur-md shadow-lg"
                 >
                   <svg className="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="15 18 9 12 15 6" />
@@ -356,7 +356,7 @@ export function DetalleProducto({
                   type="button"
                   onClick={handleNextImage}
                   aria-label="Imagen siguiente"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-none bg-[#0e0e10]/85 hover:bg-[#dc143c] text-[#FAF9F6] hover:text-white flex items-center justify-center border border-white/10 hover:border-[#dc143c] transition-all cursor-pointer z-20 backdrop-blur-md shadow-lg"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-none bg-[#0e0e10]/85 hover:bg-store-action text-store-text hover:text-store-ink flex items-center justify-center border border-white/10 hover:border-store-edge transition-all cursor-pointer z-20 backdrop-blur-md shadow-lg"
                 >
                   <svg className="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="9 18 15 12 9 6" />
@@ -404,11 +404,11 @@ export function DetalleProducto({
                 aria-label="Favorito"
                 className={`w-9 h-9 rounded-none border flex items-center justify-center transition-all cursor-pointer ${
                   isFavorite
-                    ? 'bg-[#dc143c] border-[#dc143c] text-white shadow-[0_0_12px_rgba(220,20,60,0.6)]'
-                    : 'bg-white/5 border-white/10 text-[#FAF9F6] hover:border-[#dc143c] hover:text-[#dc143c]'
+                    ? 'bg-store-action border-store-edge text-store-ink shadow-[0_0_12px_rgba(184,149,79,0.6)]'
+                    : 'bg-white/5 border-white/10 text-store-text hover:border-store-edge hover:text-store-accent'
                 }`}
               >
-                <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current text-white' : ''}`} />
+                <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current text-store-text' : ''}`} />
               </button>
 
               <button
@@ -416,7 +416,7 @@ export function DetalleProducto({
                 onClick={() => setShowShareModal(true)}
                 title="Compartir prenda en redes"
                 aria-label="Compartir"
-                className="w-9 h-9 rounded-none bg-white/5 hover:bg-white/10 text-[#FAF9F6] border border-white/10 flex items-center justify-center transition-all cursor-pointer hover:border-[#dc143c] hover:text-[#dc143c]"
+                className="w-9 h-9 rounded-none bg-white/5 hover:bg-white/10 text-store-text border border-white/10 flex items-center justify-center transition-all cursor-pointer hover:border-store-edge hover:text-store-accent"
               >
                 <Share2 className="w-4 h-4" />
               </button>
@@ -450,10 +450,10 @@ export function DetalleProducto({
             <button
               type="button"
               onClick={() => setShowSizeGuide(true)}
-              className="bento-size-guide-trigger inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold border border-white/10 bg-white/5 hover:border-[#dc143c] hover:text-[#dc143c] text-[#e5e2e1] transition-colors cursor-pointer"
+              className="bento-size-guide-trigger inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold border border-white/10 bg-white/5 hover:border-store-edge hover:text-store-accent text-store-text transition-colors cursor-pointer"
               title="Ver guía completa de medidas en cm"
             >
-              <Ruler className="w-3 h-3 text-[#dc143c]" />
+              <Ruler className="w-3 h-3 text-store-accent" />
               <span>Guía</span>
             </button>
           </div>
@@ -487,20 +487,20 @@ export function DetalleProducto({
           {selectedSizeSpecs && (
             <div className="bento-size-specs mt-3 pt-3 border-t border-white/[0.08] grid grid-cols-2 gap-1.5 text-[10px] font-mono">
               <div className="flex items-center justify-between px-2 py-1 bg-white/[0.03] border border-white/[0.06]">
-                <span className="text-[#ac8888]">X Ancho</span>
-                <strong className="text-[#FAF9F6]">{selectedSizeSpecs.ancho}</strong>
+                <span className="text-store-muted">X Ancho</span>
+                <strong className="text-store-text">{selectedSizeSpecs.ancho}</strong>
               </div>
               <div className="flex items-center justify-between px-2 py-1 bg-white/[0.03] border border-white/[0.06]">
-                <span className="text-[#ac8888]">Y Largo</span>
-                <strong className="text-[#FAF9F6]">{selectedSizeSpecs.largo}</strong>
+                <span className="text-store-muted">Y Largo</span>
+                <strong className="text-store-text">{selectedSizeSpecs.largo}</strong>
               </div>
               <div className="flex items-center justify-between px-2 py-1 bg-white/[0.03] border border-white/[0.06]">
-                <span className="text-[#ac8888]">T Manga</span>
-                <strong className="text-[#FAF9F6]">{selectedSizeSpecs.anchoManga}</strong>
+                <span className="text-store-muted">T Manga</span>
+                <strong className="text-store-text">{selectedSizeSpecs.anchoManga}</strong>
               </div>
               <div className="flex items-center justify-between px-2 py-1 bg-white/[0.03] border border-white/[0.06]">
-                <span className="text-[#ac8888]">Θ L. Manga</span>
-                <strong className="text-[#FAF9F6]">{selectedSizeSpecs.largoManga}</strong>
+                <span className="text-store-muted">Θ L. Manga</span>
+                <strong className="text-store-text">{selectedSizeSpecs.largoManga}</strong>
               </div>
             </div>
           )}
@@ -520,7 +520,7 @@ export function DetalleProducto({
                 disabled
                 className="bento-btn-cart bento-btn-disabled"
               >
-                <Ban className="w-4 h-4 mr-1 text-[#ac8888]" />
+                <Ban className="w-4 h-4 mr-1 text-store-muted" />
                 <span>Agotado</span>
               </button>
             ) : (
@@ -550,7 +550,7 @@ export function DetalleProducto({
                     state={isAdded ? 'B' : 'A'}
                     IconA={PlusIcon}
                     IconB={CheckIcon}
-                    className="w-4 h-4 text-white"
+                    className="w-4 h-4 text-store-text"
                   />
                   <span>Bolsa ({selectedTalla})</span>
                 </button>
@@ -561,15 +561,15 @@ export function DetalleProducto({
 
         {/* ===== BOX 6: CANALES DE CONTACTO OFICIALES (Sin duplicar WhatsApp) ===== */}
         {activeChannels.filter((c) => !c.name.toLowerCase().includes('whatsapp') && !c.id.toLowerCase().includes('whatsapp')).length > 0 && (
-          <div className="bento-cell col-span-full bg-[#141416] p-5 border border-[#201f1f]">
+          <div className="bento-cell col-span-full bg-store-raised p-5 border border-store-border">
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.06]">
               <div className="flex items-center gap-2">
-                <Headphones className="w-4 h-4 text-[#dc143c]" />
+                <Headphones className="w-4 h-4 text-store-accent" />
                 <span className="bento-cell-label" style={{ marginBottom: 0 }}>
                   CANALES DE CONTACTO DIRECTO
                 </span>
               </div>
-              <span className="font-mono text-[10px] text-[#ac8888] uppercase">
+              <span className="font-mono text-[10px] text-store-muted uppercase">
                 Atención Inmediata
               </span>
             </div>
@@ -588,15 +588,15 @@ export function DetalleProducto({
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 bg-[#1c1b1b] hover:bg-[#201f1f] border border-white/[0.08] hover:border-[#dc143c] flex items-center justify-between transition-all group"
+                    className="p-3 bg-store-panel hover:bg-store-panel border border-white/[0.08] hover:border-store-edge flex items-center justify-between transition-all group"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="w-2 h-2 rounded-none bg-emerald-400 shrink-0"></span>
-                      <span className="font-mono text-xs font-bold text-[#FAF9F6] uppercase truncate group-hover:text-[#dc143c]">
+                      <span className="font-mono text-xs font-bold text-store-text uppercase truncate group-hover:text-store-accent">
                         {c.name}
                       </span>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#ac8888] group-hover:text-white shrink-0" />
+                    <ExternalLink className="w-3.5 h-3.5 text-store-muted group-hover:text-white shrink-0" />
                   </a>
                 ))}
             </div>
@@ -616,7 +616,7 @@ export function DetalleProducto({
             type="button"
             onClick={() => setIsFullscreen(false)}
             aria-label="Cerrar pantalla completa"
-            className="absolute top-6 right-6 w-12 h-12 rounded-none bg-[#1c1b1b] text-white flex items-center justify-center text-xl hover:bg-[#dc143c] transition-colors cursor-pointer border border-white/[0.1]"
+            className="absolute top-6 right-6 w-12 h-12 rounded-none bg-store-panel text-store-text flex items-center justify-center text-xl hover:bg-store-action transition-colors cursor-pointer border border-white/[0.1]"
           >
             <X className="w-6 h-6" />
           </button>

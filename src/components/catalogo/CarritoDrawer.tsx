@@ -278,15 +278,15 @@ export function CarritoDrawer() {
       />
 
       {/* Panel Lateral Orthogonal */}
-      <div className="relative w-full max-w-md bg-[#0A0A0A] border-l border-[#201f1f] flex flex-col h-full shadow-2xl z-10 transition-transform duration-300 ease-out animate-in slide-in-from-right duration-300">
+      <div className="relative w-full max-w-md bg-store-surface border-l border-store-border flex flex-col h-full shadow-2xl z-10 transition-transform duration-300 ease-out animate-in slide-in-from-right duration-300">
         {/* Cabecera del Drawer */}
-        <div className="flex items-center justify-between p-4 border-b border-[#201f1f] bg-[#141416]">
+        <div className="flex items-center justify-between p-4 border-b border-store-border bg-store-raised">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-none bg-[#dc143c]" />
-            <h2 className="font-display text-base font-bold uppercase tracking-tight text-[#FAF9F6]">
+            <span className="w-2 h-2 rounded-none bg-store-action" />
+            <h2 className="font-display text-base font-bold uppercase tracking-tight text-store-text">
               Lista de Consulta
             </h2>
-            <span className="text-xs font-mono text-[#ac8888]">
+            <span className="text-xs font-mono text-store-muted">
               ({cart.reduce((sum, item) => sum + item.cantidad, 0)})
             </span>
           </div>
@@ -295,7 +295,7 @@ export function CarritoDrawer() {
             type="button"
             onClick={closeDrawer}
             aria-label="Cerrar lista"
-            className="w-8 h-8 rounded-none flex items-center justify-center text-[#ac8888] hover:text-[#FAF9F6] hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-[#201f1f]"
+            className="w-8 h-8 rounded-none flex items-center justify-center text-store-muted hover:text-store-text hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-store-border"
           >
             <X className="w-4 h-4" />
           </button>
@@ -305,21 +305,21 @@ export function CarritoDrawer() {
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {cart.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4">
-              <div className="w-16 h-16 border border-dashed border-[#201f1f] flex items-center justify-center text-[#ac8888]">
+              <div className="w-16 h-16 border border-dashed border-store-border flex items-center justify-center text-store-muted">
                 <ShoppingBag className="w-7 h-7" />
               </div>
               <div>
-                <p className="font-display text-sm font-bold uppercase text-[#FAF9F6] tracking-tight">
+                <p className="font-display text-sm font-bold uppercase text-store-text tracking-tight">
                   Tu lista está vacía
                 </p>
-                <p className="text-xs font-body text-[#ac8888] mt-1">
+                <p className="text-xs font-body text-store-muted mt-1">
                   Agrega prendas del catálogo para consultar disponibilidad por WhatsApp.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={closeDrawer}
-                className="mt-2 px-4 py-2 text-xs font-mono uppercase tracking-wider font-bold text-[#0A0A0A] bg-[#FAF9F6] hover:bg-[#dc143c] hover:text-white transition-colors cursor-pointer rounded-none"
+                className="mt-2 px-4 py-2 text-xs font-mono uppercase tracking-wider font-bold text-store-ink bg-store-action hover:bg-store-action hover:text-store-ink transition-colors cursor-pointer rounded-none"
               >
                 Ver Catálogo
               </button>
@@ -328,26 +328,26 @@ export function CarritoDrawer() {
             cart.map((item) => (
               <div
                 key={`${item.id}-${item.talla}`}
-                className="flex gap-3 p-3 bg-[#141416] border border-[#201f1f] relative group"
+                className="flex gap-3 p-3 bg-store-raised border border-store-border relative group"
               >
                 {/* Imagen Cuadrada Orthogonal */}
                 <img
                   src={item.imagen}
                   alt={item.nombre}
-                  className="w-20 h-20 object-contain bg-[#0A0A0A] border border-[#201f1f] shrink-0"
+                  className="w-20 h-20 object-contain bg-store-surface border border-store-border shrink-0"
                 />
 
                 {/* Detalles de la prenda */}
                 <div className="flex-1 flex flex-col justify-between min-w-0">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-display text-xs md:text-sm font-bold text-[#FAF9F6] uppercase tracking-tight truncate">
+                      <h3 className="font-display text-xs md:text-sm font-bold text-store-text uppercase tracking-tight truncate">
                         {item.nombre}
                       </h3>
                       <button
                         type="button"
                         onClick={() => removeItem(item.id, item.talla)}
-                        className="text-[#ac8888] hover:text-[#dc143c] p-1 cursor-pointer"
+                        className="text-store-muted hover:text-store-accent p-1 cursor-pointer"
                         title="Eliminar de la lista"
                         aria-label="Eliminar"
                       >
@@ -356,24 +356,24 @@ export function CarritoDrawer() {
                     </div>
 
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 bg-[#201f1f] text-[#FAF9F6] font-bold rounded-none">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 bg-store-panel text-store-text font-bold rounded-none">
                         TALLA: {item.talla}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#201f1f]/60">
+                  <div className="flex items-center justify-between mt-2 pt-2 border-t border-store-border/60">
                     {/* Control de Cantidad Ortogonal (sin tope artificial de stock) */}
-                    <div className="flex items-center border border-[#201f1f] bg-[#0A0A0A]">
+                    <div className="flex items-center border border-store-border bg-store-surface">
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, item.talla, item.cantidad - 1)}
-                        className="w-6 h-6 flex items-center justify-center text-xs text-[#ac8888] hover:text-white cursor-pointer active:scale-90 transition-transform rounded-none"
+                        className="w-6 h-6 flex items-center justify-center text-xs text-store-muted hover:text-white cursor-pointer active:scale-90 transition-transform rounded-none"
                         title="Disminuir cantidad"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="w-8 text-center text-xs font-mono font-bold text-[#FAF9F6]">
+                      <span className="w-8 text-center text-xs font-mono font-bold text-store-text">
                         {item.cantidad}
                       </span>
                       <button
@@ -384,7 +384,7 @@ export function CarritoDrawer() {
                         className={`w-6 h-6 flex items-center justify-center text-xs rounded-none ${
                           item.cantidad >= 99
                             ? 'text-white/20 cursor-not-allowed'
-                            : 'text-[#ac8888] hover:text-white cursor-pointer active:scale-90 transition-transform'
+                            : 'text-store-muted hover:text-white cursor-pointer active:scale-90 transition-transform'
                         }`}
                       >
                         <Plus className="w-3 h-3" />
@@ -393,7 +393,7 @@ export function CarritoDrawer() {
 
                     {/* Precio Estimado */}
                     <div className="text-right">
-                      <span className="font-mono text-xs md:text-sm font-bold text-[#FAF9F6]">
+                      <span className="font-mono text-xs md:text-sm font-bold text-store-text">
                         {formatCurrency(item.precio * item.cantidad)}
                       </span>
                     </div>
@@ -406,18 +406,18 @@ export function CarritoDrawer() {
 
         {/* Pie de Consulta y Checkout */}
         {cart.length > 0 && (
-          <div className="p-4 bg-[#141416] border-t border-[#201f1f] space-y-3 max-h-[62vh] overflow-y-auto">
+          <div className="p-4 bg-store-raised border-t border-store-border space-y-3 max-h-[62vh] overflow-y-auto">
             {/* Opción de Envío a Domicilio */}
-            <div className="bg-[#0A0A0A] p-3 border border-[#201f1f]">
+            <div className="bg-store-surface p-3 border border-store-border">
               <label className="flex items-center gap-2.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={requiresDelivery}
                   onChange={(e) => setRequiresDelivery(e.target.checked)}
-                  className="w-4 h-4 rounded-none bg-[#141416] border border-[#201f1f] text-[#dc143c] focus:ring-0 focus:outline-none accent-[#dc143c] cursor-pointer"
+                  className="w-4 h-4 rounded-none bg-store-raised border border-store-border text-store-accent focus:ring-0 focus:outline-none accent-store-action cursor-pointer"
                 />
-                <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#FAF9F6]">
-                  <Truck className="w-3.5 h-3.5 text-[#dc143c]" />
+                <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-store-text">
+                  <Truck className="w-3.5 h-3.5 text-store-accent" />
                   <span>¿Deseas coordinar envío a domicilio?</span>
                 </div>
               </label>
@@ -425,10 +425,10 @@ export function CarritoDrawer() {
               {/* Si marca envío, se despliega el cuadro de referencia */}
               {requiresDelivery ? (
                 <div className="mt-2.5 pt-2 border-t border-white/[0.06] animate-in fade-in duration-200">
-                  <p className="text-[10px] font-mono text-[#ac8888] mb-1.5">
+                  <p className="text-[10px] font-mono text-store-muted mb-1.5">
                     * El costo de entrega se coordinará directamente al confirmar disponibilidad.
                   </p>
-                  <label htmlFor="inquiry-notes" className="block text-[10px] font-mono text-[#FAF9F6] uppercase tracking-wider mb-1">
+                  <label htmlFor="inquiry-notes" className="block text-[10px] font-mono text-store-text uppercase tracking-wider mb-1">
                     Dirección o Zona de Entrega:
                   </label>
                   <textarea
@@ -438,27 +438,27 @@ export function CarritoDrawer() {
                     placeholder="Ej: Zona Central, Calle Sucre..."
                     rows={2}
                     maxLength={200}
-                    className="w-full bg-[#141416] border border-[#201f1f] text-xs font-body text-[#FAF9F6] p-2 focus:border-[#dc143c] focus:outline-none resize-none rounded-none"
+                    className="w-full bg-store-raised border border-store-border text-xs font-body text-store-text p-2 focus:border-store-edge focus:outline-none resize-none rounded-none"
                   />
                 </div>
               ) : (
-                <p className="text-[10px] font-mono text-[#8F8F8C] mt-1 pl-6">
+                <p className="text-[10px] font-mono text-store-muted mt-1 pl-6">
                   Recojo directo sin costo de envío.
                 </p>
               )}
             </div>
 
             {/* Cupón de Descuento (campo activado únicamente al marcar el check) */}
-            <div className="bg-[#0A0A0A] p-3 border border-[#201f1f]">
+            <div className="bg-store-surface p-3 border border-store-border">
               <label className="flex items-center gap-2.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={hasCoupon}
                   onChange={(e) => handleToggleCouponCheck(e.target.checked)}
-                  className="w-4 h-4 rounded-none bg-[#141416] border border-[#201f1f] text-[#dc143c] focus:ring-0 focus:outline-none accent-[#dc143c] cursor-pointer"
+                  className="w-4 h-4 rounded-none bg-store-raised border border-store-border text-store-accent focus:ring-0 focus:outline-none accent-store-action cursor-pointer"
                 />
-                <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#FAF9F6]">
-                  <Ticket className="w-3.5 h-3.5 text-[#dc143c]" />
+                <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-store-text">
+                  <Ticket className="w-3.5 h-3.5 text-store-accent" />
                   <span>¿Tienes un cupón de descuento?</span>
                 </div>
               </label>
@@ -483,17 +483,17 @@ export function CarritoDrawer() {
                   aria-label="Código de cupón"
                   className={`flex-1 px-2.5 py-2 text-xs font-mono uppercase rounded-none border focus:outline-none transition-colors ${
                     !hasCoupon
-                      ? 'bg-[#141416]/50 border-[#201f1f]/60 text-[#8F8F8C] cursor-not-allowed opacity-60'
+                      ? 'bg-store-raised/50 border-store-border/60 text-store-muted cursor-not-allowed opacity-60'
                       : appliedCoupon
                       ? 'bg-emerald-950/30 border-emerald-700/50 text-emerald-300 cursor-default'
-                      : 'bg-[#141416] border-[#201f1f] text-[#FAF9F6] focus:border-[#dc143c]'
+                      : 'bg-store-raised border-store-border text-store-text focus:border-store-edge'
                   }`}
                 />
                 {appliedCoupon ? (
                   <button
                     type="button"
                     onClick={handleRemoveCoupon}
-                    className="px-3 py-2 text-[11px] font-mono font-bold uppercase rounded-none bg-[#1c1b1b] hover:bg-[#dc143c] text-[#FAF9F6] border border-[#201f1f] transition-colors cursor-pointer"
+                    className="px-3 py-2 text-[11px] font-mono font-bold uppercase rounded-none bg-store-panel hover:bg-store-action text-store-text hover:text-store-ink border border-store-border transition-colors cursor-pointer"
                   >
                     Quitar
                   </button>
@@ -504,8 +504,8 @@ export function CarritoDrawer() {
                     disabled={!hasCoupon || couponLoading || couponInput.trim().length < 3}
                     className={`px-3 py-2 text-[11px] font-mono font-bold uppercase rounded-none border transition-colors ${
                       !hasCoupon || couponLoading || couponInput.trim().length < 3
-                        ? 'bg-[#1c1b1b] text-[#8F8F8C] border-[#201f1f] cursor-not-allowed opacity-60'
-                        : 'bg-[#dc143c] hover:bg-[#b01030] text-white border-[#dc143c] cursor-pointer'
+                        ? 'bg-store-panel text-store-muted border-store-border cursor-not-allowed opacity-60'
+                        : 'bg-store-action hover:bg-store-action-hover text-store-ink border-store-edge cursor-pointer'
                     }`}
                   >
                     {couponLoading ? 'Validando...' : 'Aplicar'}
@@ -529,15 +529,15 @@ export function CarritoDrawer() {
               )}
 
               {couponError && (
-                <p className="mt-1.5 text-[11px] font-mono text-[#dc143c]">
+                <p className="mt-1.5 text-[11px] font-mono text-store-accent">
                   {couponError}
                 </p>
               )}
             </div>
 
             {/* Desglose Económico */}
-            <div className="space-y-1.5 pt-2 border-t border-[#201f1f] text-xs font-mono">
-              <div className="flex justify-between text-[#ac8888]">
+            <div className="space-y-1.5 pt-2 border-t border-store-border text-xs font-mono">
+              <div className="flex justify-between text-store-muted">
                 <span>Prendas ({cart.reduce((sum, item) => sum + item.cantidad, 0)})</span>
                 <span>{formatCurrency(subtotal)}</span>
               </div>
@@ -550,14 +550,14 @@ export function CarritoDrawer() {
                 </div>
               )}
               {requiresDelivery && (
-                <div className="flex justify-between text-[#ac8888]">
+                <div className="flex justify-between text-store-muted">
                   <span>Envío</span>
-                  <span className="text-[#FAF9F6]">A coordinar precio</span>
+                  <span className="text-store-text">A coordinar precio</span>
                 </div>
               )}
-              <div className="flex justify-between text-[#FAF9F6] font-bold text-sm pt-1 border-t border-[#201f1f]">
+              <div className="flex justify-between text-store-text font-bold text-sm pt-1 border-t border-store-border">
                 <span>TOTAL ESTIMADO</span>
-                <span className="text-[#dc143c]">{formatCurrency(total)}</span>
+                <span className="text-store-accent">{formatCurrency(total)}</span>
               </div>
             </div>
 
@@ -587,8 +587,8 @@ export function CarritoDrawer() {
               disabled={isSubmitting}
               className={`w-full py-3.5 px-4 font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 shadow-lg rounded-none ${
                 isSubmitting
-                  ? 'bg-[#1c1b1b] text-[#8F8F8C] cursor-not-allowed border border-[#201f1f]'
-                  : 'bg-[#dc143c] hover:bg-[#b01030] text-white border border-[#dc143c] cursor-pointer'
+                  ? 'bg-store-panel text-store-muted cursor-not-allowed border border-store-border'
+                  : 'bg-store-action hover:bg-store-action-hover text-store-ink border border-store-edge cursor-pointer'
               }`}
             >
               {isSubmitting ? (
@@ -604,11 +604,11 @@ export function CarritoDrawer() {
               )}
             </button>
 
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#ac8888]">
+            <div className="flex items-center justify-between text-[10px] font-mono text-store-muted">
               <button
                 type="button"
                 onClick={clearCart}
-                className="hover:text-[#dc143c] transition-colors underline cursor-pointer"
+                className="hover:text-store-accent transition-colors underline cursor-pointer"
               >
                 Vaciar lista
               </button>
