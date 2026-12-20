@@ -4,17 +4,55 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/common/Navbar.astro';
 import Footer from '../components/common/Footer.astro';
 import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
+import Hero from '../components/landing/Hero.astro';
+import { Faq } from '../components/ui/Faq';
+import { TextType } from '../components/ui/TextType';
+import { landing } from '../config/landing';
+import { questions } from '../config/faq';
+import { siteConfig } from '../config/site';
 import { legacyCatalogUrl } from '../lib/storefrontRoutes';
+import { loadCatalog } from '../lib/catalogo';
+import '../styles/landing.css';
 
 const legacy = legacyCatalogUrl(Astro.url);
 if (legacy) return Astro.redirect(legacy, 308);
+const { products, collections } = await loadCatalog(new Headers());
+const picks = [...products].sort((a, b) => Number(b.esPrioritario) - Number(a.esPrioritario)).slice(0, 3);
 ---
-<Layout>
+<Layout description={landing.manifesto} image={landing.image}>
   <Navbar />
-  <main class="pt-32" id="manifiesto">
-    <h1>ZAIREN LAB</h1>
-    <a href="/catalogo" id="catalogo">Explorar catálogo</a>
+  <main class="lab-landing">
+    <Hero />
+    <section id="manifiesto" class="lab-story">
+      <h2 class="lab-label">Manifiesto</h2>
+      <p class="lab-words">{landing.manifesto.split(' ').map(word => <span>{word} </span>)}</p>
+      <TextType client:visible text={landing.phrase} startOnVisible loop={false} />
+    </section>
+    <section class="lab-section" id="catalogo">
+      <div class="lab-heading">
+        <h2>{landing.featured}</h2>
+        {collections.length > 0 && <span class="lab-label"><b data-count={collections.length}>{collections.length}</b> {collections.length === 1 ? 'colección' : 'colecciones'}</span>}
+      </div>
+      {picks.length > 0 && <div class="lab-picks">
+        {picks.map(product => <a href={'/producto/' + encodeURIComponent(product.slug || product.id)}>
+          <img loading="lazy" src={product.imagen} alt={product.nombre} width="460" height="460" />
+          <span>{product.nombre} ↗</span>
+        </a>)}
+      </div>}
+      <a class="lab-button" href="/catalogo">{landing.catalog} ↗</a>
+    </section>
+    <section class="lab-section lab-faq" id="preguntas">
+      <h2>{landing.questions}</h2>
+      <Faq client:visible questions={questions} />
+    </section>
+    <section class="lab-section lab-heading" id="contacto">
+      <h2>{landing.contact}</h2>
+      <a class="lab-button" href={'https://wa.me/' + siteConfig.whatsapp.number} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+    </section>
   </main>
   <CarritoDrawer client:idle />
   <Footer />
 </Layout>
+<script>
+  import '../components/landing/scroll';
+</script>

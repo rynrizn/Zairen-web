@@ -16,7 +16,7 @@ export function Shuffle({ text, delay = 0 }: { text: string; delay?: number }) {
         stagger: { each: .035, from: 'random' }, onComplete: () => split.revert(),
       });
       revert = () => { tween.kill(); split.revert(); };
-    });
+    }).catch(() => { revert?.(); });
     return () => { disposed = true; revert?.(); };
   }, [text, delay]);
   return <span ref={ref} className="inline-block overflow-clip align-bottom">{text}</span>;

@@ -1,0 +1,101 @@
+.lab-landing {
+  width: min(100%, 1536px);
+  margin-inline: auto;
+  padding: 6rem clamp(1rem, 4vw, 4rem) 0;
+}
+.lab-hero, .lab-story {
+  color: var(--color-store-paper);
+  background: var(--color-store-ink);
+  padding: clamp(1.5rem, 5vw, 5rem);
+}
+.lab-hero {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: 5fr 6fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-height: clamp(36rem, 79svh, 56rem);
+  overflow: clip;
+  background: radial-gradient(ellipse at 74% 44%, var(--color-brand-graphite), var(--color-store-ink) 61%);
+}
+.lab-image {
+  grid-area: 1 / 2 / 3 / 3;
+  position: absolute;
+  inset: -8% -14% -4% -9%;
+  z-index: -1;
+}
+.lab-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2rem 1.6rem color-mix(in srgb, var(--color-store-ink) 65%, transparent));
+}
+.lab-copy { grid-area: 1 / 1 / 2 / 3; }
+.lab-label {
+  font: 500 clamp(.65rem, .9vw, .85rem)/1.5 var(--font-code);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.lab-hero h1 {
+  font: 800 clamp(5rem, 11.7vw, 11.25rem)/.97 var(--font-display);
+  letter-spacing: -.07em;
+  margin: .25em 0 .32em -.045em;
+}
+.lab-line { display: flex; align-items: center; gap: .17em; }
+.lab-kana { font: 700 .145em/1.4 "Noto Sans JP", sans-serif; letter-spacing: .08em; }
+.lab-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: var(--store-text);
+  color: var(--store-surface);
+  min-height: 48px;
+  padding: .95rem 1.4rem;
+  font: 600 .91rem var(--font-body);
+}
+.lab-hero .lab-button { background: var(--color-store-paper); color: var(--color-store-ink); }
+.lab-landing .lab-button:hover { background: var(--color-store-action); color: var(--color-store-ink); }
+.lab-caption, .lab-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.lab-caption { grid-column: 1 / -1; align-self: end; margin-bottom: -1.5rem; }
+.lab-story { border-top: 1px solid var(--color-brand-graphite); padding-block: clamp(4rem, 9vw, 9rem); }
+.lab-words {
+  max-width: 24ch;
+  margin-block: 2rem;
+  font: 600 clamp(2rem, 4.7vw, 5rem)/1.13 var(--font-display);
+  letter-spacing: -.05em;
+}
+.lab-words span { transition: color .2s; }
+.lab-words .pending { color: color-mix(in srgb, currentColor 58%, var(--color-brand-graphite)); }
+.lab-section { padding-block: clamp(3rem, 7vw, 7rem); border-bottom: 1px solid var(--store-border); }
+.lab-section h2 { font: 600 clamp(2rem, 4vw, 4rem)/1.1 var(--font-display); letter-spacing: -.045em; }
+.lab-label b, .lab-faq a, .lab-picks a:hover { color: var(--store-accent); }
+.lab-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--store-border); }
+.lab-picks, #catalogo > .lab-heading { margin-bottom: 2rem; }
+.lab-picks a { padding: 1rem; font-weight: 600; }
+.lab-picks a + a { border-inline-start: 1px solid var(--store-border); }
+.lab-picks img { width: 100%; object-fit: contain; aspect-ratio: 1; margin-bottom: 1rem; background: var(--store-panel); }
+.lab-faq { display: grid; grid-template-columns: 2fr 3fr; gap: 3rem; }
+.lab-faq-list details { border-bottom: 1px solid var(--store-border); }
+.lab-faq-list summary { display: flex; align-items: center; gap: 1rem; cursor: pointer; padding-block: 1.35rem; font-weight: 600; }
+.lab-faq-list summary::-webkit-details-marker { display: none; }
+.lab-faq-list svg { margin-left: auto; color: var(--store-accent); flex-shrink: 0; }
+.lab-faq-list p { padding: 0 1.5rem 1.5rem 2.5rem; line-height: 1.7; color: var(--store-muted); }
+.lab-faq-list [open] .lab-faq-plus { display: none; }
+.dark .faq-symbol { filter: invert(1); }
+@media (max-width: 760px) {
+  .lab-hero { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 1.4rem; padding: 1.5rem; }
+  .lab-image { grid-area: 1 / 1; position: relative; inset: auto; height: clamp(15rem, 38svh, 23rem); }
+  .lab-copy { grid-area: 2 / 1; }
+  .lab-hero h1 { font-size: 18vw; }
+  .lab-caption { margin-bottom: 0; font-size: .6rem; }
+  .lab-faq, .lab-picks { grid-template-columns: 1fr; gap: 1rem; }
+  .lab-picks a + a { border-inline-start: 0; border-top: 1px solid var(--store-border); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lab-landing) { scroll-behavior: auto; }
+  .lab-words .pending { color: inherit; }
+  .lab-image { translate: none !important; }
+  .lab-landing * { transition: none !important; animation: none !important; }
+}

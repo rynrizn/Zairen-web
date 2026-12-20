@@ -1,0 +1,21 @@
+---
+import { Shuffle } from '../ui/Shuffle';
+import { landing } from '../../config/landing';
+const [brand, lab] = landing.title.split(' ');
+---
+<section class="lab-hero" aria-labelledby="landing-title">
+  <div class="lab-image">
+    <img src={landing.image} alt={landing.alt} width="625" height="625" fetchpriority="high" />
+  </div>
+  <div class="lab-copy">
+    <p class="lab-label">{landing.tagline}</p>
+    <h1 id="landing-title" aria-label={landing.title}>
+      <Shuffle client:visible text={brand} />
+      <span class="lab-line"><Shuffle client:visible text={lab} delay={0.14} />
+        <span class="lab-kana text-store-heritage"><Shuffle client:visible text={landing.katakana} delay={0.25} /></span>
+      </span>
+    </h1>
+    <a class="lab-button" href="/catalogo">{landing.catalog} <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="lab-caption lab-label"><span>© {new Date().getFullYear()} Zairen Lab</span><a href="#manifiesto">Manifiesto ↓</a></div>
+</section>
