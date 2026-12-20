@@ -5,6 +5,10 @@ Plataforma integral construida con **Astro 5**, **React 19**, **Tailwind CSS (To
 
 ---
 
+## Diseño de la tienda
+
+[Guías, versiones y comandos para cualquier agente](DESIGN-SKILLS.md)
+
 ## 🏗️ Flujo de Desarrollo Git y Pull Requests (PRs)
 
 El proyecto sigue una metodología estricta de branches y commits atómicos:
