@@ -66,7 +66,7 @@ export function InfiniteSpiral<T extends { slug: string }>({
         const y = offset * 72 * fit;
         const scale = fit * (.66 + .42 * depth);
         const fade = Math.min(1, Math.max(0, (limit - Math.abs(offset)) / 1.4));
-        const opacity = fade * (.28 + .72 * depth);
+        const opacity = fade * Math.min(1, .19 + 1.18 * depth);
         card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
         card.style.zIndex = String(Math.round(depth * 1000));
         card.style.opacity = String(opacity);

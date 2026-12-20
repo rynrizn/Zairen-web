@@ -50,7 +50,9 @@ export function Zary() {
   useEffect(() => {
     const node = button.current;
     if (!node) return;
+    const header = document.querySelector('.navbar-header');
     const resize = () => {
+      if (header) node.style.top = Math.ceil(header.getBoundingClientRect().bottom + 12) + 'px';
       const style = getComputedStyle(node);
       const max = {
         x: Math.max(0, document.documentElement.clientWidth - node.offsetWidth - 2 * parseFloat(style.left)),
@@ -70,6 +72,8 @@ export function Zary() {
       if (!gesture.current) show('idle');
     };
     resize();
+    const observerSize = new ResizeObserver(resize);
+    if (header) observerSize.observe(header);
     window.addEventListener('resize', resize);
     const unsubscribe = zaryEvent.listen(event => {
       if (event && !gesture.current && !x.isAnimating() && !y.isAnimating()) {
@@ -87,6 +91,7 @@ export function Zary() {
     return () => {
       window.removeEventListener('resize', resize);
       observer.disconnect();
+      observerSize.disconnect();
       unsubscribe();
       clearTimeout(timer.current);
       x.stop();

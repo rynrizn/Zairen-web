@@ -32,6 +32,7 @@ export function AsciiSectionCard({ section, duplicate, paused }: {
   section: Collection; duplicate: boolean; paused: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const phase = useRef(0);
   useEffect(() => {
     const surface = canvas.current;
     const link = surface?.parentElement;
@@ -58,7 +59,8 @@ export function AsciiSectionCard({ section, duplicate, paused }: {
       frame = 0;
       if (!visible || document.hidden) return;
       const motion = !reduced.matches && !paused;
-      const t = motion ? now / 1100 : 0;
+      if (motion) phase.current = now / 1100;
+      const t = reduced.matches ? 0 : phase.current;
       brush.clearRect(0, 0, width, height);
       cells.forEach((cell, index) => {
         const distance = point ? Math.hypot(cell.x - point.x, cell.y - point.y) : Infinity;

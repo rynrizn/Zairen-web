@@ -371,7 +371,7 @@ export function TarjetaPolera({
             isDisabled={talla => isSoldOut || getStockForTalla(talla) <= 0} />
 
           {/* Precio y Botón Agregar Carrito Cuadrado / Ortogonal */}
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex flex-wrap gap-y-1 items-center justify-between pt-1">
             <div className="flex flex-col">
               <span className="text-[9px] font-mono text-store-muted uppercase tracking-wider">
                 PRECIO
@@ -405,7 +405,7 @@ export function TarjetaPolera({
                 className="w-9 h-9 shrink-0 flex items-center justify-center font-bold transition-all border bg-store-raised hover:bg-store-panel text-store-muted hover:text-store-accent border-store-border hover:border-store-edge cursor-pointer active:scale-95 mr-1.5 rounded-none"
               >
                 {priorityChannel.type === 'whatsapp' ? (
-                  <MessageCircle className="w-4 h-4 text-emerald-400" />
+                  <MessageCircle className="w-4 h-4 text-store-accent" />
                 ) : (
                   <AtSign className="w-4 h-4 text-store-muted" />
                 )}
@@ -419,7 +419,7 @@ export function TarjetaPolera({
               title="Añadir a la bolsa"
               className={`w-9 h-9 shrink-0 flex items-center justify-center font-bold transition-all cursor-pointer border active:scale-95 ${
                 isSoldOut
-                  ? 'bg-store-panel text-[#5c3f3f] border-store-border cursor-not-allowed'
+                  ? 'bg-store-panel text-store-muted border-store-border cursor-not-allowed'
                   : isAdded
                   ? 'bg-[#047857] text-store-text border-[#10b981]'
                   : 'bg-store-action hover:bg-store-action text-store-ink hover:text-store-ink border-[#FAF9F6] hover:border-store-edge'
