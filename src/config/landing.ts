@@ -1,9 +1,14 @@
+import { siteConfig } from './site';
+
 export const landing = {
   title: 'ZAIREN LAB',
   katakana: 'ザイレン',
-  tagline: 'Tokyo Experimental Apparel',
   manifesto: 'Zairen Lab explora el streetwear a través de prendas pesadas, formas amplias y detalles precisos.',
-  phrase: 'El diseño empieza por cómo cae la prenda.',
+  phrase: siteConfig.tagline,
+  story: 'Manifiesto',
+  collection: 'Colección',
+  viewLabel: 'Elegir fotografía de portada',
+  editorialAlt: 'Modelo de espaldas con polera blanca de corte amplio y gráfico en la espalda',
   catalog: 'Explorar catálogo',
   collections: 'Colecciones',
   featured: 'Selección del catálogo',

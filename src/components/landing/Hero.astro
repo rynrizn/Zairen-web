@@ -1,27 +1,52 @@
 ---
-import { Shuffle } from '../ui/Shuffle';
+import { TextType } from '../ui/TextType';
 import { landing } from '../../config/landing';
-const [brand, lab] = landing.title.split(' ');
+
+interface Props {
+  collectionCount: number;
+}
+
+const { collectionCount } = Astro.props;
+const views = [
+  { image: '/brand/landing/editorial.webp', label: landing.editorialAlt, tone: 'editorial' },
+  { image: landing.black, label: landing.blackAlt, tone: 'black' },
+  { image: landing.image, label: landing.alt, tone: 'white' },
+];
 ---
 <section class="lab-hero" aria-labelledby="landing-title">
   <div class="lab-hero-stage">
-    <h1 id="landing-title" aria-label={landing.title}>
-      <span class="lab-name"><Shuffle client:visible text={brand} /></span>
-      <span class="lab-line"><Shuffle client:visible text={lab} delay={0.14} /></span>
-    </h1>
     <div class="lab-image">
-      <img class="lab-black" src={landing.black} alt={landing.blackAlt} width="1080" height="1080" fetchpriority="high" />
-      <img class="lab-white" src={landing.image} alt={landing.alt} width="1080" height="1080" />
+      {views.map(({ image, label, tone }, index) => (
+        <img class={'lab-view lab-view-' + tone} src={image} alt={label}
+          width={index === 0 ? 896 : 1080} height={index === 0 ? 1200 : 1080}
+          fetchpriority={index === 0 ? 'high' : 'low'} />
+      ))}
     </div>
     <div class="lab-copy">
-      <span class="lab-kana text-store-heritage"><Shuffle client:visible text={landing.katakana} delay={0.25} /></span>
-      <p class="lab-label">{landing.tagline}</p>
+      <h1 id="landing-title" aria-label={landing.title}>
+        <TextType client:visible text={landing.title.replace(' ', '\n')} interval={73} />
+      </h1>
+      <p><TextType client:visible text={landing.phrase} delay={760} /></p>
       <a class="lab-button" href="/catalogo">{landing.catalog} <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-  <div class="lab-caption lab-label">
-    <a href="#manifiesto">Manifiesto ↓</a>
-    <a href="#colecciones">Colecciones ↓</a>
-    <span>© {new Date().getFullYear()} Zairen Lab</span>
+    <span class="lab-kana text-store-heritage" lang="ja" aria-hidden="true">{landing.katakana}</span>
+    <fieldset class="lab-views">
+      <legend class="sr-only">{landing.viewLabel}</legend>
+      {views.map(({ image, label, tone }, index) => (
+        <label class={'lab-thumb lab-thumb-' + tone}>
+          <input class="sr-only" type="radio" name="hero-view" value={tone} checked={index === 0} aria-label={label} />
+          <img src={image} alt="" fetchpriority="low" width="64" height="80" />
+        </label>
+      ))}
+    </fieldset>
+    <div class="lab-caption lab-label">
+      <a href="#manifiesto">{landing.story} ↓</a>
+      {collectionCount > 0 && (
+        <a href="#colecciones">
+          <b>{String(collectionCount).padStart(2, '0')}</b>
+          {collectionCount === 1 ? landing.collection : landing.collections} ↓
+        </a>
+      )}
+    </div>
   </div>
 </section>
