@@ -13,6 +13,7 @@ interface Statement {
 }
 
 interface ContactEnvironment {
+  CONTACT_EMAIL_ENABLED?: string;
   CONTACT_DB?: { prepare(sql: string): Statement };
   CONTACT_TURNSTILE_SECRET_KEY?: string;
   CONTACT_RATE_LIMIT_SECRET?: string;
@@ -37,6 +38,7 @@ export const POST: APIRoute = async ({ request, url, locals }) => {
   }
 
   const env = locals.runtime?.env as ContactEnvironment | undefined;
+  if (env?.CONTACT_EMAIL_ENABLED !== 'true') return unavailable();
   const db = env?.CONTACT_DB;
   const verifySecret = env?.CONTACT_TURNSTILE_SECRET_KEY;
   const rateSecret = env?.CONTACT_RATE_LIMIT_SECRET;

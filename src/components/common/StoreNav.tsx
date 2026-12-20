@@ -11,7 +11,7 @@ export function StoreNav({ activePath }: { activePath: string }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
-  const active = hovered ?? focused ?? activePath;
+  const active = focused ?? hovered ?? activePath;
 
   useEffect(() => {
     if (!nav.current) return;
@@ -26,6 +26,7 @@ export function StoreNav({ activePath }: { activePath: string }) {
     if (!('ResizeObserver' in window)) return;
     const observer = new ResizeObserver(measure);
     observer.observe(nav.current);
+    observer.observe(anchor);
     return () => observer.disconnect();
   }, [active]);
 

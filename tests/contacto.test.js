@@ -13,6 +13,7 @@ function environment(t) {
   t.after(() => sqlite.close());
   sqlite.exec(readFileSync(new URL('../cloudflare/contacto-schema.sql', import.meta.url), 'utf8'));
   return {
+    CONTACT_EMAIL_ENABLED: 'true',
     CONTACT_TURNSTILE_SECRET_KEY: 'testing',
     CONTACT_RATE_LIMIT_SECRET: 'testing',
     CONTACT_RESEND_API_KEY: 'testing',
@@ -63,6 +64,7 @@ test('contacto solo acepta su origen y falla cerrado sin configuración o Turnst
   const emails = mockServices(t, false);
   assert.equal((await send({}, { from: 'https://otro.test' })).status, 403);
   assert.equal((await send({})).status, 503);
+  assert.equal((await send({ ...environment(t), CONTACT_EMAIL_ENABLED: 'false' })).status, 503);
   assert.equal((await send(environment(t))).status, 403);
   assert.equal(emails.length, 0);
 });

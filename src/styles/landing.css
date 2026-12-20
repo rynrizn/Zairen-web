@@ -1,5 +1,4 @@
 .lab-landing {
-  --opening-ink: #171614;
   --opening-paper: #f4f1e8;
   --opening-gold: #d8b978;
   max-width: 1536px;
@@ -205,7 +204,6 @@
   padding-block: clamp(3.5rem, 8vw, 7rem);
 }
 .lab-faq h2 { margin-bottom: clamp(1.5rem, 4vw, 3.25rem); }
-.lab-faq h2 br { display: none; }
 .lab-faq-list details { border-top: 1px solid var(--store-border); }
 .lab-faq-list details:last-child { border-bottom: 1px solid var(--store-border); }
 .lab-faq-list summary {
