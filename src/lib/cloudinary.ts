@@ -17,6 +17,7 @@ export function getOptimizedImageUrl(
   crop: string = 'c_limit'
 ): string {
   if (!publicIdOrUrl) return '';
+  if (publicIdOrUrl.startsWith('/')) return publicIdOrUrl;
 
   // Si ya es una URL absoluta HTTP/HTTPS
   if (publicIdOrUrl.startsWith('http://') || publicIdOrUrl.startsWith('https://')) {
@@ -46,6 +47,7 @@ export function getResponsiveSrcSet(
   widths: number[] = [360, 480, 600, 800, 1000]
 ): string {
   if (!publicIdOrUrl) return '';
+  if (publicIdOrUrl.startsWith('/')) return '';
   return widths
     .map((w) => `${getOptimizedImageUrl(publicIdOrUrl, w, Math.round(w * 1.25))} ${w}w`)
     .join(', ');

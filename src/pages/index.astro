@@ -1,5 +1,6 @@
 ---
 export const prerender = false;
+import { garmentTone } from '../lib/garment';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/common/Navbar.astro';
 import Footer from '../components/common/Footer.astro';
@@ -50,7 +51,7 @@ const picks = [...products].sort((a, b) => Number(b.esPrioritario) - Number(a.es
       </div>
       {picks.length > 0 && <div class="lab-picks">
         {picks.map(product => <a href={'/producto/' + encodeURIComponent(product.slug || product.id)}>
-          <img loading="lazy" src={product.imagen} alt={product.nombre} width="460" height="460" />
+          <img data-garment={garmentTone(product.imagen, product.nombre)} loading="lazy" src={product.imagen} alt={product.nombre} width="460" height="460" />
           <span>{product.nombre} <span aria-hidden="true">↗</span></span>
         </a>)}
       </div>}

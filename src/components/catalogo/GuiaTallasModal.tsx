@@ -127,7 +127,7 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
                     markerHeight="5.5"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1 L 7 4 L 0 7 z" fill="#dc143c" />
+                    <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--store-accent)" />
                   </marker>
                 </defs>
 
@@ -152,7 +152,7 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
                   y1="104"
                   x2="219"
                   y2="104"
-                  stroke="#dc143c"
+                  stroke="var(--store-accent)"
                   strokeWidth="1.6"
                   markerStart="url(#zrn-arrow-crimson)"
                   markerEnd="url(#zrn-arrow-crimson)"

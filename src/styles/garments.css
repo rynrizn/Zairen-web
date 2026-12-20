@@ -1,0 +1,46 @@
+.storefront img[data-garment] {
+  --backdrop: color-mix(in srgb, var(--color-store-paper) 48%, var(--color-store-ink));
+  object-fit: contain;
+  background: radial-gradient(ellipse, var(--backdrop) 45%, color-mix(in srgb, var(--backdrop) 89%, var(--color-store-ink)));
+  box-shadow: inset 0 0 0 1px var(--store-border);
+}
+.storefront img[data-garment="black"] {
+  --backdrop: color-mix(in srgb, var(--color-store-paper) 91%, var(--color-store-ink));
+}
+.storefront img[data-garment="white"], .storefront img[data-image="error"] {
+  --backdrop: color-mix(in srgb, var(--color-store-paper) 16%, var(--color-store-ink));
+}
+.storefront img[data-image="error"] { object-fit: scale-down; padding: 12%; }
+@media (prefers-reduced-motion: no-preference) {
+  .storefront img[data-image="pending"] {
+    background-image: linear-gradient(105deg, var(--backdrop) 35%, var(--store-muted) 50%, var(--backdrop) 65%);
+    background-size: 300% 100%;
+    animation: photo-loading 1.6s ease-in-out infinite;
+  }
+  @keyframes photo-loading { from { background-position: 100% 0; } to { background-position: 0 0; } }
+}
+
+.size-options { display: flex; flex-wrap: wrap; gap: .35rem; }
+.size-options button {
+  min-width: 2.15rem;
+  min-height: 2.25rem;
+  padding: .35rem;
+  font: 600 .8rem var(--font-code);
+  color: var(--store-text);
+  border: 1px solid var(--store-border);
+  cursor: pointer;
+}
+.bento-cell .size-options button { flex: 1; min-height: 2.75rem; }
+.size-options button:enabled:hover { border-color: var(--store-accent); }
+.size-options button[aria-checked="true"], .storefront .bento-badge {
+  background: var(--color-store-action);
+  color: var(--color-store-ink);
+  border-color: var(--store-edge);
+}
+.size-options button:disabled {
+  color: var(--store-muted);
+  text-decoration: line-through;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+.size-options button:focus-visible { outline: 2px solid var(--store-accent); outline-offset: 2px; }

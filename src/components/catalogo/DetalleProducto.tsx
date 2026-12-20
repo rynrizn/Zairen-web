@@ -1,3 +1,6 @@
+import { GarmentImage } from './GarmentImage';
+import { OptionPicker } from '../ui/OptionPicker';
+import { Shuffle } from '../ui/Shuffle';
 import React, { useState, useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import { toast } from '@/lib/toast';
@@ -185,18 +188,18 @@ export function DetalleProducto({
   // Color de badge de estado comercial según CatalogoV0
   const getEstadoBadge = () => {
     if (isSoldOut) {
-      return { texto: 'AGOTADO', color: '#EF4444' };
+      return { texto: 'AGOTADO' };
     }
     switch (estadoComercial) {
       case 'nuevo':
-        return { texto: 'NUEVO', color: '#10B981' };
+        return { texto: 'NUEVO' };
       case 'oferta':
       case 'promocion':
-        return { texto: 'OFERTA', color: '#F59E0B' };
+        return { texto: 'OFERTA' };
       case 'preventa':
-        return { texto: 'PREVENTA', color: '#8B5CF6' };
+        return { texto: 'PREVENTA' };
       case 'disponible':
-        return { texto: 'DISPONIBLE', color: '#3B82F6' };
+        return { texto: 'DISPONIBLE' };
       default:
         return null;
     }
@@ -311,7 +314,7 @@ export function DetalleProducto({
         <div className="bento-cell bento-image">
           <div className="bento-image-viewport">
             {/* Imagen Principal con transición y zoom suave */}
-            <img
+            <GarmentImage name={safeNombre}
               key={activeImageIndex}
               src={getOptimizedImageUrl(currentImage, 1000, 1250)}
               alt={`${safeNombre} - Vista ${activeImageIndex + 1}`}
@@ -322,7 +325,6 @@ export function DetalleProducto({
             {badgeInfo && (
               <span
                 className="bento-badge"
-                style={{ backgroundColor: badgeInfo.color }}
               >
                 {badgeInfo.texto}
               </span>
@@ -375,7 +377,7 @@ export function DetalleProducto({
                     className={`detail-thumbnail ${idx === activeImageIndex ? 'active' : ''}`}
                     title={`Vista ${idx + 1}`}
                   >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <GarmentImage name={safeNombre} src={img} alt="" className="w-full h-full object-contain" />
                   </div>
                 ))}
               </div>
@@ -392,7 +394,7 @@ export function DetalleProducto({
                 <span className="tag-sep"></span>
                 <span className="tag-muted">{tipoSeguro}</span>
               </div>
-              <h1 className="bento-title">{safeNombre}</h1>
+              <h1 className="bento-title"><Shuffle key={safeNombre} text={safeNombre} /></h1>
             </div>
 
             {/* Botones Cabecera: Compartir en Redes (Sin QR) + Favoritos (Ortogonales) */}
@@ -458,31 +460,8 @@ export function DetalleProducto({
             </button>
           </div>
 
-          <div className="bento-talla-grid">
-            {tallasDisponibles.map((talla) => {
-              const isSelected = selectedTalla === talla;
-              const stockThisTalla = getStockForTalla(talla);
-              const isTallaAgotada = isSoldOut || stockThisTalla <= 0;
-              return (
-                <button
-                  key={talla}
-                  type="button"
-                  onClick={() => !isTallaAgotada && setSelectedTalla(talla)}
-                  disabled={isTallaAgotada}
-                  title={isTallaAgotada ? `Talla ${talla} agotada` : `Talla ${talla}`}
-                  className={`talla-btn ${
-                    isTallaAgotada
-                      ? 'talla-disabled line-through opacity-30 cursor-not-allowed pointer-events-none'
-                      : isSelected
-                      ? 'talla-selected'
-                      : ''
-                  }`}
-                >
-                  {talla}
-                </button>
-              );
-            })}
-          </div>
+          <OptionPicker options={tallasDisponibles} value={selectedTalla} onChange={setSelectedTalla}
+            isDisabled={talla => isSoldOut || getStockForTalla(talla) <= 0} />
 
           {selectedSizeSpecs && (
             <div className="bento-size-specs mt-3 pt-3 border-t border-white/[0.08] grid grid-cols-2 gap-1.5 text-[10px] font-mono">
@@ -620,7 +599,7 @@ export function DetalleProducto({
           >
             <X className="w-6 h-6" />
           </button>
-          <img
+          <GarmentImage name={safeNombre}
             src={currentImage}
             alt={safeNombre}
             className="max-w-[95vw] max-h-[90vh] object-contain rounded-none shadow-2xl"

@@ -1,3 +1,4 @@
+import { GarmentImage } from './GarmentImage';
 import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '@nanostores/react';
 import {
@@ -331,7 +332,7 @@ export function CarritoDrawer() {
                 className="flex gap-3 p-3 bg-store-raised border border-store-border relative group"
               >
                 {/* Imagen Cuadrada Orthogonal */}
-                <img
+                <GarmentImage name={item.nombre}
                   src={item.imagen}
                   alt={item.nombre}
                   className="w-20 h-20 object-contain bg-store-surface border border-store-border shrink-0"

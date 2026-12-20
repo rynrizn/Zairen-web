@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./detail-bento.css";
 @import "./storefront.css";
+@import "./garments.css";
 
 @theme {
   --color-surface: #0E0F11;

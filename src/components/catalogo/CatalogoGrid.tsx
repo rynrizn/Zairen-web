@@ -1,3 +1,4 @@
+import { Shuffle } from '../ui/Shuffle';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useStore } from '@nanostores/react';
 import { $favorites } from '../../stores/favoritesStore';
@@ -372,7 +373,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-store-text uppercase">
-            ZAIREN <span className="font-normal tracking-wider font-['Noto_Sans_JP',sans-serif]" style={{ color: '#DC143C', WebkitTextStroke: '1.5px #B8954F', paintOrder: 'stroke fill' }}>ザイレン</span>
+            <Shuffle text="ZAIREN" /> <span className="font-normal tracking-wider font-['Noto_Sans_JP',sans-serif]" style={{ color: '#DC143C', WebkitTextStroke: '1.5px #B8954F', paintOrder: 'stroke fill' }}><Shuffle text="ザイレン" /></span>
           </h1>
           <p className="text-xs sm:text-sm font-mono text-store-muted tracking-wider pt-1">
             Evolving Without Losing Identity

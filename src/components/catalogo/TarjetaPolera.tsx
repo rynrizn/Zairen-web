@@ -1,3 +1,5 @@
+import { GarmentImage } from './GarmentImage';
+import { OptionPicker } from '../ui/OptionPicker';
 import React, { useState, useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import { toast } from '@/lib/toast';
@@ -204,11 +206,11 @@ export function TarjetaPolera({
     <article
       className={`group relative flex flex-col bg-store-raised border transition-all duration-300 ease-out p-3 shadow-lg hover:-translate-y-1.5 overflow-hidden ${
         isSoldOut
-          ? 'border-red-950/40 opacity-70 grayscale-[25%]'
+          ? 'border-store-border opacity-70 grayscale-[25%]'
           : 'border-store-border hover:border-store-edge/60 hover:shadow-[0_16px_36px_rgba(184,149,79,0.20)]'
       }`}
     >
-      {/* Micro-línea de acento carmesí Zen en la base al hacer hover */}
+      {/* Micro-línea de acento dorado Zen en la base al hacer hover */}
       <div className="absolute bottom-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-store-action via-store-action-hover to-store-action group-hover:w-full transition-all duration-500 ease-out pointer-events-none z-20" />
 
       {/* Contenedor Fotográfico Orthogonal 4:5 con ajuste neutral para no recortar mangas */}
@@ -217,10 +219,10 @@ export function TarjetaPolera({
           href={productUrl}
           onClick={handleCardClick}
           data-astro-prefetch="hover"
-          className="w-full h-full flex items-center justify-center p-2.5"
+          className="w-full h-full flex items-center justify-center"
         >
           {/* Imagen Activa con object-contain para no recortar mangas ni laterales */}
-          <img
+          <GarmentImage name={nombre}
             key={activeImgIndex}
             src={getOptimizedImageUrl(activeImage, 600, 750)}
             srcSet={getResponsiveSrcSet(activeImage)}
@@ -232,7 +234,7 @@ export function TarjetaPolera({
             decoding={priority ? 'sync' : 'async'}
             {...(priority ? { fetchPriority: 'high' } : {})}
             style={{ viewTransitionName: `prod-img-${id}` }}
-            className="w-full h-full object-contain filter contrast-[1.03] transition-transform duration-500 ease-out group-hover/img:scale-105"
+            className="w-full h-full object-contain p-2.5 filter contrast-[1.03] transition-transform duration-500 ease-out group-hover/img:scale-105"
           />
         </a>
 
@@ -293,13 +295,13 @@ export function TarjetaPolera({
         {/* Badges de Disponibilidad y Estado Comercial (Cuadrados / Ortogonales) */}
         <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5 z-10 max-w-[90%]">
           {isSoldOut ? (
-            <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#7f1d1d]/90 text-[#f87171] border border-[#dc2626]/40 backdrop-blur-sm">
+            <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-ink text-store-paper border border-store-action">
               SOLD OUT
             </span>
           ) : (
             <>
               {estadoComercial === 'preventa' && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#6d28d9]/90 text-[#ddd6fe] border border-[#8b5cf6]/40 backdrop-blur-sm shadow-[0_0_8px_rgba(139,92,246,0.4)]">
+                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-ink text-store-paper border border-store-action">
                   PRE-ORDER
                 </span>
               )}
@@ -309,7 +311,7 @@ export function TarjetaPolera({
                 </span>
               )}
               {estadoComercial === 'oferta' && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#b91c1c]/90 text-[#fecaca] border border-[#ef4444]/40 backdrop-blur-sm shadow-[0_0_8px_rgba(239,68,68,0.4)]">
+                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-ink text-store-paper border border-store-action">
                   OFERTA
                 </span>
               )}
@@ -365,31 +367,8 @@ export function TarjetaPolera({
 
         <div className="pt-2 flex flex-col gap-2.5 border-t border-store-border">
           {/* Selector de Tallas Cuadrado / Ortogonal */}
-          <div className="flex items-center gap-1.5">
-            {tallas.map((talla) => {
-              const isSelected = selectedTalla === talla;
-              const stockThisTalla = getStockForTalla(talla);
-              const isTallaAgotada = isSoldOut || stockThisTalla <= 0;
-              return (
-                <button
-                  key={talla}
-                  type="button"
-                  onClick={() => !isTallaAgotada && setSelectedTalla(talla)}
-                  disabled={isTallaAgotada}
-                  title={isTallaAgotada ? `Talla ${talla} agotada` : `Talla ${talla}`}
-                  className={`w-7 h-7 text-xs font-mono font-bold flex items-center justify-center transition-all border ${
-                    isTallaAgotada
-                      ? 'bg-store-raised/50 text-store-muted/40 border-white/[0.04] line-through cursor-not-allowed opacity-30 pointer-events-none'
-                      : isSelected
-                      ? 'bg-store-action text-store-ink border-store-edge shadow-[0_0_10px_rgba(184,149,79,0.5)] cursor-pointer active:scale-90'
-                      : 'bg-store-panel text-store-accent hover:bg-store-panel hover:text-white border-white/[0.08] cursor-pointer active:scale-90'
-                  }`}
-                >
-                  {talla}
-                </button>
-              );
-            })}
-          </div>
+          <OptionPicker options={tallas} value={selectedTalla} onChange={setSelectedTalla}
+            isDisabled={talla => isSoldOut || getStockForTalla(talla) <= 0} />
 
           {/* Precio y Botón Agregar Carrito Cuadrado / Ortogonal */}
           <div className="flex items-center justify-between pt-1">
