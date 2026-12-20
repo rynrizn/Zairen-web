@@ -8,7 +8,6 @@ import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
 import { CollectionSpiral } from '../components/landing/AsciiSectionCard';
 import Hero from '../components/landing/Hero.astro';
 import { Faq } from '../components/ui/Faq';
-import { TextType } from '../components/ui/TextType';
 import { landing } from '../config/landing';
 import { questions } from '../config/faq';
 import { siteConfig } from '../config/site';
@@ -27,11 +26,10 @@ const picks = [...products].sort((a, b) => Number(b.esPrioritario) - Number(a.es
 <Layout description={landing.manifesto} image={landing.image}>
   <Navbar />
   <main class="lab-landing">
-    <Hero />
+    <Hero collectionCount={sections.length} />
     <section id="manifiesto" class="lab-story">
-      <h2 class="lab-label">Manifiesto</h2>
+      <h2 class="lab-label">{landing.story}</h2>
       <p class="lab-words">{landing.manifesto.split(' ').map(word => <span>{word} </span>)}</p>
-      <TextType client:visible text={landing.phrase} startOnVisible loop={false} />
     </section>
     <section class="lab-section lab-collections" id="colecciones" aria-labelledby="collections-title">
       <div class="lab-heading">
