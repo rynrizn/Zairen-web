@@ -14,6 +14,11 @@ export function StoreNav({ activePath }: { activePath: string }) {
   const active = focused ?? hovered ?? activePath;
 
   useEffect(() => {
+    const link = nav.current?.querySelector<HTMLAnchorElement>('a:focus');
+    if (link?.dataset.path) setFocused(link.dataset.path);
+  }, []);
+
+  useEffect(() => {
     if (!nav.current) return;
     const anchor = Array.from(nav.current.querySelectorAll('a')).find((link) => link.dataset.path === active);
     if (!anchor) {

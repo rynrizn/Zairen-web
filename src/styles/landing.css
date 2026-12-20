@@ -58,7 +58,8 @@
   z-index: -1;
   pointer-events: none;
   content: "";
-  background: linear-gradient(90deg, #161512 5%, #161512c2 26%, #16151228 59%, transparent 73%),
+  background: radial-gradient(ellipse 60% 48% at 18% 58%, #161512ef, #161512b8 66%, transparent),
+    linear-gradient(90deg, #161512 5%, #161512c2 26%, #16151228 59%, transparent 73%),
     linear-gradient(0deg, #161512c9, transparent 38%);
 }
 
