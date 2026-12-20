@@ -2,6 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getServiceSupabase } from '../../lib/supabase';
+import { verifyStoreTurnstile } from '../../lib/turnstile';
 import { calcularDescuentoCupon, normalizarCodigoCupon } from '../../lib/cupones';
 
 // Rate limiter en memoria para limitar peticiones excesivas por IP
@@ -23,7 +24,7 @@ function checkRateLimit(ip: string): boolean {
   return false;
 }
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, url, locals }) => {
   try {
     const clientIp =
       request.headers.get('CF-Connecting-IP') ||
@@ -43,65 +44,26 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const body = await request.json();
-    const { items, clientName, clientPhone, subtotal, shipping, total, notes, couponCode, turnstileToken } = body;
+    const { items, clientName, clientPhone, notes, couponCode, turnstileToken } = body;
 
-    if (!Array.isArray(items) || items.length === 0) {
+    if (!Array.isArray(items) || items.length === 0 || items.length > 30) {
       return new Response(
-        JSON.stringify({ success: false, error: 'La lista de consulta está vacía' }),
+        JSON.stringify({ success: false, error: 'La consulta debe incluir entre 1 y 30 prendas distintas' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
     // 2. Verificación obligatoria de Turnstile en el servidor
-    const secretKey =
-      import.meta.env.CLOUDFLARE_TURNSTILE_SECRET_KEY ||
-      (process?.env?.CLOUDFLARE_TURNSTILE_SECRET_KEY as string) ||
-      '0x4AAAAAAFTjTWCuvZjnjse0P6u8J_3x900';
-
-    if (!turnstileToken) {
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error: 'TOKEN_TURNSTILE_FALTANTE',
-          message: 'La verificación de seguridad es obligatoria para enviar la consulta.',
-        }),
-        { status: 403, headers: { 'Content-Type': 'application/json' } }
-      );
+    const secretKey = locals.runtime?.env?.CLOUDFLARE_TURNSTILE_SECRET_KEY
+      ?? import.meta.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
+    if (!secretKey) {
+      return Response.json({ success: false, message: 'La verificación de pedidos no está disponible.' }, { status: 503 });
     }
-
-    if (turnstileToken !== 'bypass_dev' || process.env.NODE_ENV === 'production') {
-      try {
-        const formData = new URLSearchParams();
-        formData.append('secret', secretKey);
-        formData.append('response', turnstileToken);
-        if (clientIp) {
-          formData.append('remoteip', clientIp);
-        }
-
-        const verifyResponse = await fetch(
-          'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: formData.toString(),
-          }
-        );
-
-        const outcome = await verifyResponse.json().catch(() => ({}));
-
-        if (!outcome.success) {
-          return new Response(
-            JSON.stringify({
-              success: false,
-              error: 'FALLA_SEGURIDAD_TURNSTILE',
-              message: 'La verificación anti-bot de Cloudflare no fue aprobada. Por favor reintenta.',
-            }),
-            { status: 403, headers: { 'Content-Type': 'application/json' } }
-          );
-        }
-      } catch (err: any) {
-        console.warn('[Consulta Turnstile] Advertencia de verificación en servidor:', err);
-      }
+    if (!await verifyStoreTurnstile(secretKey, turnstileToken, url.hostname, clientIp)) {
+      return Response.json({
+        success: false,
+        message: 'La verificación de seguridad es obligatoria. Vuelve a intentarlo.',
+      }, { status: 403 });
     }
 
     // 3. Resolver prendas con precio autoritativo desde Supabase
@@ -109,46 +71,42 @@ export const POST: APIRoute = async ({ request }) => {
     const resolvedItems: any[] = [];
 
     for (const item of items) {
+      if (!item || typeof item.id !== 'string' || !item.id || item.id.length > 160
+        || !Number.isSafeInteger(item.cantidad) || item.cantidad < 1 || item.cantidad > 99) {
+        return Response.json({ success: false, message: 'Revisa las prendas y cantidades de tu bolsa.' }, { status: 400 });
+      }
       const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(item.id);
       const query = db.from('producto').select('id, nombre, precio_venta, activo, publicado');
       const { data: prodData } = isUuid
         ? await query.eq('id', item.id).maybeSingle()
         : await query.eq('slug', item.id).maybeSingle();
 
-      const cantidad = Math.max(1, Number(item.cantidad) || 1);
-      if (prodData) {
-        const precioUnitario =
-          prodData.precio_venta !== null && prodData.precio_venta !== undefined
-            ? Number(prodData.precio_venta)
-            : Number(item.precio) || 0;
-        resolvedItems.push({
-          ...item,
-          id: prodData.id,
-          nombre: prodData.nombre || item.nombre,
-          precio: precioUnitario,
-          cantidad,
-        });
-      } else {
-        resolvedItems.push({
-          ...item,
-          precio: Number(item.precio) || 0,
-          cantidad,
-        });
+      const price = Number(prodData?.precio_venta);
+      if (!prodData?.activo || !prodData.publicado || prodData.precio_venta == null || !Number.isFinite(price) || price < 0) {
+        return Response.json({ success: false, message: 'Una de las prendas ya no está disponible para pedir.' }, { status: 409 });
       }
+      resolvedItems.push({
+        ...item,
+        id: prodData.id,
+        nombre: prodData.nombre,
+        precio: price,
+        cantidad: item.cantidad,
+      });
     }
 
     const serverSubtotal = resolvedItems.reduce(
       (sum, item) => sum + (Number(item.precio) || 0) * (Number(item.cantidad) || 1),
       0
     );
-    const effectiveSubtotal = serverSubtotal > 0 ? serverSubtotal : Number(subtotal) || 0;
-    const effectiveShipping = Math.max(0, Number(shipping) || 0);
+    const effectiveSubtotal = serverSubtotal;
+    // La tienda coordina el envío por separado y no lo cotiza en esta consulta.
+    const effectiveShipping = 0;
 
     // 3.5 Consumir cupón de forma atómica si se envió código
     let cuponId: string | null = null;
     let cuponCodigo: string | null = null;
     let descuentoAplicado = 0;
-    let totalCalculado = Number(total) || effectiveSubtotal;
+    let totalCalculado = effectiveSubtotal + effectiveShipping;
 
     const cleanCouponCode = couponCode ? normalizarCodigoCupon(couponCode) : '';
     if (cleanCouponCode) {
@@ -254,7 +212,7 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(
       JSON.stringify({
         success: false,
-        error: err?.message || 'Error al procesar la consulta en el servidor',
+        error: 'Error al procesar la consulta en el servidor',
       }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );

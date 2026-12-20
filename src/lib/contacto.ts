@@ -15,7 +15,6 @@ export interface ContactInput {
 export function parseContactInput(value: unknown): ContactInput | null {
   if (!value || typeof value !== 'object') return null;
   const { email, message, token, submission } = value as Partial<ContactInput>;
-  if ([email, message, token, submission].some((item) => typeof item !== 'string')) return null;
   if (typeof email !== 'string' || typeof message !== 'string' || typeof token !== 'string' || typeof submission !== 'string') return null;
   const replyTo = email.trim();
   const text = message.trim();
