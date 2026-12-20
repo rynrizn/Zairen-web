@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { $cart, getCartTotalItems, toggleDrawer } from '../../stores/cartStore';
-import { siteConfig } from '../../config/site';
 import { ShareWebModal } from './ShareWebModal';
 
 export function BottomNavMobile() {
@@ -55,21 +54,7 @@ export function BottomNavMobile() {
             <span className="text-[10px] font-mono tracking-wider uppercase font-medium">QR</span>
           </button>
 
-          {/* 4. WhatsApp Directo */}
-          <a
-            href={`https://wa.me/${siteConfig.whatsapp.number}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center gap-1 py-1 px-3 text-[#FAF9F6] hover:text-emerald-400 transition-colors"
-          >
-            <div className="relative">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-              </svg>
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-emerald-400"></span>
-            </div>
-            <span className="text-[10px] font-mono tracking-wider uppercase font-medium">Chat</span>
-          </a>
+
 
           {/* 5. Bolsa / Carrito */}
           <button

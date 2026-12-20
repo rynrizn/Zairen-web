@@ -53,3 +53,20 @@
   .store-nav { gap: .25rem; }
   .store-nav a:last-of-type { display: none; }
 }
+
+@media (max-width: 480px) {
+  .navbar-header .navbar-logo-text { display: none; }
+  .navbar-header .brand-mark { width: 1.55rem; }
+  .navbar-header .store-nav a { padding-inline: .2rem; font-size: .7rem; }
+  .navbar-header button { width: 2rem; }
+}
+@media (max-width: 355px) {
+  .navbar-header .brand-mark { display: none; }
+}
+
+.lab-neck { display: none; }
+@media (min-width: 761px) {
+  .store-nav { gap: 16px; }
+  .store-nav a { position: relative; background: var(--store-panel); min-height: 36px; padding-inline: 1rem; }
+  .lab-neck { position: absolute; display: block; left: -16px; top: 0; color: var(--store-panel); pointer-events: none; }
+}

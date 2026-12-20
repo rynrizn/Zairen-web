@@ -5,11 +5,8 @@ import { FavoritesBadge } from './FavoritesBadge';
 import { ShareButton } from './ShareButton';
 import { ThemeToggle } from './ThemeToggle';
 
-interface Props {
-  activePath?: string;
-}
-
-const { activePath = '/' } = Astro.props;
+import { GooeyNav } from '../ui/GooeyNav';
+interface Props { activePath?: string }
 ---
 
 <!-- Header Superior Flotante Minimalista -->
@@ -25,7 +22,7 @@ const { activePath = '/' } = Astro.props;
       <span id="top-promo-banner-text">NUEVO DROP 2026 // ENVÍOS A TODA BOLIVIA</span>
     </a>
   </div>
-  <div class="h-16 w-full max-w-[1440px] mx-auto px-4 md:px-8 flex items-center justify-between">
+  <div class="h-16 w-full max-w-[1440px] mx-auto px-2 md:px-8 flex items-center justify-between">
     
     <!-- Logotipo Oficial Suelto & Limpio (Sin cajas ni marcos que lo encierren) -->
     <a href="/" class="flex items-center gap-3 group">
@@ -34,36 +31,15 @@ const { activePath = '/' } = Astro.props;
         alt="Zairen Lab Logo Oficial"
         class="w-9 h-9 object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
       />
-      <span class="navbar-logo-text font-display text-base md:text-lg font-extrabold text-[#FAF9F6] tracking-widest uppercase transition-colors">
+      <span class="navbar-logo-text hidden lg:inline font-display text-base md:text-lg font-extrabold text-[#FAF9F6] tracking-widest uppercase transition-colors">
         {siteConfig.name}
       </span>
     </a>
 
-    <!-- Enlaces Centrales (Desktop) - Catálogo y Contacto -->
-    <nav class="hidden md:flex items-center gap-8">
-      <a
-        href="/"
-        class={`navbar-link text-xs font-mono uppercase tracking-widest transition-colors ${
-          activePath === '/' || activePath === '/catalogo'
-            ? 'text-[#FAF9F6] font-bold border-b-2 border-[#dc143c] pb-1'
-            : 'text-[#8F8F8C] hover:text-[#FAF9F6]'
-        }`}
-      >
-        Catálogo
-      </a>
-      <a
-        href={`https://wa.me/${siteConfig.whatsapp.number}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="navbar-link text-xs font-mono uppercase tracking-widest text-[#8F8F8C] hover:text-[#FAF9F6] transition-colors flex items-center gap-1.5"
-      >
-        <span class="w-1.5 h-1.5 rounded-none bg-emerald-400"></span>
-        <span>Contacto</span>
-      </a>
-    </nav>
+    <GooeyNav client:load currentPath={Astro.url.pathname.replace(/\/$/, "") || "/"} />
 
     <!-- Acciones Derecha (Tema, Compartir, Favoritos, Carrito, Menú Hamburguesa Móvil) -->
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-1 sm:gap-3">
       <!-- Selector Modo Claro / Modo Oscuro -->
       <ThemeToggle client:load />
 
@@ -122,6 +98,10 @@ const { activePath = '/' } = Astro.props;
 <script>
   import { supabase } from '../../lib/supabase';
 
+  function bannerUrl(link: string) {
+    return ['#catalogo', '/#catalogo', '/'].includes(link) ? '/catalogo' : link;
+  }
+
   async function syncTopPromoBanner() {
     try {
       const banner = document.getElementById('top-promo-banner');
@@ -137,7 +117,7 @@ const { activePath = '/' } = Astro.props;
       if (localEnabled && localText && localText.trim()) {
         banner.style.display = 'flex';
         bannerText.textContent = localText;
-        if (bannerLink && localLink) bannerLink.href = localLink;
+        if (bannerLink && localLink) bannerLink.href = bannerUrl(localLink);
         document.body.classList.add('has-promo-banner');
       }
 
@@ -153,18 +133,18 @@ const { activePath = '/' } = Astro.props;
         if (bp.activo && bp.texto && bp.texto.trim()) {
           banner.style.display = 'flex';
           bannerText.textContent = bp.texto;
-          if (bannerLink && bp.link) bannerLink.href = bp.link;
+          if (bannerLink && bp.link) bannerLink.href = bannerUrl(bp.link);
           document.body.classList.add('has-promo-banner');
         } else {
           banner.style.display = 'none';
           document.body.classList.remove('has-promo-banner');
         }
       }
-    } catch (e) {}
+    } catch { console.warn('No se pudo leer el banner promocional.'); }
   }
 
   if (typeof window !== 'undefined') {
-    syncTopPromoBanner();
+    document.addEventListener('astro:page-load', syncTopPromoBanner);
     window.addEventListener('zairen-config-updated', syncTopPromoBanner);
   }
 </script>

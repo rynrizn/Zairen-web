@@ -1,0 +1,2 @@
+.lab-notice [data-title] svg { color: var(--color-store-action); }
+.lab-notice [data-description] { color: var(--color-store-paper); padding-inline-start: 2rem; }

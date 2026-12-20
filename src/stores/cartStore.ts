@@ -1,7 +1,7 @@
 import { atom } from 'nanostores';
 import { siteConfig } from '../config/site';
 import { supabase } from '../lib/supabase';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 
 export interface CartItem {
   id: string;

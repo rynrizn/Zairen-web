@@ -82,6 +82,8 @@ const imageUrl = image.startsWith('http') ? image : new URL(image, siteConfig.ur
         }
       }
       syncZairenTheme();
+      if (!window.zairenThemeBound) {
+      window.zairenThemeBound = true;
       window.addEventListener('pageshow', syncZairenTheme);
       document.addEventListener('astro:after-swap', syncZairenTheme);
       window.addEventListener('storage', (e) => {
@@ -102,6 +104,7 @@ const imageUrl = image.startsWith('http') ? image : new URL(image, siteConfig.ur
           sessionStorage.removeItem('zairen_chunk_reload_attempt');
         }, 3000);
       });
+      }
     </script>
 
     <!-- Open Graph / Facebook / WhatsApp Preview -->

@@ -1,5 +1,5 @@
 import { atom } from 'nanostores';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 
 function getInitialFavorites(): string[] {
   if (typeof window === 'undefined') return [];

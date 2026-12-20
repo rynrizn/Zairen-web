@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { ProductoEditor, type InventarioItem } from './ProductoEditor';
 import { GestionColeccionesModal } from './GestionColeccionesModal';
 import type { StockBySize } from './MatrizStock';

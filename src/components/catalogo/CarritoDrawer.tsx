@@ -14,7 +14,7 @@ import { formatCurrency } from '../../config/site';
 import { calcularDescuentoCupon, normalizarCodigoCupon } from '../../lib/cupones';
 import { generateWhatsAppInquiryUrl } from '../../utils/whatsapp';
 import { TurnstileWidget } from '../common/TurnstileWidget';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { ShoppingBag, X, Plus, Minus, ArrowRight, Truck, Ticket, Check } from 'lucide-react';
 
 export function CarritoDrawer() {

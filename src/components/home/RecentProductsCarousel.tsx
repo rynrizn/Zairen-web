@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { addItem } from '../../stores/cartStore';
 import type { TarjetaPoleraProps } from '../catalogo/TarjetaPolera';
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { supabase } from '../../../lib/supabase';
 import { ModalPortal } from '../../ui/ModalPortal';
 import { useBodyScrollLock } from '../../../hooks/useBodyScrollLock';

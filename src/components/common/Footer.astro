@@ -124,7 +124,7 @@ import BrandMark from './BrandMark.astro';
               href={`https://wa.me/${siteConfig.whatsapp.number}`} 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="text-emerald-400 hover:underline flex items-center gap-1"
+              class="text-store-accent hover:underline flex items-center gap-1"
             >
               <span>WhatsApp Directo</span>
             </a>
@@ -293,7 +293,7 @@ import BrandMark from './BrandMark.astro';
 
   // Ejecutar al cargar la página y ante actualizaciones
   if (typeof window !== 'undefined') {
-    syncFooterSocials();
+    document.addEventListener('astro:page-load', syncFooterSocials);
     window.addEventListener('zairen-config-updated', syncFooterSocials);
   }
 </script>

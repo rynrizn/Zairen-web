@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useStore } from '@nanostores/react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { addItem } from '../../stores/cartStore';
 import { $favorites, toggleFavorite } from '../../stores/favoritesStore';
 import { MorphIcon } from '../ui/MorphIcon';

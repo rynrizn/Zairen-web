@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { supabase, isSupabaseConfigured } from '../../../lib/supabase';
 
 export type OrderStatus = 'Pendiente' | 'Confirmado' | 'En Despacho' | 'Entregado' | 'Cancelado';
