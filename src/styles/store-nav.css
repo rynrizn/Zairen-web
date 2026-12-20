@@ -1,0 +1,47 @@
+.store-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(.2rem, 2.6vw, 2rem);
+}
+
+.store-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: clamp(.25rem, 1vw, .7rem);
+  color: var(--store-muted);
+  font-size: clamp(.7rem, 1vw, .875rem);
+  font-weight: 600;
+  transition: color .2s ease;
+}
+.store-nav a:is(:hover, [aria-current="page"], :focus-visible) { color: var(--store-accent); }
+.store-nav:not(:has(.store-nav-indicator[data-visible])) a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
+
+.store-nav-indicator {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  display: block;
+  width: 0;
+  height: 4px;
+  padding-inline: .4rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .28s cubic-bezier(.2, .75, .2, 1), width .28s ease, opacity .15s ease;
+}
+.store-nav-indicator::after {
+  display: block;
+  height: 100%;
+  border-radius: 50% 50% 3px 3px;
+  background: var(--store-accent);
+  content: "";
+}
+.store-nav-indicator[data-visible] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .store-nav a, .store-nav-indicator { transition: none; }
+}

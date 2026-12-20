@@ -161,6 +161,33 @@
 .lab-explore-copy p,
 .lab-zary p { margin-top: 1rem; }
 
+.lab-spiral { min-width: 0; }
+.lab-spiral-controls { display: flex; justify-content: flex-end; }
+.lab-spiral-controls button {
+  min-height: 44px;
+  color: var(--store-accent);
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.lab-spiral-track { display: grid; gap: .5rem; }
+.lab-spiral-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem clamp(.9rem, 3vw, 1.4rem);
+  min-height: 64px;
+  border: 1px solid var(--store-border);
+  background: color-mix(in srgb, var(--store-surface) 89%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--store-text);
+}
+.lab-spiral-link:is(:hover, :focus-visible) { border-color: var(--store-accent); }
+.lab-spiral-link strong, .lab-spiral-link small { display: block; }
+.lab-spiral-link small { color: var(--store-muted); }
+.lab-spiral-link svg { flex: none; color: var(--store-accent); }
+
 .lab-zary {
   display: flex;
   flex-wrap: wrap;
@@ -181,9 +208,85 @@
 .lab-faq h2 br { display: none; }
 .lab-faq-list details { border-top: 1px solid var(--store-border); }
 .lab-faq-list details:last-child { border-bottom: 1px solid var(--store-border); }
-.lab-faq-list summary { padding: 1rem .25rem; min-height: 44px; cursor: pointer; font-weight: 650; }
+.lab-faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  padding: 1rem .25rem;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.lab-faq-list summary::-webkit-details-marker { display: none; }
+.lab-faq-list summary svg { flex: none; color: var(--store-accent); }
+.lab-faq-list details[open] .lab-faq-plus { opacity: 0; }
 .lab-faq-list p { margin: 0 0 1rem; padding-inline: .25rem; color: var(--store-muted); line-height: 1.65; }
 .lab-faq-list p a { text-decoration: underline; color: var(--store-accent); }
+
+.editorial-word { white-space: nowrap; }
+.editorial-letter { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-letter {
+    animation: editorial-letter-in .5s cubic-bezier(.17, .79, .22, 1) both;
+    animation-delay: var(--letter-delay);
+  }
+  .editorial-phrase[data-entered] .editorial-phrase-word {
+    animation: editorial-type-word .22s steps(2, end) both;
+    animation-delay: var(--word-delay);
+  }
+  .lab-faq-list details[open] p { animation: editorial-answer-in .23s ease-out both; }
+
+  .lab-spiral[data-motion="on"] .lab-spiral-track {
+    position: relative;
+    height: 24rem;
+    margin-inline: -.35rem;
+    overflow: clip;
+    background: linear-gradient(155deg, transparent 8%, color-mix(in srgb, var(--store-edge) 9%, transparent) 52%, transparent 94%);
+  }
+  .lab-spiral[data-motion="on"] .lab-spiral-link {
+    position: absolute;
+    inset: 0 clamp(.9rem, 5.75%, 2.4rem) auto;
+    animation: editorial-spiral var(--spiral-duration) linear infinite;
+    animation-delay: var(--spiral-delay);
+  }
+  .lab-spiral-track:hover .lab-spiral-link,
+  .lab-spiral[data-outside-view] .lab-spiral-link { animation-play-state: paused; }
+
+  .lab-spiral[data-motion="on"] .lab-spiral-track:has(:focus-visible) {
+    margin: 0;
+    height: auto;
+    overflow: visible;
+  }
+  .lab-spiral[data-motion="on"] .lab-spiral-track:has(:focus-visible) .lab-spiral-link {
+    position: static;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-spiral-controls { display: none; }
+}
+
+@keyframes editorial-letter-in {
+  from { opacity: .45; transform: translateY(.24em) rotate(5deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes editorial-type-word { from { opacity: .2; } to { opacity: 1; } }
+@keyframes editorial-answer-in {
+  from { opacity: .3; transform: translateY(-.3rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes editorial-spiral {
+  0% { opacity: 0; transform: translate3d(-4%, -4.3rem, 0) rotate(-3deg) scale(.92); }
+  15% { opacity: .84; transform: translate3d(2%, .5rem, 0) rotate(1deg) scale(.96); }
+  42% { opacity: 1; transform: translate3d(4%, 8.4rem, 0) rotate(2deg) scale(1); }
+  68% { opacity: 1; transform: translate3d(0, 15.8rem, 0) rotate(-1deg) scale(.99); }
+  90% { opacity: .75; transform: translate3d(-3%, 22rem, 0) rotate(-2deg) scale(.95); }
+  100% { opacity: 0; transform: translate3d(-5%, 24.4rem, 0) rotate(-3deg) scale(.92); }
+}
 
 @media (max-width: 740px) {
   .lab-landing { padding-top: 5.55rem; }
