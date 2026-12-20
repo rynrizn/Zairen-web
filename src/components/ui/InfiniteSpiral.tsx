@@ -4,7 +4,7 @@ import '../../styles/spiral.css';
 
 interface Props<T> {
   items: T[];
-  renderItem: (item: T, duplicate: boolean) => ReactNode;
+  renderItem: (item: T, duplicate: boolean, paused: boolean) => ReactNode;
   animationMode?: 'auto' | 'scroll' | 'drag' | 'all';
   cardsPerTurn?: number;
   speed?: number;
@@ -182,7 +182,7 @@ export function InfiniteSpiral<T extends { slug: string }>({
       <ul className="spiral-track" ref={root} aria-label="Colecciones" data-drag={drag}>
         {Array.from({ length: copies }, (_, copy) => items.map(item => (
           <li key={item.slug + '-' + copy} aria-hidden={copy > 0 || undefined}>
-            {renderItem(item, copy > 0)}
+            {renderItem(item, copy > 0, paused)}
           </li>
         )))}
       </ul>

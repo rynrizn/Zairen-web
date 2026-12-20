@@ -1,0 +1,29 @@
+.zary {
+  position: fixed;
+  visibility: hidden;
+  z-index: 29;
+  left: max(14px, env(safe-area-inset-left));
+  top: calc(84px + env(safe-area-inset-top));
+  margin-bottom: calc(82px + env(safe-area-inset-bottom));
+  width: clamp(44px, 4vw, 52px);
+  aspect-ratio: 1;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.zary:active { cursor: grabbing; }
+.zary img { width: 100%; height: 100%; pointer-events: none; }
+.zary:focus-visible { outline: 2px solid var(--store-accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .zary:not([data-pose="idle"]) img {
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-store-action) 52%, transparent));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zary:not([data-pose="idle"]) img { filter: brightness(1.15); }
+}

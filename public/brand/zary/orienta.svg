@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="184" viewBox="-92 -116 184 184" overflow="visible" role="img" aria-labelledby="titulo">
+<title id="titulo">Zary vector · oro · orienta</title>
+<style>
+.rot, .lift, .gaze, .eyes, .triangle, .gold, .ear { animation-duration: var(--duration); animation-iteration-count: var(--repeat); animation-timing-function: ease-in-out; animation-fill-mode: none; }
+.lift, .rot { transform-origin: 0 0; }
+.eyes, .ear, .triangle { transform-box: fill-box; transform-origin: center; }
+.vector .gold .metal { stroke: url(#metal); }
+.vector .gold .metal-fill { fill: url(#metal); }
+.pixel .gold .metal, .pixel .gold .metal-fill { fill: #FFD54A; }
+.gold { filter: drop-shadow(0 0 1px #e5a62a); animation-name: softGold; }
+.pixel .lift, .pixel .rot, .pixel .gaze, .pixel .eyes, .pixel .triangle, .pixel .ear { animation-timing-function: steps(1, end); }
+.reposo .lift { animation-name: breathe; }
+.reposo .gaze { animation-name: look; }
+.reposo .eyes { animation-name: blink; }
+.saludo .vector .rot { animation-name: greet; }
+.saludo .pixel .lift { animation-name: pixelGreet; }
+.saludo .eyes { animation-name: greetEyes; }
+.escucha .gaze { animation-name: attend; }
+.escucha .ear { animation-name: ear; }
+.habla .triangle { animation-name: speak; }
+.habla .eyes { animation-name: speakEyes; }
+.sorpresa .lift { animation-name: startled; }
+.sorpresa .eyes { animation-name: openEyes; }
+.sorpresa .triangle { animation-name: openMouth; }
+.respuesta-positiva .eyes { animation-name: happy; }
+.respuesta-positiva .gold { animation-name: flashGold; }
+.pensando .gaze { animation-name: think; }
+.pensando .gold { animation-name: thinkGold; }
+@keyframes breathe { 0%,100%{transform:translateY(0)} 45%,65%{transform:translateY(-4px)} }
+@keyframes look { 0%,18%,100%{transform:translate(0,0)} 28%,40%{transform:translate(-4px,0)} 62%,77%{transform:translate(4px,0)} }
+@keyframes blink { 0%,46%,52%,100%{transform:scaleY(1)} 49%{transform:scaleY(.12)} }
+@keyframes greet { 0%,100%{transform:rotate(0)} 36%,54%{transform:rotate(-8deg)} 73%{transform:rotate(2deg)} }
+@keyframes pixelGreet { 0%,100%{transform:translate(0,0)} 30%,45%{transform:translate(-4px,4px)} 65%{transform:translate(0,-2px)} }
+@keyframes greetEyes { 0%,100%{transform:scaleY(1)} 35%,55%{transform:scaleY(.45)} }
+@keyframes attend { 0%,100%{transform:translateY(0)} 23%,77%{transform:translateY(-5px)} }
+@keyframes ear { 0%,100%{transform:translateY(0)} 25%,65%{transform:translateY(-2px)} }
+@keyframes speak { 0%,50%,100%{transform:scaleY(1)} 12%,32%{transform:scaleY(1.6)} 22%,64%{transform:scaleY(.65)} 78%,88%{transform:scaleY(1.45)} }
+@keyframes speakEyes { 0%,56%,75%,100%{transform:scaleY(1)} 65%{transform:scaleY(.7)} }
+@keyframes startled { 0%,100%{transform:translateY(0)} 28%,42%{transform:translateY(-11px)} 68%{transform:translateY(2px)} }
+@keyframes openEyes { 0%,100%{transform:scale(1)} 26%,50%{transform:scale(1.24,1.32)} }
+@keyframes openMouth { 0%,100%{transform:scale(1)} 27%,52%{transform:scale(1.13,1.36)} }
+@keyframes happy { 0%,100%{transform:scaleY(1)} 25%,62%{transform:scaleY(.22)} }
+@keyframes think { 0%,100%{transform:translate(0,0)} 30%,72%{transform:translate(6px,-6px)} }
+@keyframes softGold { 0%,100%{filter:drop-shadow(0 0 1px #e5a62a)} 50%{filter:drop-shadow(0 0 3px #f4b700)} }
+@keyframes flashGold { 0%,100%{filter:drop-shadow(0 0 1px #e5a62a)} 42%{filter:drop-shadow(0 0 4px #fff0a1) drop-shadow(0 0 7px #ffae00)} }
+@keyframes thinkGold { 0%,100%{filter:drop-shadow(0 0 1px #e5a62a)} 46%,62%{filter:drop-shadow(0 0 4px #ffd54a)} }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; filter: none !important; }
+  .vector .gold .metal { stroke: #B8954F; }
+  .vector .gold .metal-fill, .pixel .gold .metal, .pixel .gold .metal-fill { fill: #B8954F; }
+}
+.orienta .gaze { animation-name: zaryLookRight; }
+.orienta .ear { animation-name: ear; }
+.orienta .rot { animation-name: zaryLean; }
+@keyframes zaryLookRight { 0%,100% { transform: translate(0,0) } 26%,67% { transform: translate(9px,-4px) } }
+@keyframes zaryLean { 0%,100% { transform: rotate(0) } 32%,66% { transform: rotate(5deg) } }
+</style><defs><linearGradient id="armor" x1="0%" y1="100%" x2="100%" y2="0%"><stop stop-color="#745821"/><stop offset=".3" stop-color="#B8954F"/><stop offset=".53" stop-color="#F4F1E8"/><stop offset=".7" stop-color="#C9A663"/><stop offset="1" stop-color="#B8954F"/></linearGradient><linearGradient id="metal" x1="0%" y1="100%" x2="100%" y2="0%">
+  <stop stop-color="#A36C19"/><stop offset=".35" stop-color="#FFD54A"/>
+  <stop offset=".53" stop-color="#FFF2AA"/><stop offset=".69" stop-color="#FFD54A"/>
+  <stop offset="1" stop-color="#DA951B"/></linearGradient></defs>
+<g class="vector orienta" style="--duration:1.3s;--repeat:1">
+  <g class="lift"><g class="rot">
+<path xmlns="http://www.w3.org/2000/svg" fill="url(#armor)" d="M-34 -105 Q-29 -113 -22 -105 L-13 -90 Q0 -93 13 -90 L22 -105 Q29 -113 34 -105 L48 -88 Q64 -70 74 -48 L85 -22 Q89 -13 88 8 Q83 25 72 40 L56 56 Q47 63 32 64 H-32 Q-47 63 -56 56 L-72 40 Q-83 25 -88 8 Q-89 -13 -85 -22 L-74 -48 Q-64 -70 -48 -88Z" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M-13 -70 Q0 -74 13 -70" fill="none" stroke="#DC143C" stroke-width="6" stroke-linecap="round" />
+
+<g class="triangle"><path xmlns="http://www.w3.org/2000/svg" fill="#DC143C" d="M-8 5 H8 L0 17 Z" />
+ </g>
+<g class="gaze"><g class="eyes"><rect xmlns="http://www.w3.org/2000/svg" x="-39" y="-24" width="15" height="19" rx="7.5" fill="#0C0C0C" /><rect xmlns="http://www.w3.org/2000/svg" x="24" y="-24" width="15" height="19" rx="7.5" fill="#0C0C0C" />
+ </g></g>
+<g class="gold"><g class="ear"><path xmlns="http://www.w3.org/2000/svg" d="M-31 -96 Q-25 -92 -20 -83 M31 -96 Q25 -92 20 -83" fill="none" stroke="#745821" stroke-width="6" stroke-linecap="round" class="metal" />
+ </g><g><path xmlns="http://www.w3.org/2000/svg" d="M43 -48 l2 -5 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 Z" fill="#745821" class="metal-fill" />
+</g></g>
+  </g></g>
+</g>
+</svg>
