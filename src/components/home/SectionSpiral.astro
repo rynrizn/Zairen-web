@@ -27,15 +27,24 @@ const { sections } = Astro.props;
 <script>
   class SectionSpiral extends HTMLElement {
     private events?: AbortController;
+    private viewport?: IntersectionObserver;
 
     connectedCallback() {
       this.events?.abort();
+      this.viewport?.disconnect();
       this.events = new AbortController();
       const toggle = this.querySelector<HTMLButtonElement>('[data-spiral-toggle]');
       if (!toggle) return;
 
       this.dataset.ready = 'true';
       toggle.hidden = false;
+      if ('IntersectionObserver' in window) {
+        this.toggleAttribute('data-outside-view', true);
+        this.viewport = new IntersectionObserver(([entry]) => {
+          this.toggleAttribute('data-outside-view', !entry.isIntersecting);
+        });
+        this.viewport.observe(this);
+      }
       toggle.addEventListener('click', () => {
         const paused = toggle.getAttribute('aria-pressed') !== 'true';
         this.toggleAttribute('data-paused', paused);
@@ -46,6 +55,7 @@ const { sections } = Astro.props;
 
     disconnectedCallback() {
       this.events?.abort();
+      this.viewport?.disconnect();
     }
   }
 
@@ -93,7 +103,8 @@ const { sections } = Astro.props;
       animation: spiral-down var(--spiral-duration) linear infinite;
       animation-delay: var(--spiral-delay);
     }
-    .spiral-track:hover .spiral-link { animation-play-state: paused !important; }
+    .spiral-track:hover .spiral-link,
+    [data-outside-view]:not([data-paused]) .spiral-link { animation-play-state: paused; }
     [data-ready]:not([data-paused]) .spiral-track:has(:focus-visible) { display: grid; padding: 0; height: auto; overflow: visible; }
     [data-ready]:not([data-paused]) .spiral-track:has(:focus-visible) .spiral-link { position: static; animation: none; }
   }

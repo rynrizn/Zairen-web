@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import {
   CONTACT_ACTION, CONTACT_GLOBAL_LIMIT, CONTACT_ORIGIN_LIMIT, CONTACT_RECIPIENT,
   CONTACT_WINDOW_MS, contactResponse, readContactInput,
-} from '../../lib/contacto';
+} from '../../lib/contacto.ts';
 
 interface Statement {
   bind(...values: Array<string | number>): Statement;

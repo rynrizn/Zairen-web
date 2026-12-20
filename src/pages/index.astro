@@ -8,6 +8,7 @@ import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
 import SectionSpiral from '../components/home/SectionSpiral.astro';
 import ZaryGuide from '../components/home/ZaryGuide.astro';
 import { legacyCatalogUrl } from '../lib/storefrontRoutes';
+import { pilotColors } from '../lib/catalogPilot';
 import '../styles/landing.css';
 
 const oldCatalogLink = legacyCatalogUrl(Astro.url);
@@ -37,8 +38,8 @@ const sections = [
 
       <div class="lab-opening-image">
         <img
-          src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1120&q=85"
-          alt=""
+          src={pilotColors[0].image}
+          alt="Polera Logo F4 blanca de Zairen Lab"
           width="900"
           height="1000"
           fetchpriority="high"
@@ -49,7 +50,7 @@ const sections = [
 
     <section class="lab-zary" aria-labelledby="meet-zary">
       <div>
-        <h2 id="meet-zary">Conoce a <em>ZARY.</em></h2>
+        <h2 id="meet-zary">Conoce a ZARY</h2>
         <p>Tu guía para moverte entre colecciones, tallas y preguntas de la tienda.</p>
       </div>
       <ZaryGuide mode="landing" />
@@ -63,7 +64,7 @@ const sections = [
     </section>
 
     <section id="manifiesto" class="lab-story" aria-labelledby="story-title">
-      <h2 id="story-title">La identidad<br /><em>se viste.</em></h2>
+      <h2 id="story-title"><em>La identidad<br />se viste.</em></h2>
       <div>
         <p id="lineas">Zairen Lab explora el streetwear a través de prendas pesadas, formas amplias y detalles precisos.</p>
         <p id="especificaciones">El diseño empieza por la forma en que cae una prenda. En cada ficha puedes consultar el corte, las tallas y la disponibilidad.</p>
@@ -74,15 +75,15 @@ const sections = [
     <section id="preguntas" class="lab-faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Preguntas<br />frecuentes</h2>
       <div class="lab-faq-list">
-        <details id="tallas">
+        <details id="tallas" name="lab-faq">
           <summary>¿Cómo elijo mi talla?</summary>
           <p>Abre la guía de tallas desde el catálogo y compara sus medidas con una prenda tuya que te quede bien.</p>
         </details>
-        <details>
+        <details name="lab-faq">
           <summary>¿Cómo hago un pedido?</summary>
           <p>Elige una prenda y su talla, agrégala a la bolsa y sigue los pasos para coordinar tu pedido por WhatsApp.</p>
         </details>
-        <details id="contacto">
+        <details id="contacto" name="lab-faq">
           <summary>¿Dónde puedo hacer una consulta?</summary>
           <p>Escríbenos desde <a href="/contacto">Contáctanos</a> para preguntar por un producto o un pedido.</p>
         </details>
@@ -92,3 +93,14 @@ const sections = [
   <CarritoDrawer client:idle />
   <Footer />
 </Layout>
+
+<script>
+  function revealLinkedQuestion() {
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (section instanceof HTMLDetailsElement) section.open = true;
+  }
+
+  revealLinkedQuestion();
+  window.addEventListener('hashchange', revealLinkedQuestion);
+  document.addEventListener('astro:page-load', revealLinkedQuestion);
+</script>
