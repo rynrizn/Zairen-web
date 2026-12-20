@@ -10,7 +10,7 @@ interface Props { activePath?: string }
 ---
 
 <!-- Header Superior Flotante Minimalista -->
-<header class="navbar-header fixed top-2 sm:top-3 left-2 sm:left-4 right-2 sm:right-4 z-40 max-w-7xl mx-auto bg-[#0A0A0A]/90 backdrop-blur-md border border-[#201f1f] shadow-2xl transition-all rounded-none">
+<header class="navbar-header fixed inset-x-0 top-0 z-40">
   <!-- Barra Promocional Superior Fija (Si está activa en Supabase / LocalStorage) -->
   <div
     id="top-promo-banner"
@@ -22,10 +22,10 @@ interface Props { activePath?: string }
       <span id="top-promo-banner-text">NUEVO DROP 2026 // ENVÍOS A TODA BOLIVIA</span>
     </a>
   </div>
-  <div class="h-16 w-full max-w-[1440px] mx-auto px-2 md:px-8 flex items-center justify-between">
+  <div class="store-masthead">
     
     <!-- Logotipo Oficial Suelto & Limpio (Sin cajas ni marcos que lo encierren) -->
-    <a href="/" class="flex items-center gap-3 group">
+    <a href="/" aria-label="Zairen Lab, inicio" class="store-logo flex items-center gap-3 group">
       <img
         src="https://res.cloudinary.com/ds4qnoypm/image/upload/v1791690155/zairen_logo_oficial_nehjev.webp"
         alt="Zairen Lab Logo Oficial"
@@ -39,7 +39,7 @@ interface Props { activePath?: string }
     <GooeyNav client:load currentPath={Astro.url.pathname.replace(/\/$/, "") || "/"} />
 
     <!-- Acciones Derecha (Tema, Compartir, Favoritos, Carrito, Menú Hamburguesa Móvil) -->
-    <div class="flex items-center gap-1 sm:gap-3">
+    <div class="store-actions">
       <!-- Selector Modo Claro / Modo Oscuro -->
       <ThemeToggle client:load />
 
@@ -65,7 +65,7 @@ interface Props { activePath?: string }
     border-color: rgba(220, 20, 60, 0.3) !important;
     color: #141416 !important;
   }
-  :global(body.has-promo-banner) main {
+  :global(body.has-promo-banner) main:not(.lab-landing) {
     padding-top: 6.5rem !important;
   }
   :global(html.light) .navbar-header {

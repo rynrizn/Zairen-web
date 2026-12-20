@@ -9,7 +9,7 @@ function mountLanding() {
   let countFrame = 0;
   function paint() {
     frame = 0;
-    if (picture) picture.style.translate = '0 ' + Math.min(scrollY * .09, 68) + 'px';
+    if (picture) picture.style.translate = '0 ' + Math.min(scrollY * .04, 28) + 'px';
     if (!story) return;
     const rect = story.getBoundingClientRect();
     const progress = (innerHeight * .85 - rect.top) / (rect.height + innerHeight * .26);

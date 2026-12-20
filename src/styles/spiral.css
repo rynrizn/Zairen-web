@@ -1,0 +1,81 @@
+.spiral {
+  min-width: 0;
+  position: relative;
+}
+.spiral-track {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 1rem;
+}
+.spiral[data-animated="true"] .spiral-track {
+  height: clamp(31rem, 48vw, 44rem);
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  padding: 0;
+  mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+}
+.spiral[data-animated="true"] .spiral-track[data-drag="true"] {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.spiral[data-animated="true"] li {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 162px;
+  will-change: transform, opacity;
+}
+.ascii-card {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 162px;
+  aspect-ratio: 9 / 16;
+  background: var(--color-store-ink);
+  border: 1px solid color-mix(in srgb, var(--color-store-paper) 42%, transparent);
+  color: var(--color-store-paper);
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-user-drag: none;
+}
+.ascii-card canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.ascii-card span {
+  background: var(--color-store-ink);
+  box-shadow: 0 0 9px 4px var(--color-store-ink);
+  max-width: 100%;
+  padding: .45rem .55rem;
+  font: 600 1.02rem/1.25 var(--font-display);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ascii-card:is(:hover, :focus-visible) { border-color: var(--color-store-action); }
+.spiral-controls { display: flex; align-items: center; justify-content: center; gap: .65rem; }
+.spiral-controls button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--store-border);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.spiral-controls button:hover { color: var(--store-accent); border-color: currentColor; }
+.spiral-controls svg { width: 18px; }
+@media (max-width: 580px) {
+  .spiral-track { padding-inline: 0; gap: .8rem; }
+  .spiral[data-animated="false"] .ascii-card { width: min(39vw, 162px); }
+  .spiral[data-animated="true"] .spiral-track { height: 28rem; }
+}

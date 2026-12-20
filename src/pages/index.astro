@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/common/Navbar.astro';
 import Footer from '../components/common/Footer.astro';
 import { CarritoDrawer } from '../components/catalogo/CarritoDrawer';
+import { CollectionSpiral } from '../components/landing/AsciiSectionCard';
 import Hero from '../components/landing/Hero.astro';
 import { Faq } from '../components/ui/Faq';
 import { TextType } from '../components/ui/TextType';
@@ -17,6 +18,9 @@ import '../styles/landing.css';
 const legacy = legacyCatalogUrl(Astro.url);
 if (legacy) return Astro.redirect(legacy, 308);
 const { products, collections } = await loadCatalog(new Headers());
+const sections = collections
+  .filter(({ slug }) => slug && !slug.includes('sin-coleccion'))
+  .map(({ nombre, slug }) => ({ nombre: nombre.split('//')[0].trim() || nombre, slug }));
 const picks = [...products].sort((a, b) => Number(b.esPrioritario) - Number(a.esPrioritario)).slice(0, 3);
 ---
 <Layout description={landing.manifesto} image={landing.image}>
@@ -28,22 +32,32 @@ const picks = [...products].sort((a, b) => Number(b.esPrioritario) - Number(a.es
       <p class="lab-words">{landing.manifesto.split(' ').map(word => <span>{word} </span>)}</p>
       <TextType client:visible text={landing.phrase} startOnVisible loop={false} />
     </section>
+    <section class="lab-section lab-collections" id="colecciones" aria-labelledby="collections-title">
+      <div class="lab-heading">
+        <h2 id="collections-title">{landing.collections}</h2>
+        {sections.length > 0 && <span class="lab-label"><b data-count={sections.length}>{sections.length}</b> {sections.length === 1 ? 'colección' : 'colecciones'}</span>}
+      </div>
+      {sections.length > 0 ? (
+        <CollectionSpiral sections={sections} client:visible />
+      ) : (
+        <a href="/catalogo" class="lab-button">{landing.catalog} ↗</a>
+      )}
+    </section>
     <section class="lab-section" id="catalogo">
       <div class="lab-heading">
         <h2>{landing.featured}</h2>
-        {collections.length > 0 && <span class="lab-label"><b data-count={collections.length}>{collections.length}</b> {collections.length === 1 ? 'colección' : 'colecciones'}</span>}
+        <a href="/catalogo" class="lab-link">{landing.catalog} ↗</a>
       </div>
       {picks.length > 0 && <div class="lab-picks">
         {picks.map(product => <a href={'/producto/' + encodeURIComponent(product.slug || product.id)}>
           <img loading="lazy" src={product.imagen} alt={product.nombre} width="460" height="460" />
-          <span>{product.nombre} ↗</span>
+          <span>{product.nombre} <span aria-hidden="true">↗</span></span>
         </a>)}
       </div>}
-      <a class="lab-button" href="/catalogo">{landing.catalog} ↗</a>
     </section>
     <section class="lab-section lab-faq" id="preguntas">
       <h2>{landing.questions}</h2>
-      <Faq client:visible questions={questions} />
+      <Faq client:visible items={questions} defaultValue={questions[0].id} />
     </section>
     <section class="lab-section lab-heading" id="contacto">
       <h2>{landing.contact}</h2>

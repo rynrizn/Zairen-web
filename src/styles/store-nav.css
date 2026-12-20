@@ -1,72 +1,72 @@
+.navbar-header {
+  pointer-events: none;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
+.navbar-header :is(.store-logo, .store-nav, .store-actions, #top-promo-banner) { pointer-events: auto; }
+.store-masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 5.5rem;
+  max-width: 1480px;
+  margin: auto;
+}
+.store-logo { width: fit-content; }
+.store-logo .navbar-logo-text { letter-spacing: -.035em; }
+.store-actions {
+  justify-self: end;
+  display: flex;
+  gap: .25rem;
+}
+.store-actions > astro-island > button {
+  width: 2.55rem;
+  height: 2.55rem;
+  border: none;
+  border-radius: 50%;
+  color: var(--store-text);
+  background: color-mix(in srgb, var(--store-surface) 94%, transparent);
+}
+.store-actions > astro-island > button:hover { background: var(--store-panel); }
+.store-actions > astro-island > button svg { width: 18px; height: 18px; }
 .store-nav {
-  position: relative;
+  --nav-tile: color-mix(in srgb, var(--store-text) 9%, var(--store-surface));
+  justify-self: center;
+}
+.store-nav li { transition: background-color .2s; }
+.store-nav a {
   display: flex;
   align-items: center;
-  gap: clamp(.2rem, 2.6vw, 2rem);
-}
-
-.store-nav a {
-  display: inline-flex;
-  align-items: center;
   min-height: 44px;
-  padding-inline: clamp(.25rem, 1vw, .7rem);
-  color: var(--store-muted);
-  font-size: clamp(.7rem, 1vw, .875rem);
-  font-weight: 600;
-  transition: color .2s ease;
+  padding-inline: clamp(.9rem, 1.55vw, 1.6rem);
+  font: 600 .86rem var(--font-body);
+  color: var(--store-text);
+  border-radius: inherit;
 }
-.store-nav a:is(:hover, [aria-current="page"], :focus-visible) { color: var(--store-accent); }
-.store-nav:not(:has(.store-nav-indicator[data-visible])) a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: .4em;
-}
-
-.store-nav-indicator {
-  position: absolute;
-  bottom: 3px;
-  left: 0;
-  display: block;
-  width: 0;
-  height: 4px;
-  padding-inline: .4rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: transform .28s cubic-bezier(.2, .75, .2, 1), width .28s ease, opacity .15s ease;
-}
-.store-nav-indicator::after {
-  display: block;
-  height: 100%;
-  border-radius: 50% 50% 3px 3px;
-  background: var(--store-accent);
+.store-nav a[data-active="true"] { color: var(--color-store-ink); }
+.storefront .store-nav a:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.store-logo { color: var(--store-text); }
+.navbar-header::before {
   content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--store-surface) 94%, transparent);
+  backdrop-filter: blur(18px);
 }
-.store-nav-indicator[data-visible] { opacity: 1; }
-
-@media (prefers-reduced-motion: reduce) {
-  .store-nav a, .store-nav-indicator { transition: none; }
-}
-
-.store-nav-indicator::after { border-radius: 100%; }
-.store-nav-indicator { transform-origin: left; }
-.store-nav:hover .store-nav-indicator::after { transform: scale(1.2,1.3); }
 @media (max-width: 760px) {
-  .store-nav { gap: .25rem; }
-  .store-nav a:last-of-type { display: none; }
-}
-
-@media (max-width: 480px) {
-  .navbar-header .navbar-logo-text { display: none; }
-  .navbar-header .brand-mark { width: 1.55rem; }
-  .navbar-header .store-nav a { padding-inline: .2rem; font-size: .7rem; }
-  .navbar-header button { width: 2rem; }
+  .store-masthead { grid-template-columns: 1fr auto; row-gap: .6rem; padding-block: .65rem; }
+  .store-nav { grid-area: 2 / 1 / auto / -1; }
+  .store-nav a { min-height: 39px; padding: 0 clamp(.55rem, 3vw, 1.15rem); font-size: clamp(.7rem, 3.15vw, .82rem); }
+  .store-logo .navbar-logo-text { display: inline; font-size: .85rem; }
+  .store-logo { gap: .45rem; }
+  .store-actions { gap: .1rem; }
+  .store-actions > astro-island > button { width: 2.3rem; height: 2.3rem; }
+  html:has(.navbar-header) { scroll-padding-top: 8rem; }
 }
 @media (max-width: 355px) {
-  .navbar-header .brand-mark { display: none; }
+  .store-logo .navbar-logo-text { display: none; }
+  .store-nav a { padding-inline: .5rem; }
 }
-
-.lab-neck { display: none; }
-@media (min-width: 761px) {
-  .store-nav { gap: 16px; }
-  .store-nav a { position: relative; background: var(--store-panel); min-height: 36px; padding-inline: 1rem; }
-  .lab-neck { position: absolute; display: block; left: -16px; top: 0; color: var(--store-panel); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .store-nav li { transition: none; }
 }

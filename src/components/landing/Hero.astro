@@ -4,18 +4,24 @@ import { landing } from '../../config/landing';
 const [brand, lab] = landing.title.split(' ');
 ---
 <section class="lab-hero" aria-labelledby="landing-title">
-  <div class="lab-image">
-    <img src={landing.image} alt={landing.alt} width="625" height="625" fetchpriority="high" />
-  </div>
-  <div class="lab-copy">
-    <p class="lab-label">{landing.tagline}</p>
+  <div class="lab-hero-stage">
     <h1 id="landing-title" aria-label={landing.title}>
-      <Shuffle client:visible text={brand} />
-      <span class="lab-line"><Shuffle client:visible text={lab} delay={0.14} />
-        <span class="lab-kana text-store-heritage"><Shuffle client:visible text={landing.katakana} delay={0.25} /></span>
-      </span>
+      <span class="lab-name"><Shuffle client:visible text={brand} /></span>
+      <span class="lab-line"><Shuffle client:visible text={lab} delay={0.14} /></span>
     </h1>
-    <a class="lab-button" href="/catalogo">{landing.catalog} <span aria-hidden="true">↗</span></a>
+    <div class="lab-image">
+      <img class="lab-black" src={landing.black} alt={landing.blackAlt} width="1080" height="1080" fetchpriority="high" />
+      <img class="lab-white" src={landing.image} alt={landing.alt} width="1080" height="1080" />
+    </div>
+    <div class="lab-copy">
+      <span class="lab-kana text-store-heritage"><Shuffle client:visible text={landing.katakana} delay={0.25} /></span>
+      <p class="lab-label">{landing.tagline}</p>
+      <a class="lab-button" href="/catalogo">{landing.catalog} <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
-  <div class="lab-caption lab-label"><span>© {new Date().getFullYear()} Zairen Lab</span><a href="#manifiesto">Manifiesto ↓</a></div>
+  <div class="lab-caption lab-label">
+    <a href="#manifiesto">Manifiesto ↓</a>
+    <a href="#colecciones">Colecciones ↓</a>
+    <span>© {new Date().getFullYear()} Zairen Lab</span>
+  </div>
 </section>

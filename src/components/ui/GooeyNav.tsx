@@ -1,81 +1,164 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { cn } from '../../lib/utils';
 import '../../styles/store-nav.css';
 
-function Segment({ separated }: { separated: boolean }) {
-  const reduced = useReducedMotion();
-  const gap = useSpring(0, { stiffness: 360, damping: 32 });
-  useEffect(() => {
-    const target = separated ? 16 : 0;
-    if (reduced) gap.jump(target);
-    else gap.set(target);
-  }, [gap, reduced, separated]);
-  const path = useTransform(gap, value => {
-    const waist = Math.min(18, value * 1.25);
-    return 'M0 0 Q8 ' + waist + ' 16 0 V36 Q8 ' + (36 - waist) + ' 0 36 Z';
-  });
-  return <svg className="lab-neck" width="16" height="36" aria-hidden="true">
-    <motion.path d={path} fill="currentColor" />
-  </svg>;
-}
-
+const SPRING = { type: 'spring', stiffness: 200, damping: 28, mass: 1 } as const;
+const NECK_BREAK = .72;
+const NECK_H = 100;
 const links = [
-  { path: '/', label: 'Inicio' },
-  { path: '/catalogo', label: 'Catálogo' },
-  { path: '/#preguntas', label: 'FAQ' },
+  { href: '/', label: 'Inicio' },
+  { href: '/catalogo', label: 'Catálogo' },
+  { href: '/#colecciones', label: 'Colecciones' },
+  { href: '/#preguntas', label: 'FAQ' },
 ];
 
-export function GooeyNav({ currentPath }: { currentPath: string }) {
-  const nav = useRef<HTMLElement>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [focused, setFocused] = useState<string | null>(null);
-  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
-  const active = focused ?? hovered ?? currentPath;
+// two concave curves pinching toward the middle, drawn in the gap the tiles leave
+function neckPath(gap: number, span: number) {
+  // a NaN or negative span would otherwise emit a path full of NaN coordinates
+  if (!Number.isFinite(gap) || !Number.isFinite(span) || gap <= 0 || span <= 0) {
+    return "";
+  }
+  const waist = NECK_H * (1 - gap / (span * NECK_BREAK));
+  if (waist <= 0) return "";
+  const start = span - gap;
+  const mid = start + gap / 2;
+  return `M${start} 0 Q${mid} ${NECK_H - waist} ${span} 0 L${span} ${NECK_H} Q${mid} ${waist} ${start} ${NECK_H} Z`;
+}
+
+type SegmentProps = {
+  gap: number;
+  span: number;
+  hasSeam: boolean;
+  leftFill: string;
+  rightFill: string;
+  reduced: boolean;
+  radii: Record<string, number>;
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+};
+
+function Segment({
+  gap,
+  span,
+  hasSeam,
+  leftFill,
+  rightFill,
+  reduced,
+  radii,
+  className,
+  style,
+  children,
+}: SegmentProps) {
+  const marginLeft = useSpring(gap, SPRING);
+  const gradientId = `gooey-neck-${useId().replace(/:/g, "")}`;
 
   useEffect(() => {
-    const link = nav.current?.querySelector<HTMLAnchorElement>('a:focus');
-    if (link?.dataset.path) setFocused(link.dataset.path);
-  }, []);
+    if (reduced) marginLeft.jump(gap);
+    else marginLeft.set(gap);
+  }, [gap, marginLeft, reduced]);
 
-  useEffect(() => {
-    if (!nav.current) return;
-    const anchor = Array.from(nav.current.querySelectorAll('a')).find((link) => link.dataset.path === active);
-    if (!anchor) {
-      setIndicator(null);
-      return;
-    }
-
-    const measure = () => setIndicator({ left: anchor.offsetLeft, width: anchor.offsetWidth });
-    measure();
-    if (!('ResizeObserver' in window)) return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(nav.current);
-    observer.observe(anchor);
-    return () => observer.disconnect();
-  }, [active]);
+  const d = useTransform(marginLeft, (g) => neckPath(g, span));
 
   return (
-    <nav ref={nav} aria-label="Navegación principal" className="store-nav" onPointerLeave={() => setHovered(null)}>
-      {links.map(({ path, label }, index) => (
-        <a
-          key={path}
-          href={path}
-          data-path={path}
-          aria-current={currentPath === path ? 'page' : undefined}
-          onPointerEnter={() => setHovered(path)}
-          onFocus={() => setFocused(path)}
-          onBlur={() => setFocused(null)}
+    <motion.li
+      data-slot="gooey-nav-segment"
+      className={cn("relative", className)}
+      style={{ ...style, marginLeft }}
+      initial={false}
+      animate={radii}
+      transition={reduced ? { duration: 0 } : SPRING}
+    >
+      {hasSeam && (
+        <svg
+          aria-hidden
+          width={span}
+          viewBox={`0 0 ${span} ${NECK_H}`}
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute top-0 right-full h-full"
         >
-          {index > 0 && <Segment separated={active === path || active === links[index - 1].path} />}
-          {label}
-        </a>
-      ))}
-      <span
-        aria-hidden="true"
-        className="store-nav-indicator"
-        data-visible={indicator ? 'true' : undefined}
-        style={indicator ? { width: indicator.width, transform: `translateX(${indicator.left}px)` } : undefined}
-      />
+          <defs>
+            <linearGradient id={gradientId} x1="0" x2="1">
+              <stop offset="0" stopColor={leftFill} />
+              <stop offset="1" stopColor={rightFill} />
+            </linearGradient>
+          </defs>
+          <motion.path d={d} fill={`url(#${gradientId})`} />
+        </svg>
+      )}
+      {children}
+    </motion.li>
+  );
+}
+
+export function GooeyNav({ currentPath }: { currentPath: string }) {
+  const reduced = useReducedMotion() ?? false;
+  const [section, setSection] = useState('');
+  const [preview, setPreview] = useState<number | null>(null);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const media = matchMedia('(max-width: 760px)');
+    const resize = () => setCompact(media.matches);
+    const update = () => {
+      setSection(location.hash);
+      setPreview(null);
+    };
+    const sections = [...document.querySelectorAll('.lab-landing > section')];
+    const syncSection = () => {
+      const marker = window.innerHeight * .44;
+      const visible = sections.find(node => node.getBoundingClientRect().bottom > marker);
+      const id = visible?.id;
+      setSection(id === 'colecciones' || id === 'preguntas' ? '#' + id : '');
+    };
+    if (sections.length) window.addEventListener('scroll', syncSection, { passive: true });
+    resize();
+    update();
+    media.addEventListener('change', resize);
+    window.addEventListener('hashchange', update);
+    window.addEventListener('popstate', update);
+    document.addEventListener('astro:page-load', update);
+    return () => {
+      window.removeEventListener('scroll', syncSection);
+      media.removeEventListener('change', resize);
+      window.removeEventListener('hashchange', update);
+      window.removeEventListener('popstate', update);
+      document.removeEventListener('astro:page-load', update);
+    };
+  }, []);
+
+  const route = currentPath.startsWith('/producto/') ? '/catalogo' : currentPath;
+  const anchor = links.findIndex(link => link.href === route + section);
+  const current = anchor >= 0 ? anchor : links.findIndex(link => link.href === route);
+  const active = preview ?? current;
+  const span = compact ? 10 : 20;
+  const corner = compact ? 10 : 13;
+  const open = (seam: number) => seam === 0 || seam === links.length || seam === active || seam === active + 1;
+  const fill = (i: number) => i === active ? 'var(--color-store-action)' : 'var(--nav-tile)';
+
+  return (
+    <nav aria-label="Navegación principal" className="store-nav" onPointerLeave={() => setPreview(null)}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPreview(null); }}>
+      <ul className="flex items-center">
+        {links.map(({ href, label }, i) => (
+          <Segment key={href} gap={i === 0 ? 0 : open(i) ? span : -1} span={span}
+            hasSeam={i > 0} leftFill={fill(i - 1)} rightFill={fill(i)} reduced={reduced}
+            radii={{
+              borderTopLeftRadius: open(i) ? corner : 0,
+              borderBottomLeftRadius: open(i) ? corner : 0,
+              borderTopRightRadius: open(i + 1) ? corner : 0,
+              borderBottomRightRadius: open(i + 1) ? corner : 0,
+            }}
+            style={{ backgroundColor: fill(i) }}>
+            <a href={href} data-active={i === active} aria-current={i === current ? (href.includes('#') ? 'location' : 'page') : undefined}
+              onPointerEnter={event => { if (event.pointerType === 'mouse') setPreview(i); }}
+              onFocus={() => setPreview(i)}
+              onClick={() => { setSection(new URL(href, location.origin).hash); setPreview(null); }}>
+              {label}
+            </a>
+          </Segment>
+        ))}
+      </ul>
     </nav>
   );
 }
