@@ -27,25 +27,46 @@ const sections = [
   <Navbar activePath="/" />
   <main class="lab-landing">
     <section class="lab-opening" aria-labelledby="landing-title">
+      <span class="lab-opening-mark" aria-hidden="true">ZAIREN LAB</span>
+      <figure class="lab-opening-image">
+        <img
+          src={pilotColors[0].image}
+          alt="Polera Logo F4 blanca"
+          width="625"
+          height="625"
+          fetchpriority="high"
+        />
+      </figure>
+
       <div class="lab-opening-copy">
-        <h1 id="landing-title" aria-label="Menos ruido, más identidad">
+        <h1 id="landing-title">
           <span>Menos ruido,</span>
           <em>más identidad.</em>
         </h1>
         <p>Indumentaria experimental. Siluetas boxy, peso y líneas limpias.</p>
-        <a class="lab-primary" href="/catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+        <a class="lab-primary" href="/catalogo">
+          Explorar catálogo
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 16 16 4M7 4h9v9" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+        </a>
       </div>
+      <a class="lab-opening-index" href="#catalogo">Secciones <span aria-hidden="true">↓</span></a>
+    </section>
 
-      <div class="lab-opening-image">
-        <img
-          src={pilotColors[0].image}
-          alt="Polera Logo F4 blanca de Zairen Lab"
-          width="900"
-          height="1000"
-          fetchpriority="high"
-        />
-        <div class="lab-opening-mark" aria-hidden="true">ZAIREN<br />LAB</div>
+    <section id="manifiesto" class="lab-story" aria-labelledby="story-title">
+      <h2 id="story-title"><em>La identidad<br />se viste.</em></h2>
+      <div class="lab-story-copy">
+        <p id="lineas">Zairen Lab explora el streetwear a través de prendas pesadas, formas amplias y detalles precisos.</p>
+        <p id="especificaciones">El diseño empieza por la forma en que cae una prenda. Consulta el corte y las medidas en cada ficha.</p>
+        <a class="lab-text-link" href="/catalogo">Ver las prendas</a>
       </div>
+    </section>
+
+    <section id="catalogo" class="lab-explore" aria-labelledby="explore-title">
+      <div class="lab-explore-copy">
+        <h2 id="explore-title">Explora<br />Zairen Lab</h2>
+        <p>Encuentra las colecciones, la guía de tallas y las respuestas que necesitas para elegir tu prenda.</p>
+      </div>
+      <SectionSpiral sections={sections} />
     </section>
 
     <section class="lab-zary" aria-labelledby="meet-zary">
@@ -54,22 +75,6 @@ const sections = [
         <p>Tu guía para moverte entre colecciones, tallas y preguntas de la tienda.</p>
       </div>
       <ZaryGuide mode="landing" />
-    </section>
-
-    <section id="catalogo" class="lab-explore" aria-labelledby="explore-title">
-      <div>
-        <h2 id="explore-title">Explora<br />Zairen Lab.</h2>
-      </div>
-      <SectionSpiral sections={sections} />
-    </section>
-
-    <section id="manifiesto" class="lab-story" aria-labelledby="story-title">
-      <h2 id="story-title"><em>La identidad<br />se viste.</em></h2>
-      <div>
-        <p id="lineas">Zairen Lab explora el streetwear a través de prendas pesadas, formas amplias y detalles precisos.</p>
-        <p id="especificaciones">El diseño empieza por la forma en que cae una prenda. En cada ficha puedes consultar el corte, las tallas y la disponibilidad.</p>
-        <a class="lab-text-link" href="/catalogo">Ver las prendas <span aria-hidden="true">↗</span></a>
-      </div>
     </section>
 
     <section id="preguntas" class="lab-faq" aria-labelledby="faq-title">
