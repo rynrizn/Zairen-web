@@ -127,49 +127,49 @@ export function ClientesTable() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-white/[0.06]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 rounded-none bg-[#dc143c] animate-pulse"></span>
-            <span className="font-mono text-xs text-[#dc143c] uppercase tracking-wider font-bold">
+            <span className="w-2 h-2 rounded-none bg-store-action animate-pulse"></span>
+            <span className="font-mono text-xs text-store-accent uppercase tracking-wider font-bold">
               CRM // DIRECTORIO CENTRAL
             </span>
           </div>
-          <h1 className="font-headline text-3xl md:text-5xl font-bold text-[#e5e2e1] uppercase tracking-tight">
-            CLIENTES Y AUDIENCIA <span className="text-[#dc143c] text-xl font-mono font-normal">// STREETWEAR LAB</span>
+          <h1 className="font-headline text-3xl md:text-5xl font-bold text-store-text uppercase tracking-tight">
+            CLIENTES Y AUDIENCIA <span className="text-store-accent text-xl font-mono font-normal">// STREETWEAR LAB</span>
           </h1>
-          <div className="h-0.5 w-60 bg-gradient-to-r from-[#dc143c] via-[#dc143c]/40 to-transparent mt-2"></div>
+          <div className="h-0.5 w-60 bg-gradient-to-r from-store-action via-store-action/40 to-transparent mt-2"></div>
         </div>
 
         {/* Micro KPIs */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="bg-[#141416] p-3 rounded-none border border-white/[0.06] flex items-center gap-3">
-            <span className="material-symbols-outlined text-[#dc143c] text-[20px]">groups</span>
+          <div className="bg-store-raised p-3 rounded-none border border-white/[0.06] flex items-center gap-3">
+            <span className="material-symbols-outlined text-store-accent text-[20px]">groups</span>
             <div>
-              <span className="font-mono text-[10px] text-[#ac8888] uppercase block">Total Clientes</span>
+              <span className="font-mono text-[10px] text-store-muted uppercase block">Total Clientes</span>
               <span className="font-headline text-base text-white font-bold">{totalClientes} usuarios</span>
             </div>
           </div>
 
-          <div className="bg-[#141416] p-3 rounded-none border border-white/[0.06] flex items-center gap-3">
-            <span className="material-symbols-outlined text-[#ffb3b3] text-[20px]">diamond</span>
+          <div className="bg-store-raised p-3 rounded-none border border-white/[0.06] flex items-center gap-3">
+            <span className="material-symbols-outlined text-store-accent text-[20px]">diamond</span>
             <div>
-              <span className="font-mono text-[10px] text-[#ac8888] uppercase block">Clientes VIP</span>
-              <span className="font-headline text-base text-[#ffb3b3] font-bold">{vipCount} leales</span>
+              <span className="font-mono text-[10px] text-store-muted uppercase block">Clientes VIP</span>
+              <span className="font-headline text-base text-store-accent font-bold">{vipCount} leales</span>
             </div>
           </div>
 
-          <div className="bg-[#141416] p-3 rounded-none border border-white/[0.06] flex items-center gap-3">
-            <span className="material-symbols-outlined text-emerald-400 text-[20px]">account_balance_wallet</span>
+          <div className="bg-store-raised p-3 rounded-none border border-white/[0.06] flex items-center gap-3">
+            <span className="material-symbols-outlined text-store-accent text-[20px]">account_balance_wallet</span>
             <div>
-              <span className="font-mono text-[10px] text-[#ac8888] uppercase block">LTV Acumulado</span>
-              <span className="font-price text-base text-emerald-400 font-bold">Bs {totalFacturadoLtv.toFixed(2)}</span>
+              <span className="font-mono text-[10px] text-store-muted uppercase block">LTV Acumulado</span>
+              <span className="font-price text-base text-store-accent font-bold">Bs {totalFacturadoLtv.toFixed(2)}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* 2. Barra de Búsqueda y Filtros */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#1c1b1b]/80 backdrop-blur-xl p-3 rounded-none border border-white/[0.08] shadow-lg">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-store-panel/80 backdrop-blur-xl p-3 rounded-none border border-white/[0.08] shadow-lg">
         <div className="relative flex-1 max-w-md">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#ac8888] text-[18px]">
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-store-muted text-[18px]">
             search
           </span>
           <input
@@ -177,7 +177,7 @@ export function ClientesTable() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por nombre, celular (+591...) o ciudad..."
-            className="w-full bg-[#141416] text-white font-sans text-xs pl-9 pr-3 py-2 rounded-none border border-white/[0.06] focus:border-[#dc143c] focus:outline-none"
+            className="w-full bg-store-raised text-white font-sans text-xs pl-9 pr-3 py-2 rounded-none border border-white/[0.06] focus:border-store-edge focus:outline-none"
           />
         </div>
 
@@ -189,8 +189,8 @@ export function ClientesTable() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-none font-mono text-xs uppercase transition-all cursor-pointer whitespace-nowrap ${
                 selectedCategory === cat
-                  ? 'bg-[#dc143c] text-white font-bold shadow-sm'
-                  : 'bg-[#141416] text-[#ac8888] hover:text-white'
+                  ? 'bg-store-action text-white font-bold shadow-sm'
+                  : 'bg-store-raised text-store-muted hover:text-white'
               }`}
             >
               {cat}
@@ -200,9 +200,9 @@ export function ClientesTable() {
       </div>
 
       {/* 3. Tabla Master de Clientes */}
-      <div className="w-full overflow-x-auto rounded-none bg-[#1c1b1b]/90 border border-white/[0.08] shadow-xl">
+      <div className="w-full overflow-x-auto rounded-none bg-store-panel/90 border border-white/[0.08] shadow-xl">
         <table className="w-full text-left font-sans text-xs">
-          <thead className="bg-[#141416]/70 font-mono text-[10px] text-[#ac8888] uppercase tracking-wider">
+          <thead className="bg-store-raised/70 font-mono text-[10px] text-store-muted uppercase tracking-wider">
             <tr>
               <th className="py-3 px-4">Cliente</th>
               <th className="py-3 px-3">Segmento</th>
@@ -214,10 +214,10 @@ export function ClientesTable() {
               <th className="py-3 px-4 text-right">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04] text-[#e5e2e1]">
+          <tbody className="divide-y divide-white/[0.04] text-store-text">
             {loading ? (
               <tr>
-                <td colSpan={8} className="py-12 text-center text-xs font-mono text-[#ac8888] animate-pulse">
+                <td colSpan={8} className="py-12 text-center text-xs font-mono text-store-muted animate-pulse">
                   Cargando directorio de clientes desde Supabase...
                 </td>
               </tr>
@@ -229,16 +229,16 @@ export function ClientesTable() {
                 )}`;
 
                 return (
-                  <tr key={cliente.id} className="hover:bg-[#201f1f]/50 transition-colors">
+                  <tr key={cliente.id} className="hover:bg-store-panel/50 transition-colors">
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-none bg-[#201f1f] text-white font-headline text-xs font-bold flex items-center justify-center shrink-0 border border-white/[0.08]">
+                        <div className="w-9 h-9 rounded-none bg-store-panel text-white font-headline text-xs font-bold flex items-center justify-center shrink-0 border border-white/[0.08]">
                           {cliente.initials}
                         </div>
                         <div>
                           <span className="font-bold text-white block">{cliente.name}</span>
                           {cliente.notes && (
-                            <span className="font-mono text-[10px] text-[#ac8888] truncate max-w-xs block">
+                            <span className="font-mono text-[10px] text-store-muted truncate max-w-xs block">
                               {cliente.notes}
                             </span>
                           )}
@@ -249,10 +249,10 @@ export function ClientesTable() {
                       <span
                         className={`px-2.5 py-0.5 rounded-none font-mono text-[10px] font-bold uppercase tracking-wider ${
                           cliente.category === 'VIP'
-                            ? 'bg-[#dc143c]/20 text-[#dc143c] border border-[#dc143c]/40'
+                            ? 'bg-store-action/20 text-store-accent border border-store-edge/40'
                             : cliente.category === 'Recurrente'
-                            ? 'bg-blue-950 text-blue-300 border border-blue-800/40'
-                            : 'bg-[#201f1f] text-[#ac8888] border border-white/[0.06]'
+                            ? 'bg-store-panel text-store-accent border border-store-edge/40'
+                            : 'bg-store-panel text-store-muted border border-white/[0.06]'
                         }`}
                       >
                         {cliente.category}
@@ -260,33 +260,33 @@ export function ClientesTable() {
                     </td>
                     <td className="py-3.5 px-4 font-mono text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="text-[#ffb3b3]">{cliente.phone}</span>
+                        <span className="text-store-accent">{cliente.phone}</span>
                         <a
                           href={whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-6 h-6 rounded-none bg-emerald-950 text-emerald-400 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-colors"
+                          className="w-6 h-6 rounded-none bg-store-panel text-store-accent hover:bg-store-action hover:text-white flex items-center justify-center transition-colors"
                           title="Abrir WhatsApp"
                         >
                           <span className="material-symbols-outlined text-[14px]">chat</span>
                         </a>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-[#ac8888]">{cliente.city}</td>
+                    <td className="py-3.5 px-4 text-store-muted">{cliente.city}</td>
                     <td className="py-3.5 px-3 text-right font-price font-bold text-white">
                       Bs {cliente.totalSpent.toFixed(2)}
                     </td>
                     <td className="py-3.5 px-3 text-center font-mono font-bold text-white">
                       {cliente.ordersCount}
                     </td>
-                    <td className="py-3.5 px-3 font-mono text-[11px] text-[#ac8888]">
+                    <td className="py-3.5 px-3 font-mono text-[11px] text-store-muted">
                       {cliente.lastOrderDate}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <button
                         type="button"
                         onClick={() => setSelectedCliente(cliente)}
-                        className="px-3 py-1 rounded-none bg-[#141416] hover:bg-[#dc143c] text-[#e5e2e1] hover:text-white font-mono text-[11px] uppercase transition-all cursor-pointer border border-white/[0.06]"
+                        className="px-3 py-1 rounded-none bg-store-raised hover:bg-store-action text-store-text hover:text-white font-mono text-[11px] uppercase transition-all cursor-pointer border border-white/[0.06]"
                       >
                         Historial
                       </button>
@@ -296,7 +296,7 @@ export function ClientesTable() {
               })
             ) : (
               <tr>
-                <td colSpan={8} className="py-12 text-center text-xs font-mono text-[#ac8888]">
+                <td colSpan={8} className="py-12 text-center text-xs font-mono text-store-muted">
                   No hay clientes registrados en la base de datos.
                 </td>
               </tr>
@@ -308,17 +308,17 @@ export function ClientesTable() {
       {/* Modal: Historial de Pedidos del Cliente */}
       {selectedCliente && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#1c1b1b] border border-white/[0.1] rounded-none p-6 max-w-lg w-full space-y-4 shadow-2xl relative">
+          <div className="bg-store-panel border border-white/[0.1] rounded-none p-6 max-w-lg w-full space-y-4 shadow-2xl relative">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-none bg-[#dc143c] text-white font-headline text-sm font-bold flex items-center justify-center">
+                <div className="w-10 h-10 rounded-none bg-store-action text-white font-headline text-sm font-bold flex items-center justify-center">
                   {selectedCliente.initials}
                 </div>
                 <div>
                   <h3 className="font-headline text-base text-white font-bold">
                     {selectedCliente.name}
                   </h3>
-                  <span className="font-mono text-xs text-[#ac8888]">
+                  <span className="font-mono text-xs text-store-muted">
                     {selectedCliente.phone} • {selectedCliente.city}
                   </span>
                 </div>
@@ -326,34 +326,34 @@ export function ClientesTable() {
               <button
                 type="button"
                 onClick={() => setSelectedCliente(null)}
-                className="w-8 h-8 rounded-none bg-[#141416] text-[#ac8888] hover:text-white flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-none bg-store-raised text-store-muted hover:text-white flex items-center justify-center cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-2">
-              <span className="font-mono text-xs text-[#dc143c] uppercase font-bold tracking-wider block">
+              <span className="font-mono text-xs text-store-accent uppercase font-bold tracking-wider block">
                 Historial de Órdenes ({selectedCliente.orders.length})
               </span>
               <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                 {selectedCliente.orders.map((ord) => (
                   <div
                     key={ord.id}
-                    className="p-3 rounded-none bg-[#141416] border border-white/[0.04] flex items-center justify-between gap-3 text-xs"
+                    className="p-3 rounded-none bg-store-raised border border-white/[0.04] flex items-center justify-between gap-3 text-xs"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-[#dc143c]">{ord.ticketNumber}</span>
-                        <span className="text-[#ac8888]">• {ord.date}</span>
+                        <span className="font-mono font-bold text-store-accent">{ord.ticketNumber}</span>
+                        <span className="text-store-muted">• {ord.date}</span>
                       </div>
-                      <p className="font-sans text-[#e5e2e1] mt-1">{ord.items}</p>
+                      <p className="font-sans text-store-text mt-1">{ord.items}</p>
                     </div>
                     <div className="text-right shrink-0">
                       <span className="font-price font-bold text-white block">
                         Bs {ord.total.toFixed(2)}
                       </span>
-                      <span className="font-mono text-[10px] text-emerald-400 uppercase font-bold">
+                      <span className="font-mono text-[10px] text-store-accent uppercase font-bold">
                         {ord.status}
                       </span>
                     </div>
@@ -364,15 +364,15 @@ export function ClientesTable() {
 
             <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
               <div>
-                <span className="font-mono text-[10px] text-[#ac8888] uppercase block">LTV Total Gastado</span>
-                <span className="font-price text-lg font-bold text-[#dc143c]">
+                <span className="font-mono text-[10px] text-store-muted uppercase block">LTV Total Gastado</span>
+                <span className="font-price text-lg font-bold text-store-accent">
                   Bs {selectedCliente.totalSpent.toFixed(2)}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedCliente(null)}
-                className="px-5 py-2 rounded-none bg-[#141416] hover:bg-[#201f1f] text-white font-mono text-xs uppercase cursor-pointer border border-white/[0.06]"
+                className="px-5 py-2 rounded-none bg-store-raised hover:bg-store-panel text-white font-mono text-xs uppercase cursor-pointer border border-white/[0.06]"
               >
                 Cerrar
               </button>

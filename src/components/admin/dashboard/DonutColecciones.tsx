@@ -76,18 +76,18 @@ export function DonutColecciones() {
   }, []);
 
   return (
-    <div className="p-6 rounded-none bg-[#1c1b1b]/90 backdrop-blur-md border border-white/[0.08] shadow-xl flex flex-col justify-between h-full">
+    <div className="p-6 rounded-none bg-store-panel/90 backdrop-blur-md border border-white/[0.08] shadow-xl flex flex-col justify-between h-full">
       <div className="flex items-center justify-between pb-4 border-b border-white/[0.06] mb-4">
-        <span className="text-xs font-mono text-[#e5e2e1] uppercase tracking-wider font-bold">
+        <span className="text-xs font-mono text-store-text uppercase tracking-wider font-bold">
           Distribución por Colección
         </span>
-        <span className="text-[10px] font-mono text-[#dc143c] bg-[#dc143c]/15 px-2 py-0.5 rounded-none uppercase">
+        <span className="text-[10px] font-mono text-store-accent bg-store-action/15 px-2 py-0.5 rounded-none uppercase">
           CATÁLOGO
         </span>
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-xs font-mono text-[#ac8888] animate-pulse">
+        <div className="py-12 text-center text-xs font-mono text-store-muted animate-pulse">
           Calculando distribución...
         </div>
       ) : collections.length > 0 ? (
@@ -113,7 +113,7 @@ export function DonutColecciones() {
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <span className="font-mono text-xl font-bold text-white">{topPercent}</span>
-                <span className="text-[9px] font-mono text-[#ac8888] uppercase truncate max-w-[80px]">
+                <span className="text-[9px] font-mono text-store-muted uppercase truncate max-w-[80px]">
                   {topLabel}
                 </span>
               </div>
@@ -125,10 +125,10 @@ export function DonutColecciones() {
               <div key={col.name} className="flex items-center justify-between text-xs font-mono">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-none" style={{ backgroundColor: col.color }} />
-                  <span className="text-[#e5e2e1]">{col.name}</span>
+                  <span className="text-store-text">{col.name}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ac8888]">{col.percent}%</span>
+                  <span className="text-store-muted">{col.percent}%</span>
                   <span className="font-bold text-white">{col.amount}</span>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export function DonutColecciones() {
           </div>
         </>
       ) : (
-        <div className="py-12 text-center text-xs font-mono text-[#ac8888]">
+        <div className="py-12 text-center text-xs font-mono text-store-muted">
           Sin prendas registradas en colecciones.
         </div>
       )}

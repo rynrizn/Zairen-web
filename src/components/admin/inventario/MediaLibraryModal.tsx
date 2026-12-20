@@ -192,18 +192,18 @@ export function MediaLibraryModal({
         onClick={onClose}
       >
         <div
-          className="bg-[#141416] sm:border border-white/[0.12] w-full max-w-4xl h-full sm:h-auto sm:max-h-[90vh] flex flex-col p-4 sm:p-6 rounded-none shadow-2xl overflow-hidden my-auto"
+          className="bg-store-raised sm:border border-white/[0.12] w-full max-w-4xl h-full sm:h-auto sm:max-h-[90vh] flex flex-col p-4 sm:p-6 rounded-none shadow-2xl overflow-hidden my-auto"
           onClick={(e) => e.stopPropagation()}
         >
         {/* Cabecera Ortogonal */}
         <div className="flex items-center justify-between pb-3.5 border-b border-white/[0.08]">
           <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 bg-[#dc143c]"></span>
+            <span className="w-2.5 h-2.5 bg-store-action"></span>
             <div>
               <h3 className="font-headline text-sm sm:text-base font-bold uppercase text-white tracking-wider leading-none">
                 Mediateca Cloudinary // Reutilizar Fotos
               </h3>
-              <p className="font-mono text-[10px] text-[#ac8888] mt-1">
+              <p className="font-mono text-[10px] text-store-muted mt-1">
                 Catálogo global de fotos sin volver a subirlas ni duplicar almacenamiento.
               </p>
             </div>
@@ -211,7 +211,7 @@ export function MediaLibraryModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-none bg-[#201f1f] hover:bg-[#dc143c] text-[#ac8888] hover:text-white flex items-center justify-center text-xs font-mono transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-none bg-store-panel hover:bg-store-action text-store-muted hover:text-white flex items-center justify-center text-xs font-mono transition-colors cursor-pointer"
             title="Cerrar mediateca"
             aria-label="Cerrar mediateca"
           >
@@ -221,12 +221,12 @@ export function MediaLibraryModal({
 
         {/* Banner de Advertencia de Diagnóstico */}
         {warningMsg && (
-          <div className="bg-amber-950/40 border border-amber-600/40 px-3 py-2.5 my-2 font-mono text-[11px] text-amber-200 flex items-start gap-2">
-            <span className="material-symbols-outlined text-[16px] text-amber-400 shrink-0 mt-0.5">
+          <div className="bg-store-panel/40 border border-store-edge/40 px-3 py-2.5 my-2 font-mono text-[11px] text-store-accent flex items-start gap-2">
+            <span className="material-symbols-outlined text-[16px] text-store-accent shrink-0 mt-0.5">
               warning
             </span>
             <div className="flex-1 leading-relaxed">
-              <span className="font-bold text-amber-300">Aviso del servidor: </span>
+              <span className="font-bold text-store-accent">Aviso del servidor: </span>
               {warningMsg}
             </div>
           </div>
@@ -236,7 +236,7 @@ export function MediaLibraryModal({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 py-3 border-b border-white/[0.06]">
           {/* Input Buscador */}
           <div className="relative flex-1 min-w-0">
-            <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[#ac8888] text-[16px]">
+            <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-store-muted text-[16px]">
               search
             </span>
             <input
@@ -244,13 +244,13 @@ export function MediaLibraryModal({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por public_id o archivo..."
-              className="w-full bg-[#1c1b1b] text-white font-mono text-xs pl-8 pr-8 py-2 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+              className="w-full bg-store-panel text-white font-mono text-xs pl-8 pr-8 py-2 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#ac8888] hover:text-white font-mono text-xs"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-store-muted hover:text-white font-mono text-xs"
               >
                 ✕
               </button>
@@ -259,14 +259,14 @@ export function MediaLibraryModal({
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Selector de Carpeta */}
-            <div className="flex items-center gap-1 font-mono text-[11px] shrink-0 bg-[#1c1b1b] p-1 border border-white/[0.06]">
+            <div className="flex items-center gap-1 font-mono text-[11px] shrink-0 bg-store-panel p-1 border border-white/[0.06]">
               <button
                 type="button"
                 onClick={() => handleScopeChange('zairen/')}
                 className={`px-2 py-1 rounded-none uppercase transition-colors cursor-pointer ${
                   folderScope === 'zairen/'
                     ? 'bg-white text-black font-bold'
-                    : 'text-[#ac8888] hover:text-white'
+                    : 'text-store-muted hover:text-white'
                 }`}
                 title="Fotos de la marca en carpeta Zairen/products"
               >
@@ -281,7 +281,7 @@ export function MediaLibraryModal({
                 className={`px-2 py-1 rounded-none uppercase transition-colors cursor-pointer ${
                   folderScope === ''
                     ? 'bg-white text-black font-bold'
-                    : 'text-[#ac8888] hover:text-white'
+                    : 'text-store-muted hover:text-white'
                 }`}
                 title="Todas las fotos de Cloudinary"
               >
@@ -293,7 +293,7 @@ export function MediaLibraryModal({
             </div>
 
             {/* Filtros de Uso */}
-            <div className="flex items-center gap-1 font-mono text-[11px] shrink-0 bg-[#1c1b1b] p-1 border border-white/[0.06]">
+            <div className="flex items-center gap-1 font-mono text-[11px] shrink-0 bg-store-panel p-1 border border-white/[0.06]">
               {(['all', 'used', 'unused'] as const).map((mode) => (
                 <button
                   key={mode}
@@ -301,8 +301,8 @@ export function MediaLibraryModal({
                   onClick={() => setFilterUsed(mode)}
                   className={`px-2.5 py-1 rounded-none uppercase transition-colors cursor-pointer ${
                     filterUsed === mode
-                      ? 'bg-[#dc143c] text-white font-bold'
-                      : 'text-[#ac8888] hover:text-white'
+                      ? 'bg-store-action text-white font-bold'
+                      : 'text-store-muted hover:text-white'
                   }`}
                 >
                   {mode === 'all' ? 'Todas' : mode === 'used' ? 'En Uso' : 'Sin Usar'}
@@ -320,7 +320,7 @@ export function MediaLibraryModal({
               {Array.from({ length: 15 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="aspect-[3/4] bg-[#1c1b1b] border border-white/[0.04] rounded-none flex items-center justify-center"
+                  className="aspect-[3/4] bg-store-panel border border-white/[0.04] rounded-none flex items-center justify-center"
                 >
                   <span className="w-6 h-6 bg-white/[0.06] rounded-none"></span>
                 </div>
@@ -329,14 +329,14 @@ export function MediaLibraryModal({
           ) : errorMsg ? (
             /* Estado de Error con Reintento */
             <div className="py-12 text-center flex flex-col items-center justify-center space-y-3">
-              <span className="material-symbols-outlined text-[32px] text-[#dc143c]">
+              <span className="material-symbols-outlined text-[32px] text-store-accent">
                 cloud_off
               </span>
-              <p className="font-mono text-xs text-red-400 max-w-md">{errorMsg}</p>
+              <p className="font-mono text-xs text-store-accent max-w-md">{errorMsg}</p>
               <button
                 type="button"
                 onClick={() => fetchMedia()}
-                className="px-4 py-2 bg-[#201f1f] hover:bg-[#2a2a2a] text-white font-mono text-xs uppercase border border-white/[0.1] transition-colors cursor-pointer"
+                className="px-4 py-2 bg-store-panel hover:bg-store-panel text-white font-mono text-xs uppercase border border-white/[0.1] transition-colors cursor-pointer"
               >
                 Reintentar Conexión
               </button>
@@ -352,11 +352,11 @@ export function MediaLibraryModal({
                   <div
                     key={res.public_id}
                     onClick={() => toggleSelect(res.secure_url)}
-                    className={`relative aspect-[3/4] bg-[#0E0F11] border transition-all cursor-pointer overflow-hidden group select-none ${
+                    className={`relative aspect-[3/4] bg-store-surface border transition-all cursor-pointer overflow-hidden group select-none ${
                       isAlreadyInProduct
-                        ? 'border-emerald-600/50 opacity-40 cursor-not-allowed'
+                        ? 'border-store-edge/50 opacity-40 cursor-not-allowed'
                         : isSelectedNow
-                        ? 'border-[#dc143c] ring-2 ring-[#dc143c] scale-[0.98]'
+                        ? 'border-store-edge ring-2 ring-store-edge scale-[0.98]'
                         : 'border-white/[0.08] hover:border-white/30'
                     }`}
                   >
@@ -370,11 +370,11 @@ export function MediaLibraryModal({
                     {/* Badge de Uso */}
                     <div className="absolute top-1 left-1 flex flex-col gap-0.5">
                       {res.used_count > 0 ? (
-                        <span className="bg-black/80 backdrop-blur-xs text-[#FAF9F6] text-[9px] font-mono px-1 py-0.5 border border-white/10 font-bold">
+                        <span className="bg-black/80 backdrop-blur-xs text-store-text text-[9px] font-mono px-1 py-0.5 border border-white/10 font-bold">
                           {res.used_count} {res.used_count === 1 ? 'uso' : 'usos'}
                         </span>
                       ) : (
-                        <span className="bg-amber-950/80 text-amber-300 text-[9px] font-mono px-1 py-0.5 border border-amber-800/40 font-bold">
+                        <span className="bg-store-panel/80 text-store-accent text-[9px] font-mono px-1 py-0.5 border border-store-edge/40 font-bold">
                           Sin usar
                         </span>
                       )}
@@ -383,15 +383,15 @@ export function MediaLibraryModal({
                     {/* Estado de Selección */}
                     {isAlreadyInProduct && (
                       <div className="absolute inset-0 bg-black/60 flex items-center justify-center p-2 text-center">
-                        <span className="font-mono text-[10px] text-emerald-400 font-bold uppercase">
+                        <span className="font-mono text-[10px] text-store-accent font-bold uppercase">
                           ✓ En esta prenda
                         </span>
                       </div>
                     )}
 
                     {isSelectedNow && (
-                      <div className="absolute inset-0 bg-[#dc143c]/25 flex items-center justify-center">
-                        <span className="w-7 h-7 bg-[#dc143c] text-white flex items-center justify-center font-bold text-xs shadow-md">
+                      <div className="absolute inset-0 bg-store-action/25 flex items-center justify-center">
+                        <span className="w-7 h-7 bg-store-action text-white flex items-center justify-center font-bold text-xs shadow-md">
                           ✓
                         </span>
                       </div>
@@ -400,14 +400,14 @@ export function MediaLibraryModal({
                     {/* Overlay al pasar cursor si no está agregada */}
                     {!isAlreadyInProduct && !isSelectedNow && (
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="px-2 py-1 bg-white/20 hover:bg-[#dc143c] text-white text-[11px] font-mono uppercase font-bold">
+                        <span className="px-2 py-1 bg-white/20 hover:bg-store-action text-white text-[11px] font-mono uppercase font-bold">
                           + Elegir
                         </span>
                       </div>
                     )}
 
                     {/* Micro-nombre en pie de foto */}
-                    <div className="absolute bottom-0 inset-x-0 bg-black/80 px-1 py-0.5 text-[8px] font-mono text-[#ac8888] truncate">
+                    <div className="absolute bottom-0 inset-x-0 bg-black/80 px-1 py-0.5 text-[8px] font-mono text-store-muted truncate">
                       {res.public_id.split('/').pop()}
                     </div>
                   </div>
@@ -416,17 +416,17 @@ export function MediaLibraryModal({
             </div>
           ) : (
             <div className="py-12 text-center flex flex-col items-center justify-center space-y-3">
-              <span className="material-symbols-outlined text-[28px] text-[#ac8888]">
+              <span className="material-symbols-outlined text-[28px] text-store-muted">
                 photo_library
               </span>
-              <p className="font-mono text-xs text-[#ac8888]">
+              <p className="font-mono text-xs text-store-muted">
                 No se encontraron imágenes {folderScope ? 'en la carpeta Zairen/products' : 'en Cloudinary'}.
               </p>
               {folderScope === 'zairen/' && (
                 <button
                   type="button"
                   onClick={() => handleScopeChange('')}
-                  className="px-3.5 py-1.5 bg-[#201f1f] hover:bg-white hover:text-black text-white font-mono text-xs uppercase border border-white/[0.1] transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 bg-store-panel hover:bg-white hover:text-black text-white font-mono text-xs uppercase border border-white/[0.1] transition-colors cursor-pointer"
                 >
                   Explorar todo Cloudinary
                 </button>
@@ -441,7 +441,7 @@ export function MediaLibraryModal({
                 type="button"
                 onClick={() => fetchMedia(nextCursor, true)}
                 disabled={isLoadingMore}
-                className="px-5 py-2 bg-[#1c1b1b] hover:bg-[#201f1f] text-white font-mono text-xs uppercase tracking-wider border border-white/[0.08] hover:border-[#dc143c] transition-colors cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-store-panel hover:bg-store-panel text-white font-mono text-xs uppercase tracking-wider border border-white/[0.08] hover:border-store-edge transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isLoadingMore ? 'Cargando más fotos...' : '↓ Cargar más fotos de Cloudinary'}
               </button>
@@ -450,8 +450,8 @@ export function MediaLibraryModal({
         </div>
 
         {/* Footer con Acciones Fijo en Móvil */}
-        <div className="sticky bottom-0 z-20 bg-[#141416]/95 backdrop-blur-md -mx-4 sm:-mx-6 px-4 sm:px-6 pt-3 pb-3 border-t border-white/[0.08] flex items-center justify-between gap-3">
-          <div className="font-mono text-xs text-[#ac8888]">
+        <div className="sticky bottom-0 z-20 bg-store-raised/95 backdrop-blur-md -mx-4 sm:-mx-6 px-4 sm:px-6 pt-3 pb-3 border-t border-white/[0.08] flex items-center justify-between gap-3">
+          <div className="font-mono text-xs text-store-muted">
             {selectedUrls.length > 0 ? (
               <span className="text-white font-bold">
                 {selectedUrls.length} {selectedUrls.length === 1 ? 'foto elegida' : 'fotos elegidas'}
@@ -465,7 +465,7 @@ export function MediaLibraryModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-[#201f1f] hover:bg-[#2a2a2a] text-[#ac8888] hover:text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border border-white/[0.08]"
+              className="px-4 py-2 bg-store-panel hover:bg-store-panel text-store-muted hover:text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border border-white/[0.08]"
             >
               Cancelar
             </button>
@@ -473,7 +473,7 @@ export function MediaLibraryModal({
               type="button"
               onClick={handleConfirmSelection}
               disabled={selectedUrls.length === 0}
-              className="px-5 py-2 bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed border border-[#dc143c]"
+              className="px-5 py-2 bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed border border-store-edge"
             >
               Agregar a la Prenda ({selectedUrls.length})
             </button>

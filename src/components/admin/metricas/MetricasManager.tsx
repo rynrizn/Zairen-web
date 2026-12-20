@@ -216,8 +216,8 @@ export function MetricasManager() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/[0.06] print:border-black">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 bg-[#dc143c] animate-pulse"></span>
-            <span className="font-mono text-xs text-[#ac8888] uppercase tracking-wider">
+            <span className="w-2 h-2 bg-store-action animate-pulse"></span>
+            <span className="font-mono text-xs text-store-muted uppercase tracking-wider">
               ANALÍTICA AVANZADA // SISTEMA DE REPORTES
             </span>
           </div>
@@ -229,14 +229,14 @@ export function MetricasManager() {
         {/* Acciones y Selectores */}
         <div className="flex flex-wrap items-center gap-3 print:hidden">
           {/* Selector de Período 1 Semana vs 1 Mes */}
-          <div className="flex items-center bg-[#141416] p-1 border border-white/[0.08]">
+          <div className="flex items-center bg-store-raised p-1 border border-white/[0.08]">
             <button
               type="button"
               onClick={() => setPeriod('7D')}
               className={`px-4 py-2 font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer ${
                 period === '7D'
-                  ? 'bg-[#dc143c] text-white shadow-[0_0_12px_rgba(220,20,60,0.5)]'
-                  : 'text-[#ac8888] hover:text-white'
+                  ? 'bg-store-action text-white shadow-none'
+                  : 'text-store-muted hover:text-white'
               }`}
             >
               1 Semana (7D)
@@ -246,8 +246,8 @@ export function MetricasManager() {
               onClick={() => setPeriod('30D')}
               className={`px-4 py-2 font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer ${
                 period === '30D'
-                  ? 'bg-[#dc143c] text-white shadow-[0_0_12px_rgba(220,20,60,0.5)]'
-                  : 'text-[#ac8888] hover:text-white'
+                  ? 'bg-store-action text-white shadow-none'
+                  : 'text-store-muted hover:text-white'
               }`}
             >
               1 Mes (30D)
@@ -258,9 +258,9 @@ export function MetricasManager() {
           <button
             type="button"
             onClick={handleExportCSV}
-            className="px-4 py-2 bg-[#1c1b1b] hover:bg-[#262525] text-white border border-white/[0.1] font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer hover:border-[#dc143c]"
+            className="px-4 py-2 bg-store-panel hover:bg-[#262525] text-white border border-white/[0.1] font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer hover:border-store-edge"
           >
-            <span className="material-symbols-outlined text-[16px] text-emerald-400">table_view</span>
+            <span className="material-symbols-outlined text-[16px] text-store-accent">table_view</span>
             <span>Exportar CSV</span>
           </button>
 
@@ -268,7 +268,7 @@ export function MetricasManager() {
           <button
             type="button"
             onClick={handleExportPDF}
-            className="px-4 py-2 bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase tracking-wider font-bold flex items-center gap-2 transition-all cursor-pointer shadow-[0_4px_16px_rgba(220,20,60,0.4)]"
+            className="px-4 py-2 bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase tracking-wider font-bold flex items-center gap-2 transition-all cursor-pointer shadow-none"
           >
             <span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
             <span>Exportar PDF</span>
@@ -279,75 +279,75 @@ export function MetricasManager() {
       {/* 2. Cuadrícula de KPIs Clave */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Ingresos Totales */}
-        <div className="p-6 bg-[#141416] border border-[#201f1f] relative overflow-hidden group">
-          <div className="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mb-2 flex items-center justify-between">
+        <div className="p-6 bg-store-raised border border-store-border relative overflow-hidden group">
+          <div className="text-xs font-mono text-store-muted uppercase tracking-widest mb-2 flex items-center justify-between">
             <span>Ingresos Brutos</span>
-            <span className="material-symbols-outlined text-[#dc143c] text-[18px]">payments</span>
+            <span className="material-symbols-outlined text-store-accent text-[18px]">payments</span>
           </div>
-          <div className="text-2xl md:text-3xl font-bold font-mono text-[#FAF9F6]">
+          <div className="text-2xl md:text-3xl font-bold font-mono text-store-text">
             {current.totalRevenueStr}
           </div>
-          <div className="text-xs font-mono text-emerald-400 mt-2 flex items-center gap-1.5">
+          <div className="text-xs font-mono text-store-accent mt-2 flex items-center gap-1.5">
             <span>↑ {current.revenueChangePercent}</span>
-            <span className="text-[#8F8F8C]">vs ciclo anterior</span>
+            <span className="text-store-muted">vs ciclo anterior</span>
           </div>
         </div>
 
         {/* KPI 2: Órdenes Totales */}
-        <div className="p-6 bg-[#141416] border border-[#201f1f] relative overflow-hidden group">
-          <div className="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mb-2 flex items-center justify-between">
+        <div className="p-6 bg-store-raised border border-store-border relative overflow-hidden group">
+          <div className="text-xs font-mono text-store-muted uppercase tracking-widest mb-2 flex items-center justify-between">
             <span>Pedidos Confirmados</span>
-            <span className="material-symbols-outlined text-blue-400 text-[18px]">shopping_bag</span>
+            <span className="material-symbols-outlined text-store-accent text-[18px]">shopping_bag</span>
           </div>
-          <div className="text-2xl md:text-3xl font-bold font-mono text-[#FAF9F6]">
+          <div className="text-2xl md:text-3xl font-bold font-mono text-store-text">
             {current.totalOrders} órdenes
           </div>
-          <div className="text-xs font-mono text-[#8F8F8C] mt-2">
+          <div className="text-xs font-mono text-store-muted mt-2">
             <span>En periodo seleccionado</span>
           </div>
         </div>
 
         {/* KPI 3: Ticket Promedio */}
-        <div className="p-6 bg-[#141416] border border-[#201f1f] relative overflow-hidden group">
-          <div className="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mb-2 flex items-center justify-between">
+        <div className="p-6 bg-store-raised border border-store-border relative overflow-hidden group">
+          <div className="text-xs font-mono text-store-muted uppercase tracking-widest mb-2 flex items-center justify-between">
             <span>Ticket Promedio (AOV)</span>
-            <span className="material-symbols-outlined text-amber-400 text-[18px]">query_stats</span>
+            <span className="material-symbols-outlined text-store-accent text-[18px]">query_stats</span>
           </div>
-          <div className="text-2xl md:text-3xl font-bold font-mono text-[#FAF9F6]">
+          <div className="text-2xl md:text-3xl font-bold font-mono text-store-text">
             {current.averageOrderValue}
           </div>
-          <div className="text-xs font-mono text-[#8F8F8C] mt-2">
+          <div className="text-xs font-mono text-store-muted mt-2">
             <span>Gasto medio por cliente</span>
           </div>
         </div>
 
         {/* KPI 4: Tasa de Conversión */}
-        <div className="p-6 bg-[#141416] border border-[#201f1f] relative overflow-hidden group">
-          <div className="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mb-2 flex items-center justify-between">
+        <div className="p-6 bg-store-raised border border-store-border relative overflow-hidden group">
+          <div className="text-xs font-mono text-store-muted uppercase tracking-widest mb-2 flex items-center justify-between">
             <span>Conversión del Catálogo</span>
-            <span className="material-symbols-outlined text-emerald-400 text-[18px]">verified</span>
+            <span className="material-symbols-outlined text-store-accent text-[18px]">verified</span>
           </div>
-          <div className="text-2xl md:text-3xl font-bold font-mono text-emerald-400">
+          <div className="text-2xl md:text-3xl font-bold font-mono text-store-accent">
             {current.conversionRate}
           </div>
-          <div className="text-xs font-mono text-[#8F8F8C] mt-2">
+          <div className="text-xs font-mono text-store-muted mt-2">
             <span>Visitas convertidas a WhatsApp</span>
           </div>
         </div>
       </div>
 
       {/* 3. Gráfica Interactiva de Ventas */}
-      <div className="p-6 bg-[#141416] border border-[#201f1f] space-y-6">
+      <div className="p-6 bg-store-raised border border-store-border space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="text-[10px] font-mono text-[#ac8888] uppercase tracking-wider block">
+            <span className="text-[10px] font-mono text-store-muted uppercase tracking-wider block">
               COMPORTAMIENTO TEMPORAL
             </span>
             <h3 className="font-headline text-lg font-bold text-white uppercase tracking-wider">
               Flujo de Ventas ({current.timeframe})
             </h3>
           </div>
-          <span className="text-xs font-mono text-[#ac8888]">
+          <span className="text-xs font-mono text-store-muted">
             Total acumulado: <strong className="text-white">{current.totalRevenueStr}</strong>
           </span>
         </div>
@@ -361,19 +361,19 @@ export function MetricasManager() {
                 {/* Tooltip Hover */}
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity text-center text-[10px] font-mono text-white bg-[#0e0e0e] px-2 py-1 border border-white/[0.1] shadow-lg whitespace-nowrap mb-1">
                   <div>Bs {bar.amount}</div>
-                  <div className="text-[#ac8888]">{bar.orders} pedidos</div>
+                  <div className="text-store-muted">{bar.orders} pedidos</div>
                 </div>
 
                 {/* Barra */}
-                <div className="w-full bg-[#1c1b1b] overflow-hidden h-full flex items-end">
+                <div className="w-full bg-store-panel overflow-hidden h-full flex items-end">
                   <div
-                    className="w-full bg-gradient-to-t from-[#dc143c] to-[#ff2d55] transition-all duration-500 group-hover:brightness-125 shadow-[0_0_8px_rgba(220,20,60,0.3)]"
+                    className="w-full bg-gradient-to-t from-store-action to-store-action-hover transition-all duration-500 group-hover:brightness-125 shadow-none"
                     style={{ height: `${heightPercent}%` }}
                   />
                 </div>
 
                 {/* Etiqueta */}
-                <span className="text-[11px] font-mono text-[#ac8888] group-hover:text-white transition-colors">
+                <span className="text-[11px] font-mono text-store-muted group-hover:text-white transition-colors">
                   {bar.label}
                 </span>
               </div>
@@ -385,17 +385,17 @@ export function MetricasManager() {
       {/* 4. Tablas Detalladas: Top Prendas & Categorías */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Top Prendas (2 columnas) */}
-        <div className="lg:col-span-2 p-6 bg-[#141416] border border-[#201f1f] space-y-4">
+        <div className="lg:col-span-2 p-6 bg-store-raised border border-store-border space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
             <div>
-              <span className="text-[10px] font-mono text-[#dc143c] uppercase tracking-widest font-bold block">
+              <span className="text-[10px] font-mono text-store-accent uppercase tracking-widest font-bold block">
                 RANKING COMERCIAL
               </span>
               <h3 className="text-base font-bold font-headline uppercase text-white">
                 Prendas Más Vendidas ({current.timeframe})
               </h3>
             </div>
-            <span className="text-[10px] font-mono text-[#ac8888]">Por volumen facturado</span>
+            <span className="text-[10px] font-mono text-store-muted">Por volumen facturado</span>
           </div>
 
           <div className="space-y-3">
@@ -403,17 +403,17 @@ export function MetricasManager() {
               current.topProducts.map((p) => (
                 <div
                   key={p.sku}
-                  className="flex items-center justify-between gap-3 p-3.5 bg-[#1c1b1b] hover:bg-[#242323] transition-all border border-white/[0.04]"
+                  className="flex items-center justify-between gap-3 p-3.5 bg-store-panel hover:bg-[#242323] transition-all border border-white/[0.04]"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-mono text-xs font-bold text-[#dc143c] w-6 shrink-0">
+                    <span className="font-mono text-xs font-bold text-store-accent w-6 shrink-0">
                       {p.rank}
                     </span>
                     <div className="min-w-0">
                       <h4 className="font-headline text-xs font-bold uppercase text-white truncate">
                         {p.name}
                       </h4>
-                      <span className="text-[10px] font-mono text-[#ac8888]">{p.sku}</span>
+                      <span className="text-[10px] font-mono text-store-muted">{p.sku}</span>
                     </div>
                   </div>
 
@@ -422,21 +422,21 @@ export function MetricasManager() {
                       <span className="font-mono text-xs font-bold text-white block">
                         {p.sold} uds
                       </span>
-                      <span className="text-[10px] font-mono text-[#ac8888]">
+                      <span className="text-[10px] font-mono text-store-muted">
                         {p.sharePercent}
                       </span>
                     </div>
                     <div>
-                      <span className="font-mono text-xs font-bold text-emerald-400 block">
+                      <span className="font-mono text-xs font-bold text-store-accent block">
                         {p.revenueStr}
                       </span>
-                      <span className="text-[10px] font-mono text-[#ac8888]">Subtotal</span>
+                      <span className="text-[10px] font-mono text-store-muted">Subtotal</span>
                     </div>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="text-center py-8 text-xs font-mono text-[#ac8888]">
+              <div className="text-center py-8 text-xs font-mono text-store-muted">
                 No hay ventas de prendas registradas en este período.
               </div>
             )}
@@ -444,9 +444,9 @@ export function MetricasManager() {
         </div>
 
         {/* Distribución por Categorías (1 columna) */}
-        <div className="p-6 bg-[#141416] border border-[#201f1f] space-y-4">
+        <div className="p-6 bg-store-raised border border-store-border space-y-4">
           <div className="pb-3 border-b border-white/[0.06]">
-            <span className="text-[10px] font-mono text-[#ac8888] uppercase tracking-wider block">
+            <span className="text-[10px] font-mono text-store-muted uppercase tracking-wider block">
               SEGMENTACIÓN
             </span>
             <h3 className="text-base font-bold font-headline uppercase text-white">
@@ -460,21 +460,21 @@ export function MetricasManager() {
                 <div key={idx} className="space-y-1.5">
                   <div className="flex justify-between text-xs font-mono">
                     <span className="text-white font-medium">{cat.category}</span>
-                    <span className="text-[#ac8888]">{cat.share}%</span>
+                    <span className="text-store-muted">{cat.share}%</span>
                   </div>
-                  <div className="w-full bg-[#1c1b1b] h-2 overflow-hidden">
+                  <div className="w-full bg-store-panel h-2 overflow-hidden">
                     <div
-                      className="h-full bg-[#dc143c]"
+                      className="h-full bg-store-action"
                       style={{ width: `${Math.max(cat.share, 2)}%` }}
                     />
                   </div>
-                  <span className="text-[10px] font-mono text-[#ac8888] block text-right">
+                  <span className="text-[10px] font-mono text-store-muted block text-right">
                     {cat.amount}
                   </span>
                 </div>
               ))
             ) : (
-              <div className="text-center py-8 text-xs font-mono text-[#ac8888]">
+              <div className="text-center py-8 text-xs font-mono text-store-muted">
                 Sin datos de categorías registradas.
               </div>
             )}

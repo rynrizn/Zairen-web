@@ -132,14 +132,14 @@ export function GestionColeccionesModal({
       aria-modal="true"
       className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-hidden overscroll-contain"
     >
-      <div className="relative w-full max-w-2xl bg-[#0e0e10] border border-[#201f1f] shadow-2xl p-6 text-white max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-[#0e0e10] border border-store-border shadow-2xl p-6 text-white max-h-[90vh] flex flex-col">
         {/* Acento superior carmesí */}
-        <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#dc143c] via-[#ff2d55] to-[#dc143c]"></div>
+        <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-store-action via-store-action-hover to-store-action"></div>
 
         {/* Cabecera */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#201f1f]">
+        <div className="flex items-center justify-between pb-4 border-b border-store-border">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 bg-[#dc143c] inline-block"></span>
+            <span className="w-2.5 h-2.5 bg-store-action inline-block"></span>
             <h2 className="font-display text-base font-bold uppercase tracking-tight">
               Gestión y Eliminación Segura de Colecciones
             </h2>
@@ -147,16 +147,16 @@ export function GestionColeccionesModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-none bg-[#1c1b1b] hover:bg-[#dc143c] text-[#ac8888] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-none bg-store-panel hover:bg-store-action text-store-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             ✕
           </button>
         </div>
 
         {/* Resumen de estado de prendas huérfanas */}
-        <div className="py-3 px-4 my-4 bg-[#141416] border border-white/[0.06] flex items-center justify-between text-xs font-mono">
-          <span className="text-[#ac8888]">Prendas en estado "Sin colección":</span>
-          <span className="px-2 py-0.5 font-bold bg-amber-950/80 text-amber-300 border border-amber-600/40">
+        <div className="py-3 px-4 my-4 bg-store-raised border border-white/[0.06] flex items-center justify-between text-xs font-mono">
+          <span className="text-store-muted">Prendas en estado "Sin colección":</span>
+          <span className="px-2 py-0.5 font-bold bg-store-panel/80 text-store-accent border border-store-edge/40">
             {sinColeccionCount} prendas (Ocultas del catálogo público)
           </span>
         </div>
@@ -164,11 +164,11 @@ export function GestionColeccionesModal({
         {/* Lista de colecciones con scroll */}
         <div className="flex-1 overflow-y-auto space-y-3 pr-1">
           {isLoading ? (
-            <div className="py-12 text-center text-xs font-mono text-[#ac8888] animate-pulse">
+            <div className="py-12 text-center text-xs font-mono text-store-muted animate-pulse">
               Cargando colecciones y existencias...
             </div>
           ) : colecciones.length === 0 ? (
-            <div className="py-12 text-center text-xs font-mono text-[#ac8888]">
+            <div className="py-12 text-center text-xs font-mono text-store-muted">
               No existen colecciones registradas.
             </div>
           ) : (
@@ -180,30 +180,30 @@ export function GestionColeccionesModal({
               return (
                 <div
                   key={col.id}
-                  className="p-3.5 bg-[#141416] border border-[#201f1f] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-white/10 transition-colors"
+                  className="p-3.5 bg-store-raised border border-store-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-white/10 transition-colors"
                 >
                   <div className="space-y-1 min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-display text-sm font-bold uppercase tracking-tight text-[#FAF9F6]">
+                      <h3 className="font-display text-sm font-bold uppercase tracking-tight text-store-text">
                         {col.nombre}
                       </h3>
                       {tieneDisponibles && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-emerald-950/80 text-emerald-400 border border-emerald-600/40">
+                        <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-store-panel/80 text-store-accent border border-store-edge/40">
                           {col.productosConStock} con stock ({col.stockTotal} uds)
                         </span>
                       )}
                       {tieneAgotados && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-amber-950/80 text-amber-300 border border-amber-600/40">
+                        <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-store-panel/80 text-store-accent border border-store-edge/40">
                           {col.totalProductos} agotadas (0 stock)
                         </span>
                       )}
                       {estaVacia && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-[#1f1f23] text-[#8F8F8C] border border-white/[0.08]">
+                        <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-[#1f1f23] text-store-muted border border-white/[0.08]">
                           Vacía
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] font-mono text-[#ac8888]">
+                    <p className="text-[10px] font-mono text-store-muted">
                       Slug: <span className="text-white/60">{col.slug}</span> • Total prendas: {col.totalProductos}
                     </p>
                   </div>
@@ -215,8 +215,8 @@ export function GestionColeccionesModal({
                       onClick={() => handleDelete(col)}
                       className={`px-3 py-1.5 text-xs font-mono font-bold uppercase transition-all flex items-center gap-1.5 cursor-pointer border ${
                         tieneDisponibles
-                          ? 'bg-[#1c1b1b] hover:bg-[#7f1d1d] text-[#f87171] border-[#7f1d1d]/60'
-                          : 'bg-[#7f1d1d] hover:bg-[#b91c1c] text-white border-[#ef4444]'
+                          ? 'bg-store-panel hover:bg-store-panel text-store-accent border-store-edge/60'
+                          : 'bg-store-panel hover:bg-store-action text-white border-store-edge'
                       }`}
                       title={
                         tieneDisponibles
@@ -238,21 +238,21 @@ export function GestionColeccionesModal({
 
         {/* Modal de Advertencia / Bloqueo Detallado */}
         {bloqueoData && (
-          <div className="mt-4 p-4 bg-[#1f1212] border border-[#dc143c]/60 space-y-3">
-            <div className="flex items-center gap-2 text-[#f87171]">
+          <div className="mt-4 p-4 bg-[#1f1212] border border-store-edge/60 space-y-3">
+            <div className="flex items-center gap-2 text-store-accent">
               <span className="material-symbols-outlined text-[20px]">warning</span>
               <h4 className="font-display text-xs font-bold uppercase tracking-tight">
                 Eliminación Bloqueada: Colección "{bloqueoData.nombre}"
               </h4>
             </div>
-            <p className="text-xs font-body text-[#e5e2e1] leading-relaxed">
+            <p className="text-xs font-body text-store-text leading-relaxed">
               Esta colección no se puede eliminar porque contiene prendas con stock disponible para la venta. Para mantener la integridad del catálogo, mueve las siguientes prendas a otra colección antes de intentar eliminarla:
             </p>
             <div className="max-h-28 overflow-y-auto bg-black/40 p-2 border border-white/[0.04] space-y-1">
               {bloqueoData.detalles.map((p) => (
-                <div key={p.id} className="flex justify-between text-xs font-mono text-[#ac8888]">
+                <div key={p.id} className="flex justify-between text-xs font-mono text-store-muted">
                   <span className="truncate pr-2">• {p.nombre}</span>
-                  <span className="text-emerald-400 font-bold shrink-0">{p.stock} uds disponibles</span>
+                  <span className="text-store-accent font-bold shrink-0">{p.stock} uds disponibles</span>
                 </div>
               ))}
             </div>
@@ -260,7 +260,7 @@ export function GestionColeccionesModal({
               <button
                 type="button"
                 onClick={() => setBloqueoData(null)}
-                className="px-3 py-1 bg-[#2a2a2a] hover:bg-white text-white hover:text-black font-mono text-xs font-bold uppercase cursor-pointer"
+                className="px-3 py-1 bg-store-panel hover:bg-white text-white hover:text-black font-mono text-xs font-bold uppercase cursor-pointer"
               >
                 Entendido
               </button>
@@ -269,11 +269,11 @@ export function GestionColeccionesModal({
         )}
 
         {/* Pie */}
-        <div className="pt-4 border-t border-[#201f1f] flex justify-end">
+        <div className="pt-4 border-t border-store-border flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-[#FAF9F6] hover:bg-[#dc143c] text-black hover:text-white font-mono text-xs font-bold uppercase transition-colors cursor-pointer"
+            className="px-4 py-2 bg-store-text hover:bg-store-action text-black hover:text-white font-mono text-xs font-bold uppercase transition-colors cursor-pointer"
           >
             Cerrar
           </button>

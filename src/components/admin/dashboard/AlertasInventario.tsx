@@ -90,17 +90,17 @@ export function AlertasInventario() {
   };
 
   return (
-    <div className="p-6 rounded-none bg-[#1c1b1b]/90 backdrop-blur-md border border-white/[0.08] shadow-xl space-y-4">
+    <div className="p-6 rounded-none bg-store-panel/90 backdrop-blur-md border border-white/[0.08] shadow-xl space-y-4">
       <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-none bg-[#f87171] animate-ping"></span>
-          <h3 className="text-sm font-bold font-headline uppercase text-[#e5e2e1]">
+          <span className="w-2 h-2 rounded-none bg-store-action animate-ping"></span>
+          <h3 className="text-sm font-bold font-headline uppercase text-store-text">
             Alertas de Stock Crítico
           </h3>
         </div>
         <a
           href="/admin/inventario"
-          className="text-xs font-mono text-[#dc143c] hover:underline"
+          className="text-xs font-mono text-store-accent hover:underline"
         >
           Gestionar Matriz →
         </a>
@@ -108,20 +108,20 @@ export function AlertasInventario() {
 
       <div className="divide-y divide-white/[0.04]">
         {loading ? (
-          <div className="text-center py-6 text-xs font-mono text-[#ac8888] animate-pulse">
+          <div className="text-center py-6 text-xs font-mono text-store-muted animate-pulse">
             Verificando niveles de inventario...
           </div>
         ) : alerts.length > 0 ? (
           alerts.map((item) => (
             <div key={item.id} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
               <div>
-                <h4 className="font-display text-xs font-bold uppercase text-[#e5e2e1]">
+                <h4 className="font-display text-xs font-bold uppercase text-store-text">
                   {item.name}
                 </h4>
                 <div className="flex items-center gap-2 mt-0.5 text-[10px] font-mono">
-                  <span className="text-[#ac8888]">{item.sku}</span>
-                  <span className="text-[#ffb3b3]">TALLA: {item.size}</span>
-                  <span className={item.currentStock === 0 ? 'text-[#f87171] font-bold' : 'text-[#fbbf24]'}>
+                  <span className="text-store-muted">{item.sku}</span>
+                  <span className="text-store-accent">TALLA: {item.size}</span>
+                  <span className={item.currentStock === 0 ? 'text-store-accent font-bold' : 'text-store-accent'}>
                     {item.currentStock === 0 ? 'AGOTADO (0 uds)' : `${item.currentStock} uds restantes`}
                   </span>
                 </div>
@@ -130,14 +130,14 @@ export function AlertasInventario() {
               <button
                 type="button"
                 onClick={() => handleRestock(item)}
-                className="px-3 py-1.5 rounded-none bg-[#201f1f] hover:bg-[#dc143c] text-[#e5e2e1] hover:text-white border border-white/[0.06] text-xs font-mono font-bold transition-all cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 rounded-none bg-store-panel hover:bg-store-action text-store-text hover:text-white border border-white/[0.06] text-xs font-mono font-bold transition-all cursor-pointer whitespace-nowrap"
               >
                 + Reponer
               </button>
             </div>
           ))
         ) : (
-          <div className="text-center py-6 text-xs font-mono text-emerald-400">
+          <div className="text-center py-6 text-xs font-mono text-store-accent">
             ✓ Todos los SKUs tienen stock por encima del umbral mínimo.
           </div>
         )}

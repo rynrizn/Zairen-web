@@ -37,39 +37,39 @@ const topProducts = [
 
 export function TopVendidos() {
   return (
-    <div className="p-6 rounded-none bg-[#1c1b1b]/90 backdrop-blur-md border border-white/[0.08] shadow-xl space-y-4">
+    <div className="p-6 rounded-none bg-store-panel/90 backdrop-blur-md border border-white/[0.08] shadow-xl space-y-4">
       <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
         <div>
-          <span className="text-[10px] font-mono text-[#dc143c] uppercase tracking-widest font-bold block">
+          <span className="text-[10px] font-mono text-store-accent uppercase tracking-widest font-bold block">
             RANKING COMERCIAL
           </span>
-          <h3 className="text-sm font-bold font-headline uppercase text-[#e5e2e1]">
+          <h3 className="text-sm font-bold font-headline uppercase text-store-text">
             Prendas Más Vendidas
           </h3>
         </div>
-        <span className="text-[10px] font-mono text-[#ac8888]">Últimos 30 días</span>
+        <span className="text-[10px] font-mono text-store-muted">Últimos 30 días</span>
       </div>
 
       <div className="space-y-3">
         {topProducts.map((p) => (
           <div
             key={p.sku}
-            className="flex items-center justify-between gap-3 p-3 rounded-none bg-[#201f1f] hover:bg-[#2a2a2a] transition-all border border-white/[0.03]"
+            className="flex items-center justify-between gap-3 p-3 rounded-none bg-store-panel hover:bg-store-panel transition-all border border-white/[0.03]"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="font-mono text-xs font-bold text-[#dc143c] w-6 shrink-0">
+              <span className="font-mono text-xs font-bold text-store-accent w-6 shrink-0">
                 {p.rank}
               </span>
               <img
                 src={p.image}
                 alt={p.name}
-                className="w-10 h-12 object-cover rounded-none bg-[#141416] shrink-0 border border-white/[0.06]"
+                className="w-10 h-12 object-cover rounded-none bg-store-raised shrink-0 border border-white/[0.06]"
               />
               <div className="min-w-0">
-                <h4 className="font-display text-xs font-bold uppercase text-[#e5e2e1] truncate">
+                <h4 className="font-display text-xs font-bold uppercase text-store-text truncate">
                   {p.name}
                 </h4>
-                <span className="text-[10px] font-mono text-[#ac8888]">{p.sku}</span>
+                <span className="text-[10px] font-mono text-store-muted">{p.sku}</span>
               </div>
             </div>
 
@@ -77,7 +77,7 @@ export function TopVendidos() {
               <span className="font-mono text-xs font-bold text-white block">
                 {p.sold} uds
               </span>
-              <span className="text-[10px] font-mono text-emerald-400">
+              <span className="text-[10px] font-mono text-store-accent">
                 {p.revenue}
               </span>
             </div>

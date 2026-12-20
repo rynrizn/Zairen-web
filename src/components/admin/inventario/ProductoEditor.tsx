@@ -564,34 +564,34 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
   };
 
   return (
-    <div className="bg-[#141416] rounded-none relative flex flex-col h-full sm:h-auto sm:max-h-[92vh] w-full max-w-full overflow-hidden shadow-2xl border border-[#2A2A2A]">
+    <div className="bg-store-raised rounded-none relative flex flex-col h-full sm:h-auto sm:max-h-[92vh] w-full max-w-full overflow-hidden shadow-2xl border border-store-border">
       {/* Indicador carmesí superior */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#dc143c] via-[#ff2d55] to-[#dc143c] z-20"></div>
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-store-action via-store-action-hover to-store-action z-20"></div>
 
       {/* Header del Formulario (Fijo) */}
-      <div className="shrink-0 px-4 sm:px-6 pt-4 pb-3 border-b border-white/[0.08] flex items-center justify-between bg-[#141416] z-10">
+      <div className="shrink-0 px-4 sm:px-6 pt-4 pb-3 border-b border-white/[0.08] flex items-center justify-between bg-store-raised z-10">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-none bg-[#dc143c]/20 flex items-center justify-center text-[#dc143c]">
+          <div className="w-8 h-8 rounded-none bg-store-action/20 flex items-center justify-center text-store-accent">
             <span className="material-symbols-outlined text-[18px]">edit_document</span>
           </div>
           <div>
-            <span className="font-mono text-[10px] text-[#dc143c] uppercase tracking-widest block leading-none">
+            <span className="font-mono text-[10px] text-store-accent uppercase tracking-widest block leading-none">
               {product ? 'MODAL DE EDICIÓN // ZAIREN CORE' : 'NUEVO REGISTRO // ZAIREN CORE'}
             </span>
-            <h2 className="font-headline text-lg font-bold text-[#e5e2e1] uppercase mt-0.5">
-              {nombre || 'NUEVA PRENDA'} <span className="text-[#dc143c] font-mono text-xs">// {sku}</span>
+            <h2 className="font-headline text-lg font-bold text-store-text uppercase mt-0.5">
+              {nombre || 'NUEVA PRENDA'} <span className="text-store-accent font-mono text-xs">// {sku}</span>
             </h2>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-none bg-[#2a2a2a] font-mono text-[11px] text-[#ffb3b3]">
+          <span className="px-2.5 py-0.5 rounded-none bg-store-panel font-mono text-[11px] text-store-accent">
             {product ? `ID: ${product.id}` : 'NUEVO REGISTRO'}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-none bg-[#2a2a2a] hover:bg-[#dc143c] text-[#e5e2e1] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-none bg-store-panel hover:bg-store-action text-store-text hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             title="Cerrar modal"
           >
             ✕
@@ -609,7 +609,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
           <div className="md:col-span-7 space-y-5">
             {/* 1. Nombre del Producto */}
             <div>
-              <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider block mb-1">
+              <label className="font-mono text-xs text-store-muted uppercase tracking-wider block mb-1">
                 Nombre del Producto *
               </label>
               <input
@@ -617,7 +617,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
                 placeholder="Ej: Samurai Mecha Kanji // Oversized Tee"
-                className="w-full bg-[#1c1b1b] text-white font-sans text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                className="w-full bg-store-panel text-white font-sans text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
                 required
               />
             </div>
@@ -625,10 +625,10 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
             {/* 2. Galería de Fotos */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider">
+                <label className="font-mono text-xs text-store-muted uppercase tracking-wider">
                   Fotos de la Prenda ({imagenes.length}/5)
                 </label>
-                <span className="font-mono text-[10px] text-[#dc143c]">
+                <span className="font-mono text-[10px] text-store-accent">
                   ★ La 1ra es frontal, 2da dorsal
                 </span>
               </div>
@@ -647,9 +647,9 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isUploading || imagenes.length >= 5}
-                  className="flex-1 py-2.5 px-4 bg-[#201f1f] hover:bg-[#2a2a2a] border border-white/[0.08] text-white font-mono text-xs uppercase rounded-none flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-50"
+                  className="flex-1 py-2.5 px-4 bg-store-panel hover:bg-store-panel border border-white/[0.08] text-white font-mono text-xs uppercase rounded-none flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-50"
                 >
-                  <span className="material-symbols-outlined text-[16px] text-[#dc143c]">
+                  <span className="material-symbols-outlined text-[16px] text-store-accent">
                     cloud_upload
                   </span>
                   <span>{isUploading ? 'Convirtiendo WebP...' : 'Subir Fotos (.webp)'}</span>
@@ -659,10 +659,10 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                   type="button"
                   onClick={openMediaLibrary}
                   disabled={imagenes.length >= 5}
-                  className="py-2.5 px-3.5 bg-[#141416] hover:bg-[#1c1b1b] border border-[#dc143c]/40 hover:border-[#dc143c] text-[#ffb3b3] hover:text-white font-mono text-xs uppercase rounded-none flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="py-2.5 px-3.5 bg-store-raised hover:bg-store-panel border border-store-edge/40 hover:border-store-edge text-store-accent hover:text-white font-mono text-xs uppercase rounded-none flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   title="Reutilizar fotos existentes de Cloudinary"
                 >
-                  <span className="material-symbols-outlined text-[16px] text-[#dc143c]">
+                  <span className="material-symbols-outlined text-[16px] text-store-accent">
                     photo_library
                   </span>
                   <span>Mediateca</span>
@@ -676,12 +676,12 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                   value={inputUrl}
                   onChange={(e) => setInputUrl(e.target.value)}
                   placeholder="O ingresa URL externa..."
-                  className="flex-1 bg-[#1c1b1b] text-white font-mono text-xs px-3 py-2 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                  className="flex-1 bg-store-panel text-white font-mono text-xs px-3 py-2 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleAddUrl}
-                  className="px-4 bg-[#201f1f] hover:bg-[#2a2a2a] text-[#FAF9F6] text-xs font-mono rounded-none border border-white/[0.08] cursor-pointer"
+                  className="px-4 bg-store-panel hover:bg-store-panel text-store-text text-xs font-mono rounded-none border border-white/[0.08] cursor-pointer"
                 >
                   + Añadir
                 </button>
@@ -692,16 +692,16 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                 {imagenes.map((img, idx) => (
                   <div
                     key={`${img}-${idx}`}
-                    className="relative aspect-[3/4] bg-[#0E0F11] border border-white/[0.1] rounded-none overflow-hidden group"
+                    className="relative aspect-[3/4] bg-store-surface border border-white/[0.1] rounded-none overflow-hidden group"
                   >
                     <img src={img} alt="" className="w-full h-full object-cover" />
                     {idx === 0 && (
-                      <span className="absolute top-1 left-1 bg-[#dc143c] text-white text-[9px] font-mono px-1 py-0.5 rounded-none font-bold">
+                      <span className="absolute top-1 left-1 bg-store-action text-white text-[9px] font-mono px-1 py-0.5 rounded-none font-bold">
                         PORTADA
                       </span>
                     )}
                     {idx === 1 && (
-                      <span className="absolute top-1 left-1 bg-blue-600 text-white text-[9px] font-mono px-1 py-0.5 rounded-none font-bold">
+                      <span className="absolute top-1 left-1 bg-store-action text-white text-[9px] font-mono px-1 py-0.5 rounded-none font-bold">
                         DORSAL
                       </span>
                     )}
@@ -711,7 +711,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                           type="button"
                           onClick={() => handleSetPrimary(idx)}
                           title="Hacer portada"
-                          className="w-6 h-6 rounded-none bg-white/20 hover:bg-[#dc143c] text-white text-xs flex items-center justify-center cursor-pointer"
+                          className="w-6 h-6 rounded-none bg-white/20 hover:bg-store-action text-white text-xs flex items-center justify-center cursor-pointer"
                         >
                           ★
                         </button>
@@ -720,7 +720,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                         type="button"
                         onClick={() => handleRemoveImage(idx)}
                         title="Eliminar foto"
-                        className="w-6 h-6 rounded-none bg-red-600/80 hover:bg-red-600 text-white text-xs flex items-center justify-center cursor-pointer"
+                        className="w-6 h-6 rounded-none bg-store-action/80 hover:bg-store-action text-white text-xs flex items-center justify-center cursor-pointer"
                       >
                         ✕
                       </button>
@@ -732,7 +732,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
 
             {/* 3. Descripción Conceptual de la Prenda */}
             <div>
-              <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider block mb-1">
+              <label className="font-mono text-xs text-store-muted uppercase tracking-wider block mb-1">
                 Descripción Conceptual
               </label>
               <textarea
@@ -740,7 +740,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                 onChange={(e) => setDescripcion(e.target.value)}
                 rows={3}
                 placeholder="Describe el corte, estética y detalles de la prenda..."
-                className="w-full bg-[#1c1b1b] text-[#e5e2e1] font-sans text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none resize-none leading-relaxed"
+                className="w-full bg-store-panel text-store-text font-sans text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none resize-none leading-relaxed"
               />
             </div>
           </div>
@@ -753,14 +753,14 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider block">
+                  <label className="font-mono text-xs text-store-muted uppercase tracking-wider block">
                     Colección // Drop
                   </label>
                   <a
                     href="/admin/colecciones"
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-[9px] text-[#dc143c] hover:underline uppercase font-bold"
+                    className="font-mono text-[9px] text-store-accent hover:underline uppercase font-bold"
                   >
                     Drops ↗
                   </a>
@@ -768,7 +768,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                 <select
                   value={coleccion}
                   onChange={(e) => setColeccion(e.target.value)}
-                  className="w-full bg-[#1c1b1b] text-white font-mono text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full bg-store-panel text-white font-mono text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
                 >
                   <option value="">-- Seleccionar --</option>
                   {coleccionesDisponibles.map((col) => (
@@ -785,12 +785,12 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                       value={seccionNueva}
                       onChange={(e) => setSeccionNueva(e.target.value)}
                       placeholder="Nombre..."
-                      className="flex-1 bg-[#1c1b1b] text-white font-mono text-xs px-2.5 py-1.5 rounded-none border border-[#dc143c] focus:outline-none"
+                      className="flex-1 bg-store-panel text-white font-mono text-xs px-2.5 py-1.5 rounded-none border border-store-edge focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={handleCrearColeccion}
-                      className="px-2.5 py-1.5 bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase font-bold cursor-pointer"
+                      className="px-2.5 py-1.5 bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase font-bold cursor-pointer"
                     >
                       OK
                     </button>
@@ -799,13 +799,13 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
               </div>
 
               <div>
-                <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider block mb-1">
+                <label className="font-mono text-xs text-store-muted uppercase tracking-wider block mb-1">
                   Categoría
                 </label>
                 <select
                   value={tipo}
                   onChange={(e) => setTipo(e.target.value)}
-                  className="w-full bg-[#1c1b1b] text-white font-mono text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full bg-store-panel text-white font-mono text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
                 >
                   <option value="Polera">Polera</option>
                   <option value="Hoodie">Hoodie</option>
@@ -820,7 +820,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                     value={tipoNuevo}
                     onChange={(e) => setTipoNuevo(e.target.value)}
                     placeholder="Escribe el tipo..."
-                    className="w-full bg-[#1c1b1b] text-white font-mono text-xs px-2.5 py-1.5 rounded-none border border-[#dc143c] mt-1.5 focus:outline-none"
+                    className="w-full bg-store-panel text-white font-mono text-xs px-2.5 py-1.5 rounded-none border border-store-edge mt-1.5 focus:outline-none"
                   />
                 )}
               </div>
@@ -829,7 +829,7 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
             {/* 5. Precios, Costo & SKU */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider block mb-1">
+                <label className="font-mono text-xs text-store-muted uppercase tracking-wider block mb-1">
                   Precio (Bs) *
                 </label>
                 <input
@@ -846,13 +846,13 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                     }
                   }}
                   placeholder="Ej: 180"
-                  className="w-full bg-[#1c1b1b] text-white font-price font-bold text-sm px-3 py-2 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full bg-store-panel text-white font-price font-bold text-sm px-3 py-2 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
                   required
                 />
               </div>
 
               <div>
-                <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider block mb-1">
+                <label className="font-mono text-xs text-store-muted uppercase tracking-wider block mb-1">
                   Costo (Bs)
                 </label>
                 <input
@@ -868,19 +868,19 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                       setCosto(Number.isNaN(num) ? '' : num);
                     }
                   }}
-                  className="w-full bg-[#1c1b1b] text-[#ac8888] font-price text-sm px-3 py-2 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full bg-store-panel text-store-muted font-price text-sm px-3 py-2 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider block mb-1">
+                <label className="font-mono text-xs text-store-muted uppercase tracking-wider block mb-1">
                   SKU (Auto)
                 </label>
                 <input
                   type="text"
                   value={sku}
                   readOnly
-                  className="w-full bg-[#141416] text-[#dc143c] font-mono font-bold text-xs px-3 py-2.5 rounded-none border border-white/[0.08] cursor-not-allowed uppercase select-all"
+                  className="w-full bg-store-raised text-store-accent font-mono font-bold text-xs px-3 py-2.5 rounded-none border border-white/[0.08] cursor-not-allowed uppercase select-all"
                   title="Identificador generado automáticamente por el sistema"
                 />
               </div>
@@ -894,13 +894,13 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
             {/* 7. Estado Comercial & Visibilidad */}
             <div className="space-y-3 pt-1">
               <div>
-                <label className="font-mono text-xs text-[#ac8888] uppercase tracking-wider block mb-1">
+                <label className="font-mono text-xs text-store-muted uppercase tracking-wider block mb-1">
                   Estado Comercial
                 </label>
                 <select
                   value={estadoComercial}
                   onChange={(e) => setEstadoComercial(e.target.value as any)}
-                  className="w-full bg-[#1c1b1b] text-[#e5e2e1] font-mono text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full bg-store-panel text-store-text font-mono text-xs px-3.5 py-2.5 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
                 >
                   <option value="nuevo">NUEVO (Verde)</option>
                   <option value="disponible">DISPONIBLE (Azul)</option>
@@ -917,9 +917,9 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                     type="checkbox"
                     checked={publicado}
                     onChange={(e) => setPublicado(e.target.checked)}
-                    className="w-4 h-4 rounded-none bg-[#1c1b1b] border-white/20 text-[#dc143c] focus:ring-[#dc143c] focus:ring-offset-0 cursor-pointer accent-[#dc143c]"
+                    className="w-4 h-4 rounded-none bg-store-panel border-white/20 text-store-accent focus:ring-store-edge focus:ring-offset-0 cursor-pointer accent-store-action"
                   />
-                  <span className="font-mono text-xs text-[#e5e2e1] uppercase">
+                  <span className="font-mono text-xs text-store-text uppercase">
                     Publicado en Tienda
                   </span>
                 </label>
@@ -929,9 +929,9 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
                     type="checkbox"
                     checked={destacado}
                     onChange={(e) => setDestacado(e.target.checked)}
-                    className="w-4 h-4 rounded-none bg-[#1c1b1b] border-white/20 text-[#dc143c] focus:ring-[#dc143c] focus:ring-offset-0 cursor-pointer accent-[#dc143c]"
+                    className="w-4 h-4 rounded-none bg-store-panel border-white/20 text-store-accent focus:ring-store-edge focus:ring-offset-0 cursor-pointer accent-store-action"
                   />
-                  <span className="font-mono text-xs text-[#e5e2e1] uppercase">
+                  <span className="font-mono text-xs text-store-text uppercase">
                     Destacado (Home)
                   </span>
                 </label>
@@ -942,9 +942,9 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
         </div>
 
         {/* Footer con Acciones Fijo en Base */}
-        <div className="shrink-0 bg-[#141416]/95 backdrop-blur-md px-4 sm:px-6 py-3 border-t border-white/[0.08] flex items-center justify-between z-10">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#ac8888]">
-            <span className="w-2 h-2 rounded-none bg-emerald-400"></span>
+        <div className="shrink-0 bg-store-raised/95 backdrop-blur-md px-4 sm:px-6 py-3 border-t border-white/[0.08] flex items-center justify-between z-10">
+          <div className="flex items-center gap-2 text-xs font-mono text-store-muted">
+            <span className="w-2 h-2 rounded-none bg-store-action"></span>
             <span>SKU: {sku}</span>
           </div>
 
@@ -952,13 +952,13 @@ export function ProductoEditor({ product, onSave, onClose }: ProductoEditorProps
             <button
               type="button"
               onClick={onClose}
-              className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-none bg-[#201f1f] hover:bg-[#2a2a2a] text-[#ac8888] hover:text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border border-white/[0.08]"
+              className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-none bg-store-panel hover:bg-store-panel text-store-muted hover:text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border border-white/[0.08]"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 sm:px-6 py-2 sm:py-2.5 rounded-none bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-lg hover:shadow-[#dc143c]/20 cursor-pointer border border-[#dc143c]"
+              className="px-5 sm:px-6 py-2 sm:py-2.5 rounded-none bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-lg hover:shadow-store-action/20 cursor-pointer border border-store-edge"
             >
               {product ? 'Guardar Cambios' : 'Registrar Prenda'}
             </button>

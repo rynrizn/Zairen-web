@@ -601,21 +601,21 @@ export function ConfiguracionWeb() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-white/[0.06]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 bg-[#dc143c] animate-pulse"></span>
-            <span className="font-mono text-xs text-[#dc143c] uppercase tracking-wider font-bold">
+            <span className="w-2 h-2 bg-store-action animate-pulse"></span>
+            <span className="font-mono text-xs text-store-accent uppercase tracking-wider font-bold">
               CMS // AJUSTES DE MARCA, CANALES Y ENVÍOS
             </span>
           </div>
-          <h1 className="font-headline text-3xl md:text-5xl font-bold text-[#e5e2e1] uppercase tracking-tight">
-            CONFIGURACIÓN WEB <span className="text-[#dc143c] text-xl font-mono font-normal">// STORE ENGINE</span>
+          <h1 className="font-headline text-3xl md:text-5xl font-bold text-store-text uppercase tracking-tight">
+            CONFIGURACIÓN WEB <span className="text-store-accent text-xl font-mono font-normal">// STORE ENGINE</span>
           </h1>
-          <div className="h-0.5 w-72 bg-gradient-to-r from-[#dc143c] via-[#dc143c]/40 to-transparent mt-2"></div>
+          <div className="h-0.5 w-72 bg-gradient-to-r from-store-action via-store-action/40 to-transparent mt-2"></div>
         </div>
 
         <button
           type="button"
           onClick={handleSaveAll}
-          className="px-6 py-2.5 rounded-none bg-[#dc143c] hover:bg-[#ff2d55] text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-[0_4px_20px_rgba(220,20,60,0.35)] transition-all cursor-pointer border border-[#dc143c]"
+          className="px-6 py-2.5 rounded-none bg-store-action hover:bg-store-action-hover text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-none transition-all cursor-pointer border border-store-edge"
         >
           <span className="material-symbols-outlined text-[18px]">save</span>
           <span>Guardar Configuración</span>
@@ -627,26 +627,26 @@ export function ConfiguracionWeb() {
         {/* ======================================================== */}
         {/* SECCIÓN 1: SISTEMA DE MONEDA UNIFICADA (BOB vs USD)      */}
         {/* ======================================================== */}
-        <div className="bg-[#141416] p-6 rounded-none border border-[#201f1f] shadow-xl space-y-4">
+        <div className="bg-store-raised p-6 rounded-none border border-store-border shadow-xl space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#dc143c] text-[20px]">currency_exchange</span>
+              <span className="material-symbols-outlined text-store-accent text-[20px]">currency_exchange</span>
               <h3 className="font-headline text-sm font-bold text-white uppercase tracking-wider">
                 Sistema de Moneda de la Tienda (BOB / USD)
               </h3>
             </div>
-            <span className="px-2.5 py-0.5 rounded-none bg-[#1c1b1b] text-[#ffb3b3] font-mono text-[10px] uppercase font-bold border border-[#201f1f]">
+            <span className="px-2.5 py-0.5 rounded-none bg-store-panel text-store-accent font-mono text-[10px] uppercase font-bold border border-store-border">
               ACTIVO: {currency}
             </span>
           </div>
 
-          <p className="text-xs text-[#ac8888] font-sans">
+          <p className="text-xs text-store-muted font-sans">
             Elige en qué moneda deseas mostrar todos los productos del catálogo y checkout.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f]">
-              <label className="font-mono text-xs text-[#ac8888] uppercase block mb-2">
+            <div className="p-4 bg-store-panel border border-store-border">
+              <label className="font-mono text-xs text-store-muted uppercase block mb-2">
                 Moneda Activa en Pantalla
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -655,8 +655,8 @@ export function ConfiguracionWeb() {
                   onClick={() => setCurrency('BOB')}
                   className={`py-2 px-3 text-xs font-mono uppercase font-bold transition-all border cursor-pointer ${
                     currency === 'BOB'
-                      ? 'bg-[#dc143c] text-white border-[#dc143c] shadow-[0_0_12px_rgba(220,20,60,0.4)]'
-                      : 'bg-[#141416] text-[#ac8888] hover:text-white border-[#201f1f]'
+                      ? 'bg-store-action text-white border-store-edge shadow-none'
+                      : 'bg-store-raised text-store-muted hover:text-white border-store-border'
                   }`}
                 >
                   🇧🇴 Bolivianos (Bs)
@@ -666,8 +666,8 @@ export function ConfiguracionWeb() {
                   onClick={() => setCurrency('USD')}
                   className={`py-2 px-3 text-xs font-mono uppercase font-bold transition-all border cursor-pointer ${
                     currency === 'USD'
-                      ? 'bg-[#dc143c] text-white border-[#dc143c] shadow-[0_0_12px_rgba(220,20,60,0.4)]'
-                      : 'bg-[#141416] text-[#ac8888] hover:text-white border-[#201f1f]'
+                      ? 'bg-store-action text-white border-store-edge shadow-none'
+                      : 'bg-store-raised text-store-muted hover:text-white border-store-border'
                   }`}
                 >
                   🇺🇸 Dólares ($ USD)
@@ -675,8 +675,8 @@ export function ConfiguracionWeb() {
               </div>
             </div>
 
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f]">
-              <label htmlFor="config-exchange-rate" className="font-mono text-xs text-[#ac8888] uppercase block mb-1">
+            <div className="p-4 bg-store-panel border border-store-border">
+              <label htmlFor="config-exchange-rate" className="font-mono text-xs text-store-muted uppercase block mb-1">
                 Tasa de Cambio Manual (1 USD = X BOB)
               </label>
               <div className="flex items-center gap-2">
@@ -689,9 +689,9 @@ export function ConfiguracionWeb() {
                   min="1"
                   value={exchangeRate}
                   onChange={(e) => setExchangeRate(parseFloat(e.target.value) || 6.96)}
-                  className="flex-1 px-3 py-1.5 bg-[#141416] text-[#FAF9F6] font-mono text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                  className="flex-1 px-3 py-1.5 bg-store-raised text-store-text font-mono text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
                 />
-                <span className="font-mono text-xs text-[#ac8888]">BOB</span>
+                <span className="font-mono text-xs text-store-muted">BOB</span>
               </div>
             </div>
           </div>
@@ -700,10 +700,10 @@ export function ConfiguracionWeb() {
         {/* ======================================================== */}
         {/* SECCIÓN 2: POLÍTICAS DE ENVÍO & TOGGLE ENVÍO GRATIS       */}
         {/* ======================================================== */}
-        <div className="bg-[#141416] p-6 rounded-none border border-[#201f1f] shadow-xl space-y-4">
+        <div className="bg-store-raised p-6 rounded-none border border-store-border shadow-xl space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#dc143c] text-[20px]">local_shipping</span>
+              <span className="material-symbols-outlined text-store-accent text-[20px]">local_shipping</span>
               <h3 className="font-headline text-sm font-bold text-white uppercase tracking-wider">
                 Políticas de Envío & Tarifas
               </h3>
@@ -711,8 +711,8 @@ export function ConfiguracionWeb() {
             <span
               className={`px-2.5 py-0.5 rounded-none font-mono text-[10px] uppercase font-bold border ${
                 freeShippingEnabled
-                  ? 'bg-emerald-950 text-emerald-400 border-emerald-800'
-                  : 'bg-[#1c1b1b] text-[#ac8888] border-[#201f1f]'
+                  ? 'bg-store-panel text-store-accent border-store-edge'
+                  : 'bg-store-panel text-store-muted border-store-border'
               }`}
             >
               ENVÍO GRATIS: {freeShippingEnabled ? 'ACTIVADO' : 'DESACTIVADO'}
@@ -720,8 +720,8 @@ export function ConfiguracionWeb() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f]">
-              <label htmlFor="config-shipping-cost" className="font-mono text-xs text-[#ac8888] uppercase block mb-1">
+            <div className="p-4 bg-store-panel border border-store-border">
+              <label htmlFor="config-shipping-cost" className="font-mono text-xs text-store-muted uppercase block mb-1">
                 Costo Envío Express ({currency === 'BOB' ? 'Bs' : '$'})
               </label>
               <input
@@ -731,13 +731,13 @@ export function ConfiguracionWeb() {
                 min="0"
                 value={shippingCost}
                 onChange={(e) => setShippingCost(Number(e.target.value) || 0)}
-                className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
               />
             </div>
 
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f]">
+            <div className="p-4 bg-store-panel border border-store-border">
               <div className="flex items-center justify-between mb-1">
-                <label htmlFor="config-free-shipping-toggle" className="font-mono text-xs text-[#ac8888] uppercase cursor-pointer">
+                <label htmlFor="config-free-shipping-toggle" className="font-mono text-xs text-store-muted uppercase cursor-pointer">
                   Monto Mínimo Envío Gratis
                 </label>
                 <input
@@ -746,7 +746,7 @@ export function ConfiguracionWeb() {
                   type="checkbox"
                   checked={freeShippingEnabled}
                   onChange={(e) => setFreeShippingEnabled(e.target.checked)}
-                  className="w-4 h-4 rounded-none accent-[#dc143c] cursor-pointer"
+                  className="w-4 h-4 rounded-none accent-store-action cursor-pointer"
                 />
               </div>
               <label htmlFor="config-free-shipping-threshold" className="sr-only">Monto mínimo para envío gratis</label>
@@ -758,7 +758,7 @@ export function ConfiguracionWeb() {
                 value={freeShippingThreshold}
                 onChange={(e) => setFreeShippingThreshold(Number(e.target.value) || 0)}
                 disabled={!freeShippingEnabled}
-                className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none disabled:opacity-40"
+                className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none disabled:opacity-40"
               />
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {[200, 250, 350, 500].map((amt) => (
@@ -767,7 +767,7 @@ export function ConfiguracionWeb() {
                     type="button"
                     onClick={() => setFreeShippingThreshold(amt)}
                     disabled={!freeShippingEnabled}
-                    className={`px-2 py-0.5 text-[10px] font-mono uppercase border cursor-pointer transition-all ${freeShippingThreshold === amt ? 'bg-[#dc143c] text-white border-[#dc143c]' : 'bg-[#141416] text-[#8F8F8C] hover:text-white border-[#201f1f] disabled:opacity-30'}`}
+                    className={`px-2 py-0.5 text-[10px] font-mono uppercase border cursor-pointer transition-all ${freeShippingThreshold === amt ? 'bg-store-action text-white border-store-edge' : 'bg-store-raised text-store-muted hover:text-white border-store-border disabled:opacity-30'}`}
                   >
                     Bs {amt}
                   </button>
@@ -775,8 +775,8 @@ export function ConfiguracionWeb() {
               </div>
             </div>
 
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f]">
-              <label htmlFor="config-delivery-time" className="font-mono text-xs text-[#ac8888] uppercase block mb-1">
+            <div className="p-4 bg-store-panel border border-store-border">
+              <label htmlFor="config-delivery-time" className="font-mono text-xs text-store-muted uppercase block mb-1">
                 Tiempo de Entrega Estimado
               </label>
               <input
@@ -786,7 +786,7 @@ export function ConfiguracionWeb() {
                 value={deliveryTime}
                 onChange={(e) => setDeliveryTime(e.target.value)}
                 placeholder="24 a 48 hrs"
-                className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
               />
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {['24 a 48 hrs', 'Mismo día', '2 a 3 días'].map((t) => (
@@ -794,7 +794,7 @@ export function ConfiguracionWeb() {
                     key={t}
                     type="button"
                     onClick={() => setDeliveryTime(t)}
-                    className={`px-2 py-0.5 text-[10px] font-mono uppercase border cursor-pointer transition-all ${deliveryTime === t ? 'bg-[#dc143c] text-white border-[#dc143c]' : 'bg-[#141416] text-[#8F8F8C] hover:text-white border-[#201f1f]'}`}
+                    className={`px-2 py-0.5 text-[10px] font-mono uppercase border cursor-pointer transition-all ${deliveryTime === t ? 'bg-store-action text-white border-store-edge' : 'bg-store-raised text-store-muted hover:text-white border-store-border'}`}
                   >
                     {t}
                   </button>
@@ -807,27 +807,27 @@ export function ConfiguracionWeb() {
         {/* ======================================================== */}
         {/* SECCIÓN 3: CANALES DE CONTACTO DINÁMICOS & PRIORIDAD       */}
         {/* ======================================================== */}
-        <div className="bg-[#141416] p-6 rounded-none border border-[#201f1f] shadow-xl space-y-6">
+        <div className="bg-store-raised p-6 rounded-none border border-store-border shadow-xl space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.06]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#dc143c] text-[20px]">contacts</span>
+                <span className="material-symbols-outlined text-store-accent text-[20px]">contacts</span>
                 <h3 className="font-headline text-sm font-bold text-white uppercase tracking-wider">
                   Canales de Contacto Oficial & Prioridad de Atención
                 </h3>
               </div>
-              <p className="text-xs text-[#ac8888] font-sans mt-0.5">
+              <p className="text-xs text-store-muted font-sans mt-0.5">
                 Configura los canales oficiales. El primer canal activo se muestra en la tarjeta del catálogo; todos los activos aparecen en la ficha de producto.
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 bg-[#1c1b1b] text-emerald-400 font-mono text-[10px] uppercase font-bold border border-[#201f1f]">
+              <span className="px-2.5 py-1 bg-store-panel text-store-accent font-mono text-[10px] uppercase font-bold border border-store-border">
                 {activeChannels.length} ACTIVOS
               </span>
               <button
                 type="button"
                 onClick={() => setShowAddChannel(!showAddChannel)}
-                className="px-3 py-1 bg-[#201f1f] hover:bg-[#2a2a2a] text-white font-mono text-[11px] uppercase tracking-wider flex items-center gap-1 border border-white/[0.08] cursor-pointer"
+                className="px-3 py-1 bg-store-panel hover:bg-store-panel text-white font-mono text-[11px] uppercase tracking-wider flex items-center gap-1 border border-white/[0.08] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[14px]">add</span>
                 <span>Nuevo Canal</span>
@@ -837,20 +837,20 @@ export function ConfiguracionWeb() {
 
           {/* Formulario para añadir canal nuevo */}
           {showAddChannel && (
-            <div className="p-4 bg-[#1c1b1b] border border-[#dc143c]/30 space-y-3">
+            <div className="p-4 bg-store-panel border border-store-edge/30 space-y-3">
               <div className="font-headline text-xs font-bold text-white uppercase tracking-wider flex items-center justify-between">
                 <span>Registrar Nuevo Canal de Contacto</span>
                 <button
                   type="button"
                   onClick={() => setShowAddChannel(false)}
-                  className="text-[#ac8888] hover:text-white font-mono text-xs"
+                  className="text-store-muted hover:text-white font-mono text-xs"
                 >
                   ✕ Cerrar
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label htmlFor="config-new-channel-type" className="font-mono text-[10px] text-[#ac8888] uppercase block mb-1">
+                  <label htmlFor="config-new-channel-type" className="font-mono text-[10px] text-store-muted uppercase block mb-1">
                     Tipo de Canal
                   </label>
                   <select
@@ -858,7 +858,7 @@ export function ConfiguracionWeb() {
                     name="newChannelType"
                     value={newChannelType}
                     onChange={(e) => setNewChannelType(e.target.value as ChannelType)}
-                    className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs rounded-none border border-[#201f1f]"
+                    className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs rounded-none border border-store-border"
                   >
                     <option value="whatsapp">WhatsApp</option>
                     <option value="instagram">Instagram</option>
@@ -868,7 +868,7 @@ export function ConfiguracionWeb() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="config-new-channel-name" className="font-mono text-[10px] text-[#ac8888] uppercase block mb-1">
+                  <label htmlFor="config-new-channel-name" className="font-mono text-[10px] text-store-muted uppercase block mb-1">
                     Etiqueta Visible
                   </label>
                   <input
@@ -878,11 +878,11 @@ export function ConfiguracionWeb() {
                     value={newChannelName}
                     onChange={(e) => setNewChannelName(e.target.value)}
                     placeholder="Ej: Telegram, Soporte WhatsApp"
-                    className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs rounded-none border border-[#201f1f]"
+                    className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs rounded-none border border-store-border"
                   />
                 </div>
                 <div>
-                  <label htmlFor="config-new-channel-value" className="font-mono text-[10px] text-[#ac8888] uppercase block mb-1">
+                  <label htmlFor="config-new-channel-value" className="font-mono text-[10px] text-store-muted uppercase block mb-1">
                     Número, Usuario o Enlace
                   </label>
                   <input
@@ -892,7 +892,7 @@ export function ConfiguracionWeb() {
                     value={newChannelValue}
                     onChange={(e) => setNewChannelValue(e.target.value)}
                     placeholder="591... o @usuario o https://"
-                    className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs rounded-none border border-[#201f1f]"
+                    className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs rounded-none border border-store-border"
                   />
                 </div>
               </div>
@@ -900,7 +900,7 @@ export function ConfiguracionWeb() {
                 <button
                   type="button"
                   onClick={handleAddCustomChannel}
-                  className="px-4 py-1.5 bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase font-bold"
+                  className="px-4 py-1.5 bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase font-bold"
                 >
                   Guardar Canal
                 </button>
@@ -923,21 +923,21 @@ export function ConfiguracionWeb() {
                   className={`p-4 border transition-all rounded-none ${
                     channel.enabled
                       ? idx === 0
-                        ? 'bg-[#1c1b1b] border-[#dc143c] shadow-[0_0_15px_rgba(220,20,60,0.15)]'
-                        : 'bg-[#1c1b1b] border-white/[0.08]'
+                        ? 'bg-store-panel border-store-edge shadow-none'
+                        : 'bg-store-panel border-white/[0.08]'
                       : 'bg-[#18181a] border-white/[0.03] opacity-50'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-white/[0.04]">
                     <div className="flex items-center gap-2">
                       {/* Controles de Orden / Prioridad */}
-                      <div className="flex items-center gap-1 bg-[#141416] p-0.5 border border-white/[0.06]">
+                      <div className="flex items-center gap-1 bg-store-raised p-0.5 border border-white/[0.06]">
                         <button
                           type="button"
                           onClick={() => moveChannel(idx, 'up')}
                           disabled={idx === 0}
                           title="Subir prioridad"
-                          className="w-6 h-6 flex items-center justify-center text-[#ac8888] hover:text-white disabled:opacity-20 cursor-pointer"
+                          className="w-6 h-6 flex items-center justify-center text-store-muted hover:text-white disabled:opacity-20 cursor-pointer"
                         >
                           ▲
                         </button>
@@ -946,21 +946,21 @@ export function ConfiguracionWeb() {
                           onClick={() => moveChannel(idx, 'down')}
                           disabled={idx === channels.length - 1}
                           title="Bajar prioridad"
-                          className="w-6 h-6 flex items-center justify-center text-[#ac8888] hover:text-white disabled:opacity-20 cursor-pointer"
+                          className="w-6 h-6 flex items-center justify-center text-store-muted hover:text-white disabled:opacity-20 cursor-pointer"
                         >
                           ▼
                         </button>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-white px-2 py-0.5 bg-[#201f1f]">
+                        <span className="font-mono text-xs font-bold text-white px-2 py-0.5 bg-store-panel">
                           #{idx + 1}
                         </span>
-                        <span className="font-headline text-xs font-bold text-[#FAF9F6] uppercase">
+                        <span className="font-headline text-xs font-bold text-store-text uppercase">
                           {channel.name}
                         </span>
                         {idx === 0 && channel.enabled && (
-                          <span className="px-2 py-0.5 bg-[#dc143c]/15 text-[#dc143c] border border-[#dc143c]/40 font-mono text-[9px] uppercase font-bold tracking-wider">
+                          <span className="px-2 py-0.5 bg-store-action/15 text-store-accent border border-store-edge/40 font-mono text-[9px] uppercase font-bold tracking-wider">
                             PRIORITARIO EN TARJETA
                           </span>
                         )}
@@ -969,7 +969,7 @@ export function ConfiguracionWeb() {
 
                     <div className="flex items-center gap-4">
                       <label htmlFor={`channel-toggle-${channel.id}`} className="flex items-center gap-2 cursor-pointer select-none">
-                        <span className="font-mono text-[10px] text-[#ac8888] uppercase">
+                        <span className="font-mono text-[10px] text-store-muted uppercase">
                           {channel.enabled ? 'ACTIVO' : 'INACTIVO'}
                         </span>
                         <input
@@ -978,7 +978,7 @@ export function ConfiguracionWeb() {
                           type="checkbox"
                           checked={channel.enabled}
                           onChange={() => toggleChannel(channel.id)}
-                          className="w-4 h-4 rounded-none accent-[#dc143c] cursor-pointer"
+                          className="w-4 h-4 rounded-none accent-store-action cursor-pointer"
                         />
                       </label>
 
@@ -986,7 +986,7 @@ export function ConfiguracionWeb() {
                         <button
                           type="button"
                           onClick={() => handleRemoveChannel(channel.id)}
-                          className="text-[#ac8888] hover:text-red-400 font-mono text-xs"
+                          className="text-store-muted hover:text-store-accent font-mono text-xs"
                           title="Eliminar canal"
                         >
                           ✕
@@ -997,7 +997,7 @@ export function ConfiguracionWeb() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3">
                     <div>
-                      <label htmlFor={`channel-val-${channel.id}`} className="font-mono text-[10px] text-[#ac8888] uppercase block mb-1">
+                      <label htmlFor={`channel-val-${channel.id}`} className="font-mono text-[10px] text-store-muted uppercase block mb-1">
                         {isWa ? 'Número de WhatsApp (con código de país sin +)' : 'Usuario o Enlace Completo'}
                       </label>
                       <input
@@ -1007,20 +1007,20 @@ export function ConfiguracionWeb() {
                         value={channel.value}
                         onChange={(e) => updateChannelValue(channel.id, e.target.value)}
                         placeholder={isWa ? '59170000000' : 'https://... o @usuario'}
-                        className={`w-full px-3 py-1.5 bg-[#141416] font-mono text-xs text-white rounded-none border focus:outline-none ${
-                          hasError ? 'border-red-500' : 'border-[#201f1f] focus:border-[#dc143c]'
+                        className={`w-full px-3 py-1.5 bg-store-raised font-mono text-xs text-white rounded-none border focus:outline-none ${
+                          hasError ? 'border-store-edge' : 'border-store-border focus:border-store-edge'
                         }`}
                       />
                       {hasError && (
-                        <span className="font-mono text-[10px] text-red-400 block mt-1">
-                          <span className="material-symbols-outlined text-[14px] text-amber-400 inline align-middle mr-1">warning</span>{phoneVal.error || socialVal.error}
+                        <span className="font-mono text-[10px] text-store-accent block mt-1">
+                          <span className="material-symbols-outlined text-[14px] text-store-accent inline align-middle mr-1">warning</span>{phoneVal.error || socialVal.error}
                         </span>
                       )}
                     </div>
 
                     {isWa && (
                       <div>
-                        <label htmlFor={`channel-template-${channel.id}`} className="font-mono text-[10px] text-[#ac8888] uppercase block mb-1">
+                        <label htmlFor={`channel-template-${channel.id}`} className="font-mono text-[10px] text-store-muted uppercase block mb-1">
                           Plantilla Mensaje para Ficha de Producto
                         </label>
                         <textarea
@@ -1030,9 +1030,9 @@ export function ConfiguracionWeb() {
                           value={channel.messageTemplate || ''}
                           onChange={(e) => updateChannelMessage(channel.id, e.target.value)}
                           placeholder="Hola Zairen Lab, me interesa {prenda}..."
-                          className="w-full px-3 py-1 bg-[#141416] font-mono text-[11px] text-[#FAF9F6] rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                          className="w-full px-3 py-1 bg-store-raised font-mono text-[11px] text-store-text rounded-none border border-store-border focus:border-store-edge focus:outline-none"
                         />
-                        <span className="font-mono text-[9px] text-[#ac8888] block mt-0.5">
+                        <span className="font-mono text-[9px] text-store-muted block mt-0.5">
                           Variables: <code>{'{prenda}'}</code>, <code>{'{precio}'}</code>, <code>{'{moneda}'}</code>, <code>{'{url}'}</code>
                         </span>
                       </div>
@@ -1046,22 +1046,22 @@ export function ConfiguracionWeb() {
           {/* ======================================================== */}
           {/* VISTA PREVIA EN VIVO (CARD VS DETALLE)                    */}
           {/* ======================================================== */}
-          <div className="mt-6 p-5 bg-[#0e0e10] border border-[#201f1f] space-y-4">
+          <div className="mt-6 p-5 bg-[#0e0e10] border border-store-border space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/[0.06]">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#dc143c] text-[18px]">visibility</span>
+                <span className="material-symbols-outlined text-store-accent text-[18px]">visibility</span>
                 <span className="font-headline text-xs font-bold text-white uppercase tracking-wider">
                   Previsualización en Vivo de Canales de Contacto
                 </span>
               </div>
-              <div className="flex items-center gap-1 bg-[#141416] p-0.5 border border-white/[0.06]">
+              <div className="flex items-center gap-1 bg-store-raised p-0.5 border border-white/[0.06]">
                 <button
                   type="button"
                   onClick={() => setPreviewTab('card')}
                   className={`px-3 py-1 font-mono text-[10px] uppercase font-bold cursor-pointer transition-colors ${
                     previewTab === 'card'
-                      ? 'bg-[#dc143c] text-white'
-                      : 'text-[#ac8888] hover:text-white'
+                      ? 'bg-store-action text-white'
+                      : 'text-store-muted hover:text-white'
                   }`}
                 >
                   Tarjeta del Catálogo (1 Canal)
@@ -1071,8 +1071,8 @@ export function ConfiguracionWeb() {
                   onClick={() => setPreviewTab('detail')}
                   className={`px-3 py-1 font-mono text-[10px] uppercase font-bold cursor-pointer transition-colors ${
                     previewTab === 'detail'
-                      ? 'bg-[#dc143c] text-white'
-                      : 'text-[#ac8888] hover:text-white'
+                      ? 'bg-store-action text-white'
+                      : 'text-store-muted hover:text-white'
                   }`}
                 >
                   Ficha de Producto (Todos)
@@ -1081,13 +1081,13 @@ export function ConfiguracionWeb() {
             </div>
 
             {previewTab === 'card' ? (
-              <div className="max-w-xs mx-auto p-4 bg-[#141416] border border-[#201f1f] space-y-3">
-                <div className="aspect-square bg-[#1c1b1b] flex items-center justify-center text-xs font-mono text-[#888] relative">
+              <div className="max-w-xs mx-auto p-4 bg-store-raised border border-store-border space-y-3">
+                <div className="aspect-square bg-store-panel flex items-center justify-center text-xs font-mono text-[#888] relative">
                   <span>PRENDA MOCKUP</span>
                   {/* Badge o botón de contacto prioritario */}
                   {priorityChannel ? (
                     <div className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 bg-black/80 backdrop-blur border border-white/[0.1] text-white font-mono text-[10px]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-store-action"></span>
                       <span>{priorityChannel.name}</span>
                     </div>
                   ) : (
@@ -1097,7 +1097,7 @@ export function ConfiguracionWeb() {
                   )}
                 </div>
                 <div className="space-y-1">
-                  <span className="font-mono text-[10px] text-[#ac8888] block">ZAIREN LAB</span>
+                  <span className="font-mono text-[10px] text-store-muted block">ZAIREN LAB</span>
                   <span className="font-display text-xs font-bold text-white block uppercase">
                     {mockProduct.nombre}
                   </span>
@@ -1110,21 +1110,21 @@ export function ConfiguracionWeb() {
                         href={buildChannelActionUrl(priorityChannel, mockProduct)}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-2.5 py-1 bg-[#201f1f] hover:bg-[#dc143c] text-white font-mono text-[10px] uppercase tracking-wider flex items-center gap-1 border border-white/[0.1] transition-colors"
+                        className="px-2.5 py-1 bg-store-panel hover:bg-store-action text-white font-mono text-[10px] uppercase tracking-wider flex items-center gap-1 border border-white/[0.1] transition-colors"
                       >
                         <span>Consultar</span>
                         <span className="material-symbols-outlined text-[12px]">open_in_new</span>
                       </a>
                     ) : (
-                      <span className="font-mono text-[9px] text-[#ac8888]">Canal oculto</span>
+                      <span className="font-mono text-[9px] text-store-muted">Canal oculto</span>
                     )}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="max-w-lg mx-auto p-5 bg-[#141416] border border-[#201f1f] space-y-4">
+              <div className="max-w-lg mx-auto p-5 bg-store-raised border border-store-border space-y-4">
                 <div className="border-b border-white/[0.06] pb-2">
-                  <span className="text-[10px] font-mono text-[#dc143c] uppercase font-bold tracking-wider">
+                  <span className="text-[10px] font-mono text-store-accent uppercase font-bold tracking-wider">
                     ATENCIÓN DIRECTA // DISPONIBILIDAD
                   </span>
                   <h4 className="font-headline text-sm font-bold text-white uppercase">
@@ -1140,22 +1140,22 @@ export function ConfiguracionWeb() {
                         href={buildChannelActionUrl(c, mockProduct)}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2.5 bg-[#1c1b1b] hover:bg-[#201f1f] border border-white/[0.08] hover:border-[#dc143c] transition-all flex items-center justify-between group"
+                        className="p-2.5 bg-store-panel hover:bg-store-panel border border-white/[0.08] hover:border-store-edge transition-all flex items-center justify-between group"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                          <span className="font-mono text-xs text-white uppercase font-bold group-hover:text-[#dc143c]">
+                          <span className="w-2 h-2 rounded-full bg-store-action"></span>
+                          <span className="font-mono text-xs text-white uppercase font-bold group-hover:text-store-accent">
                             {c.name}
                           </span>
                         </div>
-                        <span className="material-symbols-outlined text-[14px] text-[#ac8888] group-hover:text-white">
+                        <span className="material-symbols-outlined text-[14px] text-store-muted group-hover:text-white">
                           arrow_outward
                         </span>
                       </a>
                     ))}
                   </div>
                 ) : (
-                  <div className="p-4 bg-[#1c1b1b]/50 border border-white/[0.04] text-center font-mono text-xs text-[#ac8888]">
+                  <div className="p-4 bg-store-panel/50 border border-white/[0.04] text-center font-mono text-xs text-store-muted">
                     No hay canales de contacto activos configurados actualmente. Este bloque se ocultará por completo en la tienda.
                   </div>
                 )}
@@ -1167,34 +1167,34 @@ export function ConfiguracionWeb() {
         {/* ======================================================== */}
         {/* SECCIÓN 3B: REDES SOCIALES Y COMUNIDAD DEL FOOTER        */}
         {/* ======================================================== */}
-        <div className="bg-[#141416] p-6 rounded-none border border-[#201f1f] shadow-xl space-y-4">
+        <div className="bg-store-raised p-6 rounded-none border border-store-border shadow-xl space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#dc143c] text-[20px]">share</span>
+              <span className="material-symbols-outlined text-store-accent text-[20px]">share</span>
               <div>
                 <h3 className="font-headline text-sm font-bold text-white uppercase tracking-wider">
                   Redes Sociales & Señales de Drop del Footer
                 </h3>
-                <p className="text-[11px] text-[#ac8888] font-sans">
+                <p className="text-[11px] text-store-muted font-sans">
                   Configuración independiente para los botones y enlaces del pie de página (TikTok, Instagram, WhatsApp, Facebook). Activar o desactivar aquí no afecta los canales de consulta de las prendas en el catálogo.
                 </p>
               </div>
             </div>
-            <span className="px-2.5 py-0.5 rounded-none bg-[#1c1b1b] text-emerald-400 font-mono text-[10px] uppercase font-bold border border-[#201f1f]">
+            <span className="px-2.5 py-0.5 rounded-none bg-store-panel text-store-accent font-mono text-[10px] uppercase font-bold border border-store-border">
               {footerSocials.filter((s) => s.activo).length} VISIBLES
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             {footerSocials.map((social) => (
-              <div key={social.id} className="p-4 bg-[#1c1b1b] border border-[#201f1f] space-y-3">
+              <div key={social.id} className="p-4 bg-store-panel border border-store-border space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: social.activo ? '#10b981' : '#6b7280' }}></span>
                     <span className="font-headline text-xs font-bold text-white uppercase">{social.nombre}</span>
                   </div>
                   <label htmlFor={`footer-social-toggle-${social.id}`} className="flex items-center gap-2 cursor-pointer select-none">
-                    <span className="font-mono text-[10px] text-[#ac8888] uppercase">
+                    <span className="font-mono text-[10px] text-store-muted uppercase">
                       {social.activo ? 'VISIBLE' : 'OCULTO'}
                     </span>
                     <input
@@ -1203,13 +1203,13 @@ export function ConfiguracionWeb() {
                       type="checkbox"
                       checked={social.activo}
                       onChange={() => toggleFooterSocial(social.id)}
-                      className="w-4 h-4 rounded-none accent-[#dc143c] cursor-pointer"
+                      className="w-4 h-4 rounded-none accent-store-action cursor-pointer"
                     />
                   </label>
                 </div>
 
                 <div>
-                  <label htmlFor={`footer-social-url-${social.id}`} className="font-mono text-[10px] text-[#ac8888] uppercase block mb-1">
+                  <label htmlFor={`footer-social-url-${social.id}`} className="font-mono text-[10px] text-store-muted uppercase block mb-1">
                     {social.id === 'whatsapp' ? 'Enlace o Número de WhatsApp' : `URL Oficial de ${social.nombre}`}
                   </label>
                   <input
@@ -1219,7 +1219,7 @@ export function ConfiguracionWeb() {
                     value={social.url}
                     onChange={(e) => updateFooterSocialUrl(social.id, e.target.value)}
                     placeholder={social.id === 'whatsapp' ? 'https://wa.me/591... o 591...' : `https://${social.id}.com/...`}
-                    className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                    className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
                   />
                 </div>
               </div>
@@ -1230,27 +1230,27 @@ export function ConfiguracionWeb() {
         {/* ======================================================== */}
         {/* SECCIÓN 4: GESTIÓN DE SUCURSALES / NODOS                  */}
         {/* ======================================================== */}
-        <div className="bg-[#141416] p-6 rounded-none border border-[#201f1f] shadow-xl space-y-4">
+        <div className="bg-store-raised p-6 rounded-none border border-store-border shadow-xl space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#dc143c] text-[20px]">store</span>
+              <span className="material-symbols-outlined text-store-accent text-[20px]">store</span>
               <h3 className="font-headline text-sm font-bold text-white uppercase tracking-wider">
                 Nodos y Puntos de Entrega
               </h3>
             </div>
-            <span className="px-2.5 py-0.5 rounded-none bg-[#1c1b1b] text-[#ffb3b3] font-mono text-[10px] uppercase font-bold border border-[#201f1f]">
+            <span className="px-2.5 py-0.5 rounded-none bg-store-panel text-store-accent font-mono text-[10px] uppercase font-bold border border-store-border">
               {sucursales.length} NODOS
             </span>
           </div>
 
           <div className="space-y-2">
             {sucursales.map((suc) => (
-              <div key={suc.id} className="p-3 bg-[#1c1b1b] border border-[#201f1f] flex items-center justify-between">
+              <div key={suc.id} className="p-3 bg-store-panel border border-store-border flex items-center justify-between">
                 <div>
                   <span className="font-headline text-xs font-bold text-white uppercase block">{suc.nombre}</span>
-                  <span className="font-mono text-[11px] text-[#ac8888]">{suc.ciudad} • {suc.direccion}</span>
+                  <span className="font-mono text-[11px] text-store-muted">{suc.ciudad} • {suc.direccion}</span>
                 </div>
-                <span className="font-mono text-[10px] text-emerald-400 uppercase font-bold">Activo</span>
+                <span className="font-mono text-[10px] text-store-accent uppercase font-bold">Activo</span>
               </div>
             ))}
           </div>
@@ -1259,10 +1259,10 @@ export function ConfiguracionWeb() {
         {/* ======================================================== */}
         {/* SECCIÓN 5: APARIENCIA ZEN, ESTADO DE DROP & AVISOS       */}
         {/* ======================================================== */}
-        <div className="bg-[#141416] p-6 rounded-none border border-[#201f1f] shadow-xl space-y-6">
+        <div className="bg-store-raised p-6 rounded-none border border-store-border shadow-xl space-y-6">
           <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#dc143c] text-[20px]">palette</span>
+              <span className="material-symbols-outlined text-store-accent text-[20px]">palette</span>
               <h3 className="font-headline text-sm font-bold text-white uppercase tracking-wider">
                 Apariencia Zen, Estado del Drop & Banner de Avisos
               </h3>
@@ -1272,16 +1272,16 @@ export function ConfiguracionWeb() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             
             {/* Control 1-Click: Insignia de Estado del Drop en Footer */}
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f] space-y-3">
+            <div className="p-4 bg-store-panel border border-store-border space-y-3">
               <div className="flex items-center justify-between">
-                <label className="font-mono text-xs text-[#ac8888] uppercase block font-bold">
+                <label className="font-mono text-xs text-store-muted uppercase block font-bold">
                   Insignia Estado del Drop (Footer)
                 </label>
-                <span className="font-mono text-[10px] text-emerald-400 font-bold uppercase">
+                <span className="font-mono text-[10px] text-store-accent font-bold uppercase">
                   {dropStatus}
                 </span>
               </div>
-              <p className="text-[11px] text-[#8F8F8C] font-mono">
+              <p className="text-[11px] text-store-muted font-mono">
                 Cambia con 1 solo clic el estado visible junto al copyright en el pie de página:
               </p>
               <div className="grid grid-cols-2 gap-2 pt-1">
@@ -1297,8 +1297,8 @@ export function ConfiguracionWeb() {
                     onClick={() => setDropStatus(item.val)}
                     className={`py-2 px-2 text-[10px] font-mono uppercase font-bold border transition-all cursor-pointer text-center ${
                       dropStatus === item.val
-                        ? 'bg-[#dc143c] text-white border-[#dc143c] shadow-[0_0_10px_rgba(220,20,60,0.3)]'
-                        : 'bg-[#141416] text-[#8F8F8C] hover:text-white border-[#201f1f]'
+                        ? 'bg-store-action text-white border-store-edge shadow-none'
+                        : 'bg-store-raised text-store-muted hover:text-white border-store-border'
                     }`}
                   >
                     {item.label}
@@ -1308,11 +1308,11 @@ export function ConfiguracionWeb() {
             </div>
 
             {/* Control 1-Click: Color de Acento Carmesí */}
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f] space-y-3">
-              <label htmlFor="config-accent-color" className="font-mono text-xs text-[#ac8888] uppercase block font-bold">
+            <div className="p-4 bg-store-panel border border-store-border space-y-3">
+              <label htmlFor="config-accent-color" className="font-mono text-xs text-store-muted uppercase block font-bold">
                 Color de Acento Zairen Lab
               </label>
-              <p className="text-[11px] text-[#8F8F8C] font-mono">
+              <p className="text-[11px] text-store-muted font-mono">
                 Selecciona una muestra rápida para cambiar el tono de realce en botones y badges:
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -1329,8 +1329,8 @@ export function ConfiguracionWeb() {
                     onClick={() => setAccentColor(c.hex)}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-mono uppercase border transition-all cursor-pointer ${
                       accentColor.toLowerCase() === c.hex.toLowerCase()
-                        ? 'border-[#dc143c] bg-[#141416] text-white shadow-[0_0_10px_rgba(220,20,60,0.3)]'
-                        : 'border-[#201f1f] bg-[#141416] text-[#8F8F8C] hover:text-white'
+                        ? 'border-store-edge bg-store-raised text-white shadow-none'
+                        : 'border-store-border bg-store-raised text-store-muted hover:text-white'
                     }`}
                   >
                     <span className="w-2.5 h-2.5 rounded-full border border-black/30 shrink-0" style={{ backgroundColor: c.hex }}></span>
@@ -1344,18 +1344,18 @@ export function ConfiguracionWeb() {
                 type="text"
                 value={accentColor}
                 onChange={(e) => setAccentColor(e.target.value)}
-                className="w-full px-3 py-1 bg-[#141416] text-white font-mono text-xs border border-[#201f1f] mt-1"
+                className="w-full px-3 py-1 bg-store-raised text-white font-mono text-xs border border-store-border mt-1"
               />
             </div>
 
             {/* Control 1-Click: Banner Superior Promocional */}
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f] space-y-3 md:col-span-2">
+            <div className="p-4 bg-store-panel border border-store-border space-y-3 md:col-span-2">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="font-mono text-xs text-[#ac8888] uppercase block font-bold">
+                  <span className="font-mono text-xs text-store-muted uppercase block font-bold">
                     Banner de Avisos Superior
                   </span>
-                  <span className="text-[11px] text-[#8F8F8C] font-mono">
+                  <span className="text-[11px] text-store-muted font-mono">
                     Activa un aviso de texto en la cabecera de la tienda
                   </span>
                 </div>
@@ -1364,8 +1364,8 @@ export function ConfiguracionWeb() {
                   onClick={() => setBannerEnabled(!bannerEnabled)}
                   className={`px-3 py-1 font-mono text-[10px] uppercase font-bold border transition-all cursor-pointer ${
                     bannerEnabled
-                      ? 'bg-emerald-950 text-emerald-400 border-emerald-800 shadow-[0_0_8px_rgba(16,185,129,0.2)]'
-                      : 'bg-[#141416] text-[#8F8F8C] border-[#201f1f]'
+                      ? 'bg-store-panel text-store-accent border-store-edge shadow-[0_0_8px_rgba(16,185,129,0.2)]'
+                      : 'bg-store-raised text-store-muted border-store-border'
                   }`}
                 >
                   {bannerEnabled ? '✓ BANNER ACTIVADO' : '✕ BANNER DESACTIVADO'}
@@ -1374,7 +1374,7 @@ export function ConfiguracionWeb() {
 
               {bannerEnabled && (
                 <div className="space-y-2 pt-2 border-t border-white/[0.04]">
-                  <label htmlFor="config-banner-text" className="font-mono text-[10px] text-[#ac8888] uppercase block">
+                  <label htmlFor="config-banner-text" className="font-mono text-[10px] text-store-muted uppercase block">
                     Mensajes Rápidos (1-Clic)
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -1390,8 +1390,8 @@ export function ConfiguracionWeb() {
                         onClick={() => setBannerText(msg)}
                         className={`px-2.5 py-1 text-[10px] font-mono uppercase border transition-all cursor-pointer ${
                           bannerText === msg
-                            ? 'bg-[#dc143c]/20 text-white border-[#dc143c]'
-                            : 'bg-[#141416] text-[#8F8F8C] hover:text-white border-[#201f1f]'
+                            ? 'bg-store-action/20 text-white border-store-edge'
+                            : 'bg-store-raised text-store-muted hover:text-white border-store-border'
                         }`}
                       >
                         {msg}
@@ -1404,15 +1404,15 @@ export function ConfiguracionWeb() {
                     type="text"
                     value={bannerText}
                     onChange={(e) => setBannerText(e.target.value)}
-                    className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                    className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs border border-store-border focus:border-store-edge focus:outline-none"
                   />
                 </div>
               )}
             </div>
 
             {/* Horario de Atención Oficial */}
-            <div className="p-4 bg-[#1c1b1b] border border-[#201f1f] space-y-2 md:col-span-2">
-              <label htmlFor="config-opening-hours" className="font-mono text-xs text-[#ac8888] uppercase block font-bold">
+            <div className="p-4 bg-store-panel border border-store-border space-y-2 md:col-span-2">
+              <label htmlFor="config-opening-hours" className="font-mono text-xs text-store-muted uppercase block font-bold">
                 Horario de Atención Oficial
               </label>
               <input
@@ -1421,7 +1421,7 @@ export function ConfiguracionWeb() {
                 type="text"
                 value={openingHours}
                 onChange={(e) => setOpeningHours(e.target.value)}
-                className="w-full px-3 py-1.5 bg-[#141416] text-white font-mono text-xs rounded-none border border-[#201f1f]"
+                className="w-full px-3 py-1.5 bg-store-raised text-white font-mono text-xs rounded-none border border-store-border"
               />
             </div>
 
@@ -1434,13 +1434,13 @@ export function ConfiguracionWeb() {
       {/* ======================================================== */}
       {isDirty && (
         <div
-          className={`fixed bottom-0 right-0 z-50 bg-[#141416]/95 backdrop-blur-xl border-t-2 border-[#dc143c] shadow-[0_-8px_30px_rgba(0,0,0,0.8)] px-4 py-3.5 transition-all duration-300 animate-in slide-in-from-bottom ${
+          className={`fixed bottom-0 right-0 z-50 bg-store-raised/95 backdrop-blur-xl border-t-2 border-store-edge shadow-[0_-8px_30px_rgba(0,0,0,0.8)] px-4 py-3.5 transition-all duration-300 animate-in slide-in-from-bottom ${
             sidebarCollapsed ? 'left-0 md:left-20' : 'left-0 md:left-64'
           }`}
         >
           <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 px-2 sm:px-4">
             <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-store-action animate-pulse shrink-0"></span>
               <span className="font-headline text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
                 Tienes cambios sin guardar en la configuración
               </span>
@@ -1450,14 +1450,14 @@ export function ConfiguracionWeb() {
               <button
                 type="button"
                 onClick={handleDiscardChanges}
-                className="flex-1 sm:flex-initial px-4 py-2 bg-[#201f1f] hover:bg-[#2a2a2a] text-[#ac8888] hover:text-white font-mono text-xs uppercase tracking-wider transition-colors border border-white/[0.08] cursor-pointer"
+                className="flex-1 sm:flex-initial px-4 py-2 bg-store-panel hover:bg-store-panel text-store-muted hover:text-white font-mono text-xs uppercase tracking-wider transition-colors border border-white/[0.08] cursor-pointer"
               >
                 Descartar
               </button>
               <button
                 type="button"
                 onClick={handleSaveAll}
-                className="flex-1 sm:flex-initial px-5 py-2 bg-[#dc143c] hover:bg-[#ff2d55] text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(220,20,60,0.4)] transition-all cursor-pointer border border-[#dc143c]"
+                className="flex-1 sm:flex-initial px-5 py-2 bg-store-action hover:bg-store-action-hover text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-none transition-all cursor-pointer border border-store-edge"
               >
                 <span className="material-symbols-outlined text-[16px]">save</span>
                 <span>Guardar y Publicar</span>

@@ -15,7 +15,7 @@
   --color-store-heritage: #DC143C;
 }
 
-.storefront {
+.storefront, .admin-shell {
   --store-surface: #0C0C0C;
   --store-raised: #191919;
   --store-panel: #201F1F;
@@ -32,7 +32,7 @@
   color: var(--store-text);
 }
 
-html.light .storefront {
+html.light .storefront, html.light .admin-shell {
   --store-surface: #F4F1E8;
   --store-raised: #F8F5EE;
   --store-panel: #EDE8DF;

@@ -1,0 +1,68 @@
+/* Shared storefront tokens, scoped to the backoffice. Keep existing grid and drawer sizing. */
+.admin-shell {
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--store-edge);
+}
+html.light .admin-shell { color-scheme: light; }
+.admin-shell .bg-noise { opacity: .025; }
+.admin-shell ::selection { background: var(--color-store-action); color: var(--color-store-ink); }
+.admin-shell :is(h1,h2,h3) {
+  font-family: var(--font-display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.admin-shell :is(.font-mono, th, code) { font-family: var(--font-code); }
+.admin-shell :focus-visible {
+  outline: 2px solid var(--store-accent) !important;
+  outline-offset: 3px;
+}
+.admin-shell :is(button, a) { touch-action: manipulation; }
+.admin-shell :is(button, a, input, textarea, select) { border-radius: 0; }
+html .admin-shell :is(input:not([type="checkbox"],[type="radio"],[type="range"],[type="color"]), textarea, select) {
+  color: var(--store-text) !important;
+  background-color: var(--store-raised) !important;
+  border-color: var(--store-border) !important;
+  caret-color: var(--store-accent);
+}
+html .admin-shell :is(input, textarea)::placeholder { color: var(--store-muted) !important; }
+html .admin-shell :is(input, textarea, select):focus {
+  border-color: var(--store-accent) !important;
+  box-shadow: none !important;
+}
+html .admin-shell :is(aside, header) {
+  background-color: var(--store-raised) !important;
+  border-color: var(--store-border) !important;
+}
+.admin-shell table { font-variant-numeric: tabular-nums; }
+html .admin-shell :is(thead tr, table th) {
+  background: var(--store-panel) !important;
+  border-color: var(--store-border) !important;
+  color: var(--store-muted) !important;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding-block: .85rem;
+}
+html .admin-shell tbody tr { border-color: var(--store-border) !important; }
+html .admin-shell tbody tr:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--store-accent) 10%, var(--store-raised)) !important;
+}
+.admin-shell table td { vertical-align: middle; }
+.admin-shell button:disabled { cursor: not-allowed; }
+html .admin-shell :is(.bg-store-action, .hover\:bg-store-action:hover, .hover\:bg-store-action-hover:hover),
+html .admin-shell :is(.bg-store-action, .hover\:bg-store-action:hover, .hover\:bg-store-action-hover:hover) :is(span,svg) {
+  color: var(--color-store-ink) !important;
+  text-shadow: none;
+}
+@media (max-width: 48rem) {
+  .admin-shell :is(input, select, textarea) { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell *, .admin-shell *::before, .admin-shell *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

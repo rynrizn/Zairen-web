@@ -266,15 +266,15 @@ export function ColeccionesManager() {
   return (
     <div className="space-y-6">
       {/* Cabecera de la sección */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#141416] p-4 sm:p-6 border border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-store-raised p-4 sm:p-6 border border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2.5 h-2.5 bg-[#dc143c]"></span>
+            <span className="w-2.5 h-2.5 bg-store-action"></span>
             <h1 className="font-headline text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
               Gestión de Colecciones // Drops
             </h1>
           </div>
-          <p className="font-mono text-xs text-[#ac8888]">
+          <p className="font-mono text-xs text-store-muted">
             Administra las categorías y lanzamientos oficiales de prendas en la tienda.
           </p>
         </div>
@@ -283,7 +283,7 @@ export function ColeccionesManager() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="flex items-center gap-2 bg-[#dc143c] hover:bg-[#ff2d55] text-white px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer border border-[#dc143c]"
+            className="flex items-center gap-2 bg-store-action hover:bg-store-action-hover text-white px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer border border-store-edge"
           >
             <span className="material-symbols-outlined text-[16px]">add</span>
             Nueva Colección
@@ -293,16 +293,16 @@ export function ColeccionesManager() {
 
       {/* Tarjeta Informativa de Prendas sin Colección */}
       {sinColeccionCount > 0 && (
-        <div className="bg-[#1c1b1b] border border-amber-600/30 p-3 sm:p-4 flex items-center justify-between gap-3">
+        <div className="bg-store-panel border border-store-edge/30 p-3 sm:p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-amber-400 text-[20px]">
+            <span className="material-symbols-outlined text-store-accent text-[20px]">
               folder_off
             </span>
             <div>
-              <p className="font-mono text-xs text-amber-200 font-bold">
+              <p className="font-mono text-xs text-store-accent font-bold">
                 {sinColeccionCount} {sinColeccionCount === 1 ? 'prenda huérfana' : 'prendas huérfanas'} sin colección asignada
               </p>
-              <p className="font-mono text-[11px] text-[#ac8888]">
+              <p className="font-mono text-[11px] text-store-muted">
                 Estas prendas aparecen en el catálogo general pero no tienen un drop específico.
               </p>
             </div>
@@ -311,25 +311,25 @@ export function ColeccionesManager() {
       )}
 
       {/* Grilla / Tabla de Colecciones */}
-      <div className="bg-[#141416] border border-white/[0.08] overflow-hidden">
+      <div className="bg-store-raised border border-white/[0.08] overflow-hidden">
         {loading ? (
           <div className="py-16 text-center">
-            <div className="inline-block w-6 h-6 border-2 border-[#dc143c] border-t-transparent animate-spin mb-2"></div>
-            <p className="font-mono text-xs text-[#ac8888]">Cargando colecciones...</p>
+            <div className="inline-block w-6 h-6 border-2 border-store-edge border-t-transparent animate-spin mb-2"></div>
+            <p className="font-mono text-xs text-store-muted">Cargando colecciones...</p>
           </div>
         ) : colecciones.length === 0 ? (
           <div className="py-16 text-center flex flex-col items-center justify-center space-y-3">
-            <span className="material-symbols-outlined text-[36px] text-[#ac8888]">
+            <span className="material-symbols-outlined text-[36px] text-store-muted">
               category
             </span>
             <p className="font-mono text-sm text-white font-bold">No hay colecciones registradas</p>
-            <p className="font-mono text-xs text-[#ac8888] max-w-sm">
+            <p className="font-mono text-xs text-store-muted max-w-sm">
               Crea tu primera colección para clasificar tus prendas en el catálogo.
             </p>
             <button
               type="button"
               onClick={openCreateModal}
-              className="mt-2 bg-[#dc143c] hover:bg-[#ff2d55] text-white px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="mt-2 bg-store-action hover:bg-store-action-hover text-white px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               + Crear Primera Colección
             </button>
@@ -340,7 +340,7 @@ export function ColeccionesManager() {
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left font-mono text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-white/[0.08] bg-[#1c1b1b] text-[#ac8888] uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-white/[0.08] bg-store-panel text-store-muted uppercase tracking-wider text-[11px]">
                     <th className="py-3 px-4">Orden</th>
                     <th className="py-3 px-4">Nombre // Slug</th>
                     <th className="py-3 px-4 text-center">Prendas</th>
@@ -353,14 +353,14 @@ export function ColeccionesManager() {
                 <tbody className="divide-y divide-white/[0.04]">
                   {colecciones.map((col) => (
                     <tr key={col.id} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="py-3 px-4 text-[#ac8888] font-bold">
+                      <td className="py-3 px-4 text-store-muted font-bold">
                         #{col.orden}
                       </td>
                       <td className="py-3 px-4">
                         <div className="font-bold text-white uppercase tracking-wider">
                           {col.nombre}
                         </div>
-                        <div className="text-[10px] text-[#ac8888]">
+                        <div className="text-[10px] text-store-muted">
                           /{col.slug}
                         </div>
                       </td>
@@ -370,8 +370,8 @@ export function ColeccionesManager() {
                       <td className="py-3 px-4 text-center">
                         <span className={`px-2 py-0.5 text-[10px] font-bold ${
                           col.productosConStock > 0
-                            ? 'bg-emerald-950/50 text-emerald-300 border border-emerald-800/40'
-                            : 'bg-[#201f1f] text-[#ac8888]'
+                            ? 'bg-store-panel/50 text-store-accent border border-store-edge/40'
+                            : 'bg-store-panel text-store-muted'
                         }`}>
                           {col.productosConStock}
                         </span>
@@ -385,7 +385,7 @@ export function ColeccionesManager() {
                           onClick={() => handleToggleActiva(col)}
                           className={`px-2.5 py-1 text-[10px] font-bold uppercase transition-colors cursor-pointer border ${
                             col.activa
-                              ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800/60 hover:bg-emerald-900/80'
+                              ? 'bg-store-panel/60 text-store-accent border-store-edge/60 hover:bg-store-action/80'
                               : 'bg-zinc-900 text-zinc-400 border-zinc-700 hover:text-white'
                           }`}
                           title={col.activa ? 'Click para pausar' : 'Click para activar'}
@@ -398,7 +398,7 @@ export function ColeccionesManager() {
                           <button
                             type="button"
                             onClick={() => openEditModal(col)}
-                            className="p-1.5 bg-[#201f1f] hover:bg-white hover:text-black text-[#ac8888] transition-colors cursor-pointer"
+                            className="p-1.5 bg-store-panel hover:bg-white hover:text-black text-store-muted transition-colors cursor-pointer"
                             title="Editar colección"
                           >
                             <span className="material-symbols-outlined text-[16px]">edit</span>
@@ -406,7 +406,7 @@ export function ColeccionesManager() {
                           <button
                             type="button"
                             onClick={() => openDeleteModal(col)}
-                            className="p-1.5 bg-[#201f1f] hover:bg-[#dc143c] text-[#ac8888] hover:text-white transition-colors cursor-pointer"
+                            className="p-1.5 bg-store-panel hover:bg-store-action text-store-muted hover:text-white transition-colors cursor-pointer"
                             title="Eliminar colección"
                           >
                             <span className="material-symbols-outlined text-[16px]">delete</span>
@@ -426,12 +426,12 @@ export function ColeccionesManager() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono text-[#ac8888]">#{col.orden}</span>
+                        <span className="text-[10px] font-mono text-store-muted">#{col.orden}</span>
                         <h3 className="font-headline font-bold text-sm text-white uppercase tracking-wider">
                           {col.nombre}
                         </h3>
                       </div>
-                      <p className="font-mono text-[10px] text-[#ac8888] mt-0.5">
+                      <p className="font-mono text-[10px] text-store-muted mt-0.5">
                         /{col.slug}
                       </p>
                     </div>
@@ -440,7 +440,7 @@ export function ColeccionesManager() {
                       onClick={() => handleToggleActiva(col)}
                       className={`px-2 py-0.5 text-[10px] font-mono font-bold uppercase border ${
                         col.activa
-                          ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800/60'
+                          ? 'bg-store-panel/60 text-store-accent border-store-edge/60'
                           : 'bg-zinc-900 text-zinc-400 border-zinc-700'
                       }`}
                     >
@@ -448,17 +448,17 @@ export function ColeccionesManager() {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 bg-[#1c1b1b] p-2 font-mono text-[11px] text-center border border-white/[0.04]">
+                  <div className="grid grid-cols-3 gap-2 bg-store-panel p-2 font-mono text-[11px] text-center border border-white/[0.04]">
                     <div>
-                      <div className="text-[9px] text-[#ac8888] uppercase">Prendas</div>
+                      <div className="text-[9px] text-store-muted uppercase">Prendas</div>
                       <div className="font-bold text-white">{col.totalProductos}</div>
                     </div>
                     <div>
-                      <div className="text-[9px] text-[#ac8888] uppercase">Con Stock</div>
-                      <div className="font-bold text-emerald-400">{col.productosConStock}</div>
+                      <div className="text-[9px] text-store-muted uppercase">Con Stock</div>
+                      <div className="font-bold text-store-accent">{col.productosConStock}</div>
                     </div>
                     <div>
-                      <div className="text-[9px] text-[#ac8888] uppercase">Unidades</div>
+                      <div className="text-[9px] text-store-muted uppercase">Unidades</div>
                       <div className="font-bold text-white">{col.stockTotal}</div>
                     </div>
                   </div>
@@ -467,14 +467,14 @@ export function ColeccionesManager() {
                     <button
                       type="button"
                       onClick={() => openEditModal(col)}
-                      className="flex-1 py-1.5 bg-[#201f1f] hover:bg-white hover:text-black text-[#ac8888] font-mono text-xs uppercase font-bold text-center border border-white/[0.08]"
+                      className="flex-1 py-1.5 bg-store-panel hover:bg-white hover:text-black text-store-muted font-mono text-xs uppercase font-bold text-center border border-white/[0.08]"
                     >
                       Editar
                     </button>
                     <button
                       type="button"
                       onClick={() => openDeleteModal(col)}
-                      className="px-3 py-1.5 bg-[#201f1f] hover:bg-[#dc143c] text-[#ac8888] hover:text-white font-mono text-xs uppercase font-bold border border-white/[0.08]"
+                      className="px-3 py-1.5 bg-store-panel hover:bg-store-action text-store-muted hover:text-white font-mono text-xs uppercase font-bold border border-white/[0.08]"
                     >
                       Eliminar
                     </button>
@@ -496,12 +496,12 @@ export function ColeccionesManager() {
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="bg-[#141416] border border-white/[0.12] w-full max-w-lg p-5 sm:p-6 shadow-2xl my-auto"
+            className="bg-store-raised border border-white/[0.12] w-full max-w-lg p-5 sm:p-6 shadow-2xl my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-4">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 bg-[#dc143c]"></span>
+                <span className="w-2.5 h-2.5 bg-store-action"></span>
                 <h3 className="font-headline text-base font-bold uppercase text-white tracking-wider">
                   {editingCol ? 'Editar Colección' : 'Nueva Colección // Drop'}
                 </h3>
@@ -509,7 +509,7 @@ export function ColeccionesManager() {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-7 h-7 bg-[#201f1f] hover:bg-[#dc143c] text-[#ac8888] hover:text-white flex items-center justify-center font-mono text-xs"
+                className="w-7 h-7 bg-store-panel hover:bg-store-action text-store-muted hover:text-white flex items-center justify-center font-mono text-xs"
               >
                 ✕
               </button>
@@ -517,8 +517,8 @@ export function ColeccionesManager() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block font-mono text-xs uppercase text-[#ac8888] mb-1">
-                  Nombre de la Colección <span className="text-[#dc143c]">*</span>
+                <label className="block font-mono text-xs uppercase text-store-muted mb-1">
+                  Nombre de la Colección <span className="text-store-accent">*</span>
                 </label>
                 <input
                   type="text"
@@ -526,46 +526,46 @@ export function ColeccionesManager() {
                   value={formData.nombre}
                   onChange={(e) => handleNombreChange(e.target.value)}
                   placeholder="Ej: Drop Cyber Zero"
-                  className="w-full bg-[#1c1b1b] text-white font-mono text-xs px-3 py-2 border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full bg-store-panel text-white font-mono text-xs px-3 py-2 border border-white/[0.08] focus:border-store-edge focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-xs uppercase text-[#ac8888] mb-1">
-                  Slug URL <span className="text-[#ac8888]/60">(Identificador en enlaces)</span>
+                <label className="block font-mono text-xs uppercase text-store-muted mb-1">
+                  Slug URL <span className="text-store-muted/60">(Identificador en enlaces)</span>
                 </label>
                 <input
                   type="text"
                   value={formData.slug}
                   onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
                   placeholder="ej: drop-cyber-zero"
-                  className="w-full bg-[#1c1b1b] text-white font-mono text-xs px-3 py-2 border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full bg-store-panel text-white font-mono text-xs px-3 py-2 border border-white/[0.08] focus:border-store-edge focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-xs uppercase text-[#ac8888] mb-1">
-                  Descripción Corta <span className="text-[#ac8888]/60">(Opcional)</span>
+                <label className="block font-mono text-xs uppercase text-store-muted mb-1">
+                  Descripción Corta <span className="text-store-muted/60">(Opcional)</span>
                 </label>
                 <textarea
                   rows={2}
                   value={formData.descripcion}
                   onChange={(e) => setFormData({ ...formData, descripcion: e.target.value })}
                   placeholder="Breve detalle conceptual del drop..."
-                  className="w-full bg-[#1c1b1b] text-white font-mono text-xs px-3 py-2 border border-white/[0.08] focus:border-[#dc143c] focus:outline-none resize-none"
+                  className="w-full bg-store-panel text-white font-mono text-xs px-3 py-2 border border-white/[0.08] focus:border-store-edge focus:outline-none resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-mono text-xs uppercase text-[#ac8888] mb-1">
+                  <label className="block font-mono text-xs uppercase text-store-muted mb-1">
                     Orden de Visualización
                   </label>
                   <input
                     type="number"
                     value={formData.orden}
                     onChange={(e) => setFormData({ ...formData, orden: parseInt(e.target.value, 10) || 0 })}
-                    className="w-full bg-[#1c1b1b] text-white font-mono text-xs px-3 py-2 border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                    className="w-full bg-store-panel text-white font-mono text-xs px-3 py-2 border border-white/[0.08] focus:border-store-edge focus:outline-none"
                   />
                 </div>
 
@@ -575,7 +575,7 @@ export function ColeccionesManager() {
                       type="checkbox"
                       checked={formData.activa}
                       onChange={(e) => setFormData({ ...formData, activa: e.target.checked })}
-                      className="accent-[#dc143c] w-4 h-4 cursor-pointer"
+                      className="accent-store-action w-4 h-4 cursor-pointer"
                     />
                     <span className="font-mono text-xs text-white uppercase select-none">
                       Colección Activa
@@ -588,14 +588,14 @@ export function ColeccionesManager() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 bg-[#201f1f] text-[#ac8888] hover:text-white font-mono text-xs uppercase border border-white/[0.08] cursor-pointer"
+                  className="px-4 py-2 bg-store-panel text-store-muted hover:text-white font-mono text-xs uppercase border border-white/[0.08] cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase font-bold border border-[#dc143c] cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase font-bold border border-store-edge cursor-pointer disabled:opacity-50"
                 >
                   {saving ? 'Guardando...' : editingCol ? 'Actualizar Colección' : 'Crear Colección'}
                 </button>
@@ -616,10 +616,10 @@ export function ColeccionesManager() {
           onClick={() => !deleteModal.loading && setDeleteModal({ isOpen: false, col: null, loading: false, errorDetails: null })}
         >
           <div
-            className="bg-[#141416] border border-white/[0.12] w-full max-w-md p-5 sm:p-6 shadow-2xl my-auto"
+            className="bg-store-raised border border-white/[0.12] w-full max-w-md p-5 sm:p-6 shadow-2xl my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-2 text-[#dc143c] mb-3">
+            <div className="flex items-center gap-2 text-store-accent mb-3">
               <span className="material-symbols-outlined text-[24px]">warning</span>
               <h3 className="font-headline text-base font-bold uppercase text-white tracking-wider">
                 Eliminar Colección
@@ -629,28 +629,28 @@ export function ColeccionesManager() {
             {deleteModal.errorDetails ? (
               /* Caso de Bloqueo: Existen Prendas con Stock */
               <div className="space-y-4">
-                <div className="bg-red-950/40 border border-red-600/40 p-3 text-red-200 font-mono text-xs">
+                <div className="bg-store-panel/40 border border-store-edge/40 p-3 text-store-accent font-mono text-xs">
                   <p className="font-bold mb-1">Acción no permitida por seguridad comercial:</p>
                   <p>{deleteModal.errorDetails.message}</p>
                 </div>
 
                 {deleteModal.errorDetails.detalles.length > 0 && (
                   <div>
-                    <p className="font-mono text-[11px] uppercase text-[#ac8888] mb-1.5 font-bold">
+                    <p className="font-mono text-[11px] uppercase text-store-muted mb-1.5 font-bold">
                       Prendas con stock en esta colección ({deleteModal.errorDetails.detalles.length}):
                     </p>
-                    <ul className="max-h-36 overflow-y-auto divide-y divide-white/[0.06] bg-[#1c1b1b] border border-white/[0.06] p-2">
+                    <ul className="max-h-36 overflow-y-auto divide-y divide-white/[0.06] bg-store-panel border border-white/[0.06] p-2">
                       {deleteModal.errorDetails.detalles.map((p) => (
                         <li key={p.id} className="py-1 font-mono text-[11px] flex items-center justify-between">
                           <span className="text-white truncate pr-2">{p.nombre}</span>
-                          <span className="text-emerald-400 font-bold shrink-0">{p.stock} un.</span>
+                          <span className="text-store-accent font-bold shrink-0">{p.stock} un.</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
 
-                <p className="font-mono text-[10px] text-[#ac8888]">
+                <p className="font-mono text-[10px] text-store-muted">
                   Para eliminar esta colección, edita cada una de estas prendas y asígnalas a otra colección primero.
                 </p>
 
@@ -658,7 +658,7 @@ export function ColeccionesManager() {
                   <button
                     type="button"
                     onClick={() => setDeleteModal({ isOpen: false, col: null, loading: false, errorDetails: null })}
-                    className="px-4 py-2 bg-[#201f1f] hover:bg-white hover:text-black text-white font-mono text-xs uppercase font-bold border border-white/[0.08] cursor-pointer"
+                    className="px-4 py-2 bg-store-panel hover:bg-white hover:text-black text-white font-mono text-xs uppercase font-bold border border-white/[0.08] cursor-pointer"
                   >
                     Entendido, regresar
                   </button>
@@ -667,13 +667,13 @@ export function ColeccionesManager() {
             ) : (
               /* Caso de Confirmación Estándar */
               <div className="space-y-4">
-                <p className="font-mono text-xs text-[#ac8888] leading-relaxed">
+                <p className="font-mono text-xs text-store-muted leading-relaxed">
                   ¿Estás seguro de que deseas eliminar la colección{' '}
                   <strong className="text-white">"{deleteModal.col.nombre}"</strong>?
                 </p>
 
                 {deleteModal.col.totalProductos > 0 && (
-                  <div className="bg-amber-950/30 border border-amber-600/30 p-2.5 font-mono text-[11px] text-amber-200">
+                  <div className="bg-store-panel/30 border border-store-edge/30 p-2.5 font-mono text-[11px] text-store-accent">
                     Esta colección contiene {deleteModal.col.totalProductos} prenda(s) sin unidades disponibles. Al eliminarla, pasarán automáticamente al estado <strong>"Sin colección"</strong>.
                   </div>
                 )}
@@ -683,7 +683,7 @@ export function ColeccionesManager() {
                     type="button"
                     disabled={deleteModal.loading}
                     onClick={() => setDeleteModal({ isOpen: false, col: null, loading: false, errorDetails: null })}
-                    className="px-4 py-2 bg-[#201f1f] text-[#ac8888] hover:text-white font-mono text-xs uppercase border border-white/[0.08] cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2 bg-store-panel text-store-muted hover:text-white font-mono text-xs uppercase border border-white/[0.08] cursor-pointer disabled:opacity-50"
                   >
                     Cancelar
                   </button>
@@ -691,7 +691,7 @@ export function ColeccionesManager() {
                     type="button"
                     disabled={deleteModal.loading}
                     onClick={confirmDelete}
-                    className="px-4 py-2 bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase font-bold border border-[#dc143c] cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2 bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase font-bold border border-store-edge cursor-pointer disabled:opacity-50"
                   >
                     {deleteModal.loading ? 'Eliminando...' : 'Sí, Eliminar'}
                   </button>

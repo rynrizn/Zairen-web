@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/admin.css';
 import { siteConfig } from '../config/site';
 import { formatPageTitle } from '../lib/formatTitle';
 import { Toaster } from '../components/ui/Toaster';
@@ -64,7 +65,7 @@ const finalTitle = formatPageTitle(title);
       });
     </script>
   </head>
-  <body class="bg-[#0A0A0A] text-[#FAF9F6] antialiased min-h-screen flex flex-col font-body relative overflow-x-hidden w-full max-w-full">
+  <body class="admin-shell bg-store-surface text-store-text antialiased min-h-screen flex flex-col font-body relative overflow-x-hidden w-full max-w-full">
     {/* Textura sutil de ruido Zen Washi / Sumi-iro */}
     <div class="bg-noise" aria-hidden="true"></div>
 
@@ -82,8 +83,8 @@ const finalTitle = formatPageTitle(title);
         {/* Topbar de Administración Desktop con Selector de Tema */}
         <div class="hidden lg:flex items-center justify-between px-2 pb-5 mb-6 border-b border-white/[0.08]">
           <div class="flex items-center gap-3">
-            <span class="w-2 h-2 bg-[#dc143c]"></span>
-            <span class="font-mono text-xs text-[#ffb3b3] uppercase tracking-wider font-bold">
+            <span class="w-2 h-2 bg-store-action"></span>
+            <span class="font-mono text-xs text-store-accent uppercase tracking-wider font-bold">
               ZAIREN LAB // SISTEMA DE CONTROL CORE
             </span>
           </div>
@@ -93,7 +94,7 @@ const finalTitle = formatPageTitle(title);
               href="/catalogo"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-none bg-[#141416] hover:bg-[#1c1b1b] border border-white/[0.08] text-[#8F8F8C] hover:text-white font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-colors"
+              class="px-3 py-1.5 rounded-none bg-store-raised hover:bg-store-panel border border-white/[0.08] text-store-muted hover:text-white font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-colors"
             >
               <span>Ver Tienda</span>
               <span class="text-[10px]">↗</span>
@@ -105,7 +106,7 @@ const finalTitle = formatPageTitle(title);
               type="button"
               aria-label="Cambiar tema de color"
               title="Alternar modo claro / oscuro"
-              class="w-8 h-8 rounded-none bg-[#141416] hover:bg-[#1c1b1b] border border-white/[0.08] text-[#8F8F8C] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              class="w-8 h-8 rounded-none bg-store-raised hover:bg-store-panel border border-white/[0.08] text-store-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             >
               <span id="theme-icon-dark" class="material-symbols-outlined text-[18px]">dark_mode</span>
               <span id="theme-icon-light" class="material-symbols-outlined text-[18px]">light_mode</span>

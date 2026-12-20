@@ -204,21 +204,21 @@ export function UsuariosManager() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-white/[0.06]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 bg-[#dc143c] animate-pulse"></span>
-            <span className="font-mono text-xs text-[#dc143c] uppercase tracking-wider font-bold">
+            <span className="w-2 h-2 bg-store-action animate-pulse"></span>
+            <span className="font-mono text-xs text-store-accent uppercase tracking-wider font-bold">
               ACCESOS & SEGURIDAD // AUTH CORE
             </span>
           </div>
-          <h1 className="font-headline text-3xl md:text-5xl font-bold text-[#e5e2e1] uppercase tracking-tight">
-            GESTIÓN DE USUARIOS <span className="text-[#dc143c] text-xl font-mono font-normal">// OPERADORES OS</span>
+          <h1 className="font-headline text-3xl md:text-5xl font-bold text-store-text uppercase tracking-tight">
+            GESTIÓN DE USUARIOS <span className="text-store-accent text-xl font-mono font-normal">// OPERADORES OS</span>
           </h1>
-          <div className="h-0.5 w-60 bg-gradient-to-r from-[#dc143c] via-[#dc143c]/40 to-transparent mt-2"></div>
+          <div className="h-0.5 w-60 bg-gradient-to-r from-store-action via-store-action/40 to-transparent mt-2"></div>
         </div>
 
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="px-5 py-2.5 rounded-none bg-[#dc143c] hover:bg-[#ff2d55] text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-[0_4px_20px_rgba(220,20,60,0.35)] transition-all cursor-pointer border border-[#dc143c]"
+          className="px-5 py-2.5 rounded-none bg-store-action hover:bg-store-action-hover text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-none transition-all cursor-pointer border border-store-edge"
         >
           <span className="material-symbols-outlined text-[18px]">person_add</span>
           <span>+ Nuevo Operador</span>
@@ -227,35 +227,35 @@ export function UsuariosManager() {
 
       {/* 2. Micro KPIs Ortogonales */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#1c1b1b]/90 p-4 rounded-none border border-[#201f1f] flex items-center gap-3">
-          <div className="w-10 h-10 rounded-none bg-[#141416] border border-[#201f1f] flex items-center justify-center text-[#dc143c]">
+        <div className="bg-store-panel/90 p-4 rounded-none border border-store-border flex items-center gap-3">
+          <div className="w-10 h-10 rounded-none bg-store-raised border border-store-border flex items-center justify-center text-store-accent">
             <span className="material-symbols-outlined text-[20px]">admin_panel_settings</span>
           </div>
           <div>
-            <span className="font-mono text-[10px] text-[#ac8888] uppercase block">Operadores Registrados</span>
+            <span className="font-mono text-[10px] text-store-muted uppercase block">Operadores Registrados</span>
             <span className="font-headline text-lg font-bold text-white">{usuarios.length} cuentas</span>
           </div>
         </div>
 
-        <div className="bg-[#1c1b1b]/90 p-4 rounded-none border border-[#201f1f] flex items-center gap-3">
-          <div className="w-10 h-10 rounded-none bg-[#141416] border border-[#201f1f] flex items-center justify-center text-emerald-400">
+        <div className="bg-store-panel/90 p-4 rounded-none border border-store-border flex items-center gap-3">
+          <div className="w-10 h-10 rounded-none bg-store-raised border border-store-border flex items-center justify-center text-store-accent">
             <span className="material-symbols-outlined text-[20px]">verified_user</span>
           </div>
           <div>
-            <span className="font-mono text-[10px] text-[#ac8888] uppercase block">Cuentas Activas</span>
-            <span className="font-headline text-lg font-bold text-emerald-400">
+            <span className="font-mono text-[10px] text-store-muted uppercase block">Cuentas Activas</span>
+            <span className="font-headline text-lg font-bold text-store-accent">
               {usuarios.filter((u) => u.isActive).length} operativas
             </span>
           </div>
         </div>
 
-        <div className="bg-[#1c1b1b]/90 p-4 rounded-none border border-[#201f1f] flex items-center gap-3">
-          <div className="w-10 h-10 rounded-none bg-[#141416] border border-[#201f1f] flex items-center justify-center text-[#ffb3b3]">
+        <div className="bg-store-panel/90 p-4 rounded-none border border-store-border flex items-center gap-3">
+          <div className="w-10 h-10 rounded-none bg-store-raised border border-store-border flex items-center justify-center text-store-accent">
             <span className="material-symbols-outlined text-[20px]">hub</span>
           </div>
           <div>
-            <span className="font-mono text-[10px] text-[#ac8888] uppercase block">Nodos Asignados</span>
-            <span className="font-headline text-lg font-bold text-[#ffb3b3]">
+            <span className="font-mono text-[10px] text-store-muted uppercase block">Nodos Asignados</span>
+            <span className="font-headline text-lg font-bold text-store-accent">
               {new Set(usuarios.map((u) => u.location)).size} ubicaciones
             </span>
           </div>
@@ -263,9 +263,9 @@ export function UsuariosManager() {
       </div>
 
       {/* 3. Tabla Master de Operadores */}
-      <div className="w-full overflow-x-auto rounded-none bg-[#1c1b1b]/90 border border-[#201f1f] shadow-xl">
+      <div className="w-full overflow-x-auto rounded-none bg-store-panel/90 border border-store-border shadow-xl">
         <table className="w-full text-left font-sans text-xs">
-          <thead className="bg-[#141416]/70 font-mono text-[10px] text-[#ac8888] uppercase tracking-wider">
+          <thead className="bg-store-raised/70 font-mono text-[10px] text-store-muted uppercase tracking-wider">
             <tr>
               <th className="py-3 px-4">Operador</th>
               <th className="py-3 px-4">Correo Electrónico</th>
@@ -276,40 +276,40 @@ export function UsuariosManager() {
               <th className="py-3 px-4 text-right">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04] text-[#e5e2e1]">
+          <tbody className="divide-y divide-white/[0.04] text-store-text">
             {loading ? (
               <tr>
-                <td colSpan={7} className="py-12 text-center text-xs font-mono text-[#ac8888] animate-pulse">
+                <td colSpan={7} className="py-12 text-center text-xs font-mono text-store-muted animate-pulse">
                   Verificando operadores autorizados en Supabase...
                 </td>
               </tr>
             ) : usuarios.length > 0 ? (
               usuarios.map((user) => (
-                <tr key={user.id} className="hover:bg-[#201f1f]/50 transition-colors">
+                <tr key={user.id} className="hover:bg-store-panel/50 transition-colors">
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-none bg-[#201f1f] text-white font-headline text-xs font-bold flex items-center justify-center shrink-0 border border-white/[0.08]">
+                      <div className="w-9 h-9 rounded-none bg-store-panel text-white font-headline text-xs font-bold flex items-center justify-center shrink-0 border border-white/[0.08]">
                         {user.initials}
                       </div>
                       <span className="font-bold text-white">{user.name}</span>
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 font-mono text-xs text-[#ac8888]">{user.email}</td>
+                  <td className="py-3.5 px-4 font-mono text-xs text-store-muted">{user.email}</td>
                   <td className="py-3.5 px-3">
                     <span
                       className={`px-2.5 py-0.5 rounded-none font-mono text-[10px] font-bold uppercase tracking-wider border ${
                         user.role === 'SuperAdmin'
-                          ? 'bg-[#dc143c]/20 text-[#dc143c] border-[#dc143c]/40'
+                          ? 'bg-store-action/20 text-store-accent border-store-edge/40'
                           : user.role === 'Vendedor POS'
-                          ? 'bg-blue-950 text-blue-300 border-blue-800/40'
-                          : 'bg-amber-950 text-amber-300 border-amber-800/40'
+                          ? 'bg-store-panel text-store-accent border-store-edge/40'
+                          : 'bg-store-panel text-store-accent border-store-edge/40'
                       }`}
                     >
                       {user.role}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 text-[#e5e2e1]">{user.location}</td>
-                  <td className="py-3.5 px-3 font-mono text-[11px] text-[#ac8888]">
+                  <td className="py-3.5 px-4 text-store-text">{user.location}</td>
+                  <td className="py-3.5 px-3 font-mono text-[11px] text-store-muted">
                     {user.lastLogin}
                   </td>
                   <td className="py-3.5 px-3 text-center">
@@ -318,8 +318,8 @@ export function UsuariosManager() {
                       onClick={() => handleToggleStatus(user.id)}
                       className={`px-2.5 py-0.5 rounded-none font-mono text-[10px] font-bold uppercase transition-all cursor-pointer border ${
                         user.isActive
-                          ? 'bg-emerald-950 text-emerald-400 border-emerald-800 hover:bg-emerald-900'
-                          : 'bg-red-950 text-red-400 border-red-800 hover:bg-red-900'
+                          ? 'bg-store-panel text-store-accent border-store-edge hover:bg-store-action'
+                          : 'bg-store-panel text-store-accent border-store-edge hover:bg-store-action'
                       }`}
                     >
                       {user.isActive ? 'Activo' : 'Inactivo'}
@@ -329,7 +329,7 @@ export function UsuariosManager() {
                     <button
                       type="button"
                       onClick={() => handleOpenEdit(user)}
-                      className="p-1.5 rounded-none bg-[#141416] hover:bg-[#dc143c] text-[#ac8888] hover:text-white transition-colors cursor-pointer border border-[#201f1f]"
+                      className="p-1.5 rounded-none bg-store-raised hover:bg-store-action text-store-muted hover:text-white transition-colors cursor-pointer border border-store-border"
                       title="Editar Permisos"
                     >
                       <span className="material-symbols-outlined text-[16px]">edit</span>
@@ -339,7 +339,7 @@ export function UsuariosManager() {
               ))
             ) : (
               <tr>
-                <td colSpan={7} className="py-12 text-center text-xs font-mono text-[#ac8888]">
+                <td colSpan={7} className="py-12 text-center text-xs font-mono text-store-muted">
                   No hay operadores registrados en el sistema.
                 </td>
               </tr>
@@ -351,7 +351,7 @@ export function UsuariosManager() {
       {/* Modal: Crear / Editar Operador Ortogonal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#141416] border border-[#201f1f] rounded-none p-6 max-w-md w-full space-y-4 shadow-2xl relative">
+          <div className="bg-store-raised border border-store-border rounded-none p-6 max-w-md w-full space-y-4 shadow-2xl relative">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
               <h3 className="font-headline text-base text-white font-bold uppercase tracking-tight">
                 {selectedUser ? 'Editar Operador' : 'Registrar Nuevo Operador'}
@@ -359,7 +359,7 @@ export function UsuariosManager() {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-none bg-[#201f1f] hover:bg-[#dc143c] text-[#ac8888] hover:text-white flex items-center justify-center cursor-pointer border border-white/[0.08]"
+                className="w-8 h-8 rounded-none bg-store-panel hover:bg-store-action text-store-muted hover:text-white flex items-center justify-center cursor-pointer border border-white/[0.08]"
               >
                 ✕
               </button>
@@ -367,7 +367,7 @@ export function UsuariosManager() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="font-mono text-xs text-[#ac8888] uppercase block mb-1">
+                <label className="font-mono text-xs text-store-muted uppercase block mb-1">
                   Nombre Completo
                 </label>
                 <input
@@ -375,13 +375,13 @@ export function UsuariosManager() {
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="Ej: Kenji Sato"
-                  className="w-full px-3 py-2 bg-[#1c1b1b] text-white font-sans text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full px-3 py-2 bg-store-panel text-white font-sans text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
                   required
                 />
               </div>
 
               <div>
-                <label className="font-mono text-xs text-[#ac8888] uppercase block mb-1">
+                <label className="font-mono text-xs text-store-muted uppercase block mb-1">
                   Correo Electrónico
                 </label>
                 <input
@@ -389,14 +389,14 @@ export function UsuariosManager() {
                   value={formEmail}
                   onChange={(e) => setFormEmail(e.target.value)}
                   placeholder="kenji@zairenlab.com"
-                  className="w-full px-3 py-2 bg-[#1c1b1b] text-white font-mono text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                  className="w-full px-3 py-2 bg-store-panel text-white font-mono text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
                   required
                 />
               </div>
 
               {/* Campo Contraseña con Ojito (Mostrar / Ocultar) */}
               <div>
-                <label className="font-mono text-xs text-[#ac8888] uppercase block mb-1">
+                <label className="font-mono text-xs text-store-muted uppercase block mb-1">
                   {selectedUser ? 'Nueva Contraseña (Dejar vacío para mantener)' : 'Contraseña de Acceso'}
                 </label>
                 <div className="relative">
@@ -406,12 +406,12 @@ export function UsuariosManager() {
                     onChange={(e) => setFormPassword(e.target.value)}
                     placeholder={selectedUser ? '••••••••••••' : 'Introduce contraseña segura'}
                     required={!selectedUser}
-                    className="w-full px-3 py-2 pr-10 bg-[#1c1b1b] text-white font-mono text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                    className="w-full px-3 py-2 pr-10 bg-store-panel text-white font-mono text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#ac8888] hover:text-white p-1 cursor-pointer transition-colors"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-store-muted hover:text-white p-1 cursor-pointer transition-colors"
                     title={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
                   >
                     {showPassword ? (
@@ -435,13 +435,13 @@ export function UsuariosManager() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-mono text-xs text-[#ac8888] uppercase block mb-1">
+                  <label className="font-mono text-xs text-store-muted uppercase block mb-1">
                     Rol
                   </label>
                   <select
                     value={formRole}
                     onChange={(e) => setFormRole(e.target.value as UserRole)}
-                    className="w-full px-3 py-2 bg-[#1c1b1b] text-white font-mono text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                    className="w-full px-3 py-2 bg-store-panel text-white font-mono text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
                   >
                     <option value="SuperAdmin">SuperAdmin</option>
                     <option value="Vendedor POS">Vendedor POS</option>
@@ -450,13 +450,13 @@ export function UsuariosManager() {
                 </div>
 
                 <div>
-                  <label className="font-mono text-xs text-[#ac8888] uppercase block mb-1">
+                  <label className="font-mono text-xs text-store-muted uppercase block mb-1">
                     Sucursal / Almacén
                   </label>
                   <select
                     value={formLocation}
                     onChange={(e) => setFormLocation(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#1c1b1b] text-white font-sans text-xs rounded-none border border-[#201f1f] focus:border-[#dc143c] focus:outline-none"
+                    className="w-full px-3 py-2 bg-store-panel text-white font-sans text-xs rounded-none border border-store-border focus:border-store-edge focus:outline-none"
                   >
                     <option value="Nodo Central La Paz">Nodo Central La Paz</option>
                     <option value="Showroom Sopocachi">Showroom Sopocachi</option>
@@ -467,12 +467,12 @@ export function UsuariosManager() {
               </div>
 
               <div className="pt-2">
-                <label className="flex items-center gap-2 cursor-pointer font-mono text-xs text-[#e5e2e1]">
+                <label className="flex items-center gap-2 cursor-pointer font-mono text-xs text-store-text">
                   <input
                     type="checkbox"
                     checked={formActive}
                     onChange={(e) => setFormActive(e.target.checked)}
-                    className="w-4 h-4 rounded-none accent-[#dc143c] cursor-pointer"
+                    className="w-4 h-4 rounded-none accent-store-action cursor-pointer"
                   />
                   <span>Cuenta activa y autorizada para inicio de sesión</span>
                 </label>
@@ -482,13 +482,13 @@ export function UsuariosManager() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-none bg-[#141416] text-[#ac8888] hover:text-white font-mono text-xs uppercase cursor-pointer border border-[#201f1f]"
+                  className="px-4 py-2 rounded-none bg-store-raised text-store-muted hover:text-white font-mono text-xs uppercase cursor-pointer border border-store-border"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 rounded-none bg-[#dc143c] hover:bg-[#ff2d55] text-white font-headline text-xs font-bold uppercase transition-all cursor-pointer border border-[#dc143c]"
+                  className="px-6 py-2 rounded-none bg-store-action hover:bg-store-action-hover text-white font-headline text-xs font-bold uppercase transition-all cursor-pointer border border-store-edge"
                 >
                   Guardar Operador
                 </button>

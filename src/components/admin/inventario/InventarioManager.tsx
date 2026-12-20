@@ -203,59 +203,59 @@ export function InventarioManager() {
       <section className="flex flex-col xl:flex-row items-start xl:items-end justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2.5 h-2.5 rounded-none bg-[#dc143c] shadow-[0_0_10px_rgba(220,20,60,0.8)]"></span>
-            <span className="font-mono text-xs text-[#dc143c] uppercase tracking-widest font-bold">
+            <span className="inline-block w-2.5 h-2.5 rounded-none bg-store-action shadow-none"></span>
+            <span className="font-mono text-xs text-store-accent uppercase tracking-widest font-bold">
               STOCK CONTROL // PROTOCOL 04
             </span>
-            <span className="text-[#ac8888] font-mono text-xs">// ZAIREN ARCHIVE</span>
+            <span className="text-store-muted font-mono text-xs">// ZAIREN ARCHIVE</span>
           </div>
-          <h1 className="font-headline text-2xl sm:text-3xl md:text-5xl font-bold text-[#e5e2e1] uppercase tracking-tight leading-none break-words">
+          <h1 className="font-headline text-2xl sm:text-3xl md:text-5xl font-bold text-store-text uppercase tracking-tight leading-none break-words">
             CONTROL DE INVENTARIO{' '}
-            <span className="text-[#dc143c] font-light text-base sm:text-xl tracking-normal block md:inline font-mono">
+            <span className="text-store-accent font-light text-base sm:text-xl tracking-normal block md:inline font-mono">
               // DROPS & SKUS
             </span>
           </h1>
-          <div className="h-0.5 w-60 bg-gradient-to-r from-[#dc143c] via-[#dc143c]/40 to-transparent"></div>
+          <div className="h-0.5 w-60 bg-gradient-to-r from-store-action via-store-action/40 to-transparent"></div>
         </div>
 
         {/* Micro-Cards de Estadísticas Rápidas (Ortogonales) */}
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 w-full xl:w-auto">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full sm:w-auto">
             {/* Total Prendas */}
-            <div className="bg-[#1c1b1b]/90 px-3.5 py-2.5 rounded-none border border-[#2A2A2A] shadow-md flex items-center gap-3">
-              <div className="w-8 h-8 rounded-none bg-[#141416] flex items-center justify-center text-[#dc143c] border border-white/[0.04] shrink-0">
+            <div className="bg-store-panel/90 px-3.5 py-2.5 rounded-none border border-store-border shadow-md flex items-center gap-3">
+              <div className="w-8 h-8 rounded-none bg-store-raised flex items-center justify-center text-store-accent border border-white/[0.04] shrink-0">
                 <span className="material-symbols-outlined text-[18px]">inventory_2</span>
               </div>
               <div className="min-w-0">
-                <div className="font-mono text-[10px] text-[#ac8888] uppercase truncate">Total Prendas</div>
-                <div className="font-headline text-base font-bold text-[#e5e2e1] leading-tight">
-                  {totalPrendas} <span className="font-mono text-[11px] text-[#ac8888] font-normal">uds</span>
+                <div className="font-mono text-[10px] text-store-muted uppercase truncate">Total Prendas</div>
+                <div className="font-headline text-base font-bold text-store-text leading-tight">
+                  {totalPrendas} <span className="font-mono text-[11px] text-store-muted font-normal">uds</span>
                 </div>
               </div>
             </div>
 
             {/* SKUs Activos */}
-            <div className="bg-[#1c1b1b]/90 px-3.5 py-2.5 rounded-none border border-[#2A2A2A] shadow-md flex items-center gap-3">
-              <div className="w-8 h-8 rounded-none bg-[#141416] flex items-center justify-center text-[#dc143c] border border-white/[0.04] shrink-0">
+            <div className="bg-store-panel/90 px-3.5 py-2.5 rounded-none border border-store-border shadow-md flex items-center gap-3">
+              <div className="w-8 h-8 rounded-none bg-store-raised flex items-center justify-center text-store-accent border border-white/[0.04] shrink-0">
                 <span className="material-symbols-outlined text-[18px]">tag</span>
               </div>
               <div className="min-w-0">
-                <div className="font-mono text-[10px] text-[#ac8888] uppercase truncate">SKUs Activos</div>
-                <div className="font-headline text-base font-bold text-[#e5e2e1] leading-tight">
-                  {skusActivos} <span className="font-mono text-[11px] text-[#ac8888] font-normal">refs</span>
+                <div className="font-mono text-[10px] text-store-muted uppercase truncate">SKUs Activos</div>
+                <div className="font-headline text-base font-bold text-store-text leading-tight">
+                  {skusActivos} <span className="font-mono text-[11px] text-store-muted font-normal">refs</span>
                 </div>
               </div>
             </div>
 
             {/* Bajo Stock Crítico */}
-            <div className="bg-[#1c1b1b]/90 px-3.5 py-2.5 rounded-none border border-[#dc143c]/30 shadow-md flex items-center gap-3">
-              <div className="w-8 h-8 rounded-none bg-[#dc143c]/20 flex items-center justify-center text-[#dc143c] shrink-0">
+            <div className="bg-store-panel/90 px-3.5 py-2.5 rounded-none border border-store-edge/30 shadow-md flex items-center gap-3">
+              <div className="w-8 h-8 rounded-none bg-store-action/20 flex items-center justify-center text-store-accent shrink-0">
                 <span className="material-symbols-outlined text-[18px]">warning</span>
               </div>
               <div className="min-w-0">
-                <div className="font-mono text-[10px] text-[#f87171] uppercase font-bold truncate">Bajo Stock</div>
-                <div className="font-headline text-base font-bold text-[#f87171] leading-tight">
-                  {bajoStockCritico} <span className="font-mono text-[11px] text-[#f87171] font-normal">variantes</span>
+                <div className="font-mono text-[10px] text-store-accent uppercase font-bold truncate">Bajo Stock</div>
+                <div className="font-headline text-base font-bold text-store-accent leading-tight">
+                  {bajoStockCritico} <span className="font-mono text-[11px] text-store-accent font-normal">variantes</span>
                 </div>
               </div>
             </div>
@@ -266,15 +266,15 @@ export function InventarioManager() {
             <button
               type="button"
               onClick={handleRefreshCdn}
-              className="px-3 sm:px-4 py-2.5 rounded-none bg-[#201f1f] hover:bg-[#2a2a2a] text-[#e5e2e1] font-mono text-[11px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all border border-[#2A2A2A] cursor-pointer"
+              className="px-3 sm:px-4 py-2.5 rounded-none bg-store-panel hover:bg-store-panel text-store-text font-mono text-[11px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all border border-store-border cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px] text-[#dc143c]">sync</span>
+              <span className="material-symbols-outlined text-[16px] text-store-accent">sync</span>
               <span className="truncate">Sincronizar</span>
             </button>
             <button
               type="button"
               onClick={handleCreateNew}
-              className="px-3.5 sm:px-5 py-2.5 rounded-none bg-[#dc143c] hover:bg-[#ff2d55] text-white font-headline text-[11px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-[0_4px_20px_rgba(220,20,60,0.35)] cursor-pointer border border-[#dc143c]"
+              className="px-3.5 sm:px-5 py-2.5 rounded-none bg-store-action hover:bg-store-action-hover text-white font-headline text-[11px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-none cursor-pointer border border-store-edge"
             >
               <span className="material-symbols-outlined text-[16px] sm:text-[18px]">add</span>
               <span className="truncate">+ AGREGAR</span>
@@ -284,10 +284,10 @@ export function InventarioManager() {
       </section>
 
       {/* 2. Barra de Filtros y Búsqueda (Ortogonal y Contenida) */}
-      <section className="bg-[#1c1b1b]/80 p-3 rounded-none border border-[#2A2A2A] shadow-lg flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 w-full max-w-full overflow-hidden">
+      <section className="bg-store-panel/80 p-3 rounded-none border border-store-border shadow-lg flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 w-full max-w-full overflow-hidden">
         {/* Input de Búsqueda Flexible */}
         <div className="relative flex-1 w-full min-w-0 max-w-xl">
-          <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ac8888] text-[18px]">
+          <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-store-muted text-[18px]">
             search
           </span>
           <input
@@ -295,13 +295,13 @@ export function InventarioManager() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="BUSCAR POR SKU (EJ: ZRN-044) O NOMBRE..."
-            className="w-full bg-[#141416] text-[#e5e2e1] font-mono text-xs placeholder:text-[#888] pl-10 pr-10 py-2.5 rounded-none border border-[#2A2A2A] focus:border-[#dc143c] focus:outline-none"
+            className="w-full bg-store-raised text-store-text font-mono text-xs placeholder:text-[#888] pl-10 pr-10 py-2.5 rounded-none border border-store-border focus:border-store-edge focus:outline-none"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs text-[#ac8888] hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs text-store-muted hover:text-white"
             >
               ✕
             </button>
@@ -311,8 +311,8 @@ export function InventarioManager() {
         {/* Grupo de Filtros con Scroll Horizontal Contenido */}
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 max-w-full py-1">
           {/* Colección */}
-          <div className="flex items-center bg-[#141416] p-1 rounded-none border border-[#2A2A2A] overflow-x-auto max-w-full scrollbar-none">
-            <span className="px-2 font-mono text-[10px] text-[#ac8888] uppercase shrink-0">
+          <div className="flex items-center bg-store-raised p-1 rounded-none border border-store-border overflow-x-auto max-w-full scrollbar-none">
+            <span className="px-2 font-mono text-[10px] text-store-muted uppercase shrink-0">
               Colección:
             </span>
             <div className="flex items-center gap-1 shrink-0">
@@ -323,8 +323,8 @@ export function InventarioManager() {
                   onClick={() => setSelectedColeccion(col)}
                   className={`px-2.5 py-1 rounded-none font-mono text-xs uppercase transition-all cursor-pointer border whitespace-nowrap ${
                     selectedColeccion === col
-                      ? 'bg-[#dc143c] text-white font-bold border-[#dc143c]'
-                      : 'text-[#ac8888] hover:text-white border-transparent'
+                      ? 'bg-store-action text-white font-bold border-store-edge'
+                      : 'text-store-muted hover:text-white border-transparent'
                   }`}
                 >
                   {col}
@@ -334,8 +334,8 @@ export function InventarioManager() {
           </div>
 
           {/* Estado de Stock */}
-          <div className="flex items-center bg-[#141416] p-1 rounded-none border border-[#2A2A2A] overflow-x-auto max-w-full scrollbar-none">
-            <span className="px-2 font-mono text-[10px] text-[#ac8888] uppercase shrink-0">
+          <div className="flex items-center bg-store-raised p-1 rounded-none border border-store-border overflow-x-auto max-w-full scrollbar-none">
+            <span className="px-2 font-mono text-[10px] text-store-muted uppercase shrink-0">
               Estado:
             </span>
             <div className="flex items-center gap-1 shrink-0">
@@ -346,8 +346,8 @@ export function InventarioManager() {
                   onClick={() => setSelectedEstado(est)}
                   className={`px-2 py-1 rounded-none font-mono text-xs uppercase transition-all cursor-pointer border whitespace-nowrap ${
                     selectedEstado === est
-                      ? 'bg-[#2a2a2a] text-[#FAF9F6] font-bold border-white/20'
-                      : 'text-[#ac8888] hover:text-white border-transparent'
+                      ? 'bg-store-panel text-store-text font-bold border-white/20'
+                      : 'text-store-muted hover:text-white border-transparent'
                   }`}
                 >
                   {est}
@@ -357,15 +357,15 @@ export function InventarioManager() {
           </div>
 
           {/* Selector de Vista */}
-          <div className="flex items-center bg-[#141416] p-1 rounded-none ml-auto border border-[#2A2A2A]">
+          <div className="flex items-center bg-store-raised p-1 rounded-none ml-auto border border-store-border">
             <button
               type="button"
               onClick={() => setViewMode('list')}
               aria-label="Vista Lista"
               className={`w-8 h-8 rounded-none flex items-center justify-center transition-all cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-[#dc143c] text-white shadow-sm'
-                  : 'text-[#ac8888] hover:text-white'
+                  ? 'bg-store-action text-white shadow-sm'
+                  : 'text-store-muted hover:text-white'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">view_list</span>
@@ -376,8 +376,8 @@ export function InventarioManager() {
               aria-label="Vista Cuadrícula"
               className={`w-8 h-8 rounded-none flex items-center justify-center transition-all cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-[#dc143c] text-white shadow-sm'
-                  : 'text-[#ac8888] hover:text-white'
+                  ? 'bg-store-action text-white shadow-sm'
+                  : 'text-store-muted hover:text-white'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">grid_view</span>
@@ -387,18 +387,18 @@ export function InventarioManager() {
       </section>
 
       {/* 3. Matriz Global de Stock - Ancho Completo a 12 Columnas */}
-      <div className="w-full bg-[#1c1b1b]/80 rounded-none p-3.5 sm:p-6 border border-[#2A2A2A] shadow-xl flex flex-col space-y-4">
+      <div className="w-full bg-store-panel/80 rounded-none p-3.5 sm:p-6 border border-store-border shadow-xl flex flex-col space-y-4">
         {/* Header de la Tabla */}
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[20px] text-[#dc143c]">
+            <span className="material-symbols-outlined text-[20px] text-store-accent">
               table_chart
             </span>
-            <span className="font-headline text-base font-bold text-[#e5e2e1] uppercase tracking-wide">
+            <span className="font-headline text-base font-bold text-store-text uppercase tracking-wide">
               CATÁLOGO DE PRODUCTOS & STOCK
             </span>
           </div>
-          <div className="font-mono text-xs text-[#ac8888] uppercase">
+          <div className="font-mono text-xs text-store-muted uppercase">
             MOSTRANDO {filteredItems.length} DE {items.length} SKUS REGISTRADOS
           </div>
         </div>
@@ -413,11 +413,11 @@ export function InventarioManager() {
                 <div
                   key={item.id}
                   onClick={() => handleSelectItem(item)}
-                  className="p-4 rounded-none space-y-3 transition-all cursor-pointer border bg-[#141416] hover:bg-[#1a191c] border-[#201f1f] hover:border-[#4A4A4A] group shadow-md"
+                  className="p-4 rounded-none space-y-3 transition-all cursor-pointer border bg-store-raised hover:bg-[#1a191c] border-store-border hover:border-store-border group shadow-md"
                 >
                   <div className="flex items-start gap-4">
                     {/* Foto Prenda */}
-                    <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-none overflow-hidden shrink-0 bg-[#0E0F11] border border-white/[0.08] relative">
+                    <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-none overflow-hidden shrink-0 bg-store-surface border border-white/[0.08] relative">
                       <img
                         src={item.imagen}
                         alt={item.nombre}
@@ -428,16 +428,16 @@ export function InventarioManager() {
                     {/* Datos Principales con Tipografía Legible */}
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs sm:text-sm font-bold text-[#dc143c] tracking-wider">
+                        <span className="font-mono text-xs sm:text-sm font-bold text-store-accent tracking-wider">
                           {item.sku}
                         </span>
                         <span
                           className={`px-2.5 py-0.5 rounded-none font-mono text-[11px] uppercase font-bold border ${
                             totalItem === 0
-                              ? 'bg-red-950/80 text-red-400 border-red-800'
+                              ? 'bg-store-panel/80 text-store-accent border-store-edge'
                               : totalItem <= 8
-                              ? 'bg-amber-950/80 text-amber-300 border-amber-800'
-                              : 'bg-emerald-950/80 text-emerald-300 border-emerald-800'
+                              ? 'bg-store-panel/80 text-store-accent border-store-edge'
+                              : 'bg-store-panel/80 text-store-accent border-store-edge'
                           }`}
                         >
                           {totalItem === 0
@@ -449,13 +449,13 @@ export function InventarioManager() {
                       </div>
 
                       {/* Título en tamaño mediano/grande */}
-                      <h3 className="font-headline text-sm sm:text-base font-bold text-[#FAF9F6] truncate group-hover:text-[#dc143c] transition-colors">
+                      <h3 className="font-headline text-sm sm:text-base font-bold text-store-text truncate group-hover:text-store-accent transition-colors">
                         {item.nombre}
                       </h3>
 
-                      <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono text-xs text-[#ac8888]">
+                      <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono text-xs text-store-muted">
                         {(!item.coleccion || item.coleccion === 'Sin colección') ? (
-                          <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-amber-950 text-amber-300 border border-amber-600/40">
+                          <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-store-panel text-store-accent border border-store-edge/40">
                             SIN COLECCIÓN (OCULTO)
                           </span>
                         ) : (
@@ -477,10 +477,10 @@ export function InventarioManager() {
                             key={talla}
                             className={`px-1.5 sm:px-2 py-0.5 rounded-none border text-[10px] sm:text-[11px] font-bold ${
                               stockTalla === 0
-                                ? 'bg-red-950/60 text-red-400 border-red-900/50'
+                                ? 'bg-store-panel/60 text-store-accent border-store-edge/50'
                                 : stockTalla <= 3
-                                ? 'bg-amber-950/50 text-amber-300 border-amber-800/40'
-                                : 'bg-[#1c1b1b] text-[#FAF9F6] border-white/10'
+                                ? 'bg-store-panel/50 text-store-accent border-store-edge/40'
+                                : 'bg-store-panel text-store-text border-white/10'
                             }`}
                           >
                             {talla}: {stockTalla}
@@ -490,7 +490,7 @@ export function InventarioManager() {
                     </div>
 
                     <div className="flex items-center gap-2.5 ml-auto sm:ml-0">
-                      <span className="font-mono text-xs sm:text-sm font-bold text-[#FAF9F6]">
+                      <span className="font-mono text-xs sm:text-sm font-bold text-store-text">
                         {totalItem} UDS
                       </span>
                       <button
@@ -499,7 +499,7 @@ export function InventarioManager() {
                           e.stopPropagation();
                           handleSelectItem(item);
                         }}
-                        className="px-3 py-1 rounded-none bg-[#201f1f] hover:bg-[#dc143c] text-white text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer border border-[#2A2A2A]"
+                        className="px-3 py-1 rounded-none bg-store-panel hover:bg-store-action text-white text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer border border-store-border"
                         title="Editar prenda en modal"
                       >
                         <span className="material-symbols-outlined text-[14px]">edit</span>
@@ -512,27 +512,27 @@ export function InventarioManager() {
             })
           ) : items.length === 0 ? (
             <div className="text-center py-16 px-4 flex flex-col items-center justify-center space-y-4">
-              <div className="w-12 h-12 rounded-none bg-[#141416] border border-[#201f1f] flex items-center justify-center text-[#dc143c]">
+              <div className="w-12 h-12 rounded-none bg-store-raised border border-store-border flex items-center justify-center text-store-accent">
                 <span className="material-symbols-outlined text-[28px]">inventory_2</span>
               </div>
               <div className="space-y-1">
-                <h4 className="font-headline text-sm sm:text-base font-bold text-[#e5e2e1] uppercase">
+                <h4 className="font-headline text-sm sm:text-base font-bold text-store-text uppercase">
                   Catálogo Listo para Nuevos Productos
                 </h4>
-                <p className="font-mono text-xs text-[#ac8888] max-w-md">
+                <p className="font-mono text-xs text-store-muted max-w-md">
                   No hay prendas registradas en Supabase aún. Registra tu primera prenda con su colección para que aparezca automáticamente en la tienda web.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleCreateNew}
-                className="px-6 py-2.5 rounded-none bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase tracking-wider font-bold shadow-[0_4px_16px_rgba(220,20,60,0.4)] transition-all cursor-pointer border border-[#dc143c]"
+                className="px-6 py-2.5 rounded-none bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase tracking-wider font-bold shadow-none transition-all cursor-pointer border border-store-edge"
               >
                 + Registrar Primera Prenda
               </button>
             </div>
           ) : (
-            <div className="text-center py-16 text-xs font-mono text-[#ac8888]">
+            <div className="text-center py-16 text-xs font-mono text-store-muted">
               No se encontraron prendas con los filtros aplicados.
             </div>
           )}
@@ -560,7 +560,7 @@ export function InventarioManager() {
             }}
           >
             <div
-              className="w-full sm:max-w-4xl h-full sm:h-auto sm:max-h-[92vh] overflow-hidden bg-[#141416] sm:border border-[#2A2A2A] rounded-none shadow-[0_24px_70px_rgba(0,0,0,0.95)] my-auto flex flex-col"
+              className="w-full sm:max-w-4xl h-full sm:h-auto sm:max-h-[92vh] overflow-hidden bg-store-raised sm:border border-store-border rounded-none shadow-[0_24px_70px_rgba(0,0,0,0.95)] my-auto flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
               <ProductoEditor

@@ -68,23 +68,23 @@ if (isSupabaseConfigured) {
 <AdminLayout title="Panel" activePath="panel">
   <div class="max-w-[1440px] mx-auto px-4 md:px-8 flex flex-col gap-8 pb-12">
     <!-- Encabezado de Bienvenida // Estilo Geométrico DESING.md -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#1C1B1B]">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-store-border">
       <div>
         <div class="flex items-center gap-2 mb-1">
-          <span class="w-1.5 h-1.5 bg-emerald-400"></span>
-          <span class="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest">
+          <span class="w-1.5 h-1.5 bg-store-action"></span>
+          <span class="text-xs font-mono text-store-muted uppercase tracking-widest">
             SISTEMA OPERATIVO // CORE V2.6
           </span>
         </div>
-        <h1 class="text-2xl md:text-4xl font-extrabold font-display uppercase tracking-tight text-[#FAF9F6]">
-          PANEL DE CONTROL <span class="text-[#dc143c] text-xl font-normal font-mono">// ADMIN CORE</span>
+        <h1 class="text-2xl md:text-4xl font-extrabold font-display uppercase tracking-tight text-store-text">
+          PANEL DE CONTROL <span class="text-store-accent text-xl font-normal font-mono">// ADMIN CORE</span>
         </h1>
       </div>
 
       <div class="flex items-center gap-3">
         <a
           href="/admin/inventario"
-          class="px-5 py-2.5 bg-[#dc143c] hover:bg-[#FAF9F6] text-white hover:text-[#0A0A0A] text-xs font-mono uppercase tracking-wider font-bold transition-all flex items-center gap-2 border border-[#dc143c]"
+          class="px-5 py-2.5 bg-store-action hover:bg-store-text text-white hover:text-store-surface text-xs font-mono uppercase tracking-wider font-bold transition-all flex items-center gap-2 border border-store-edge"
         >
           <span class="material-symbols-outlined text-[16px]">inventory_2</span>
           <span>Gestionar Stock</span>
@@ -93,7 +93,7 @@ if (isSupabaseConfigured) {
           href="/catalogo"
           target="_blank"
           rel="noopener noreferrer"
-          class="px-4 py-2.5 bg-[#141416] hover:bg-[#201f1f] text-[#FAF9F6] text-xs font-mono uppercase tracking-wider border border-[#2A2A2A] transition-all flex items-center gap-2"
+          class="px-4 py-2.5 bg-store-raised hover:bg-store-panel text-store-text text-xs font-mono uppercase tracking-wider border border-store-border transition-all flex items-center gap-2"
         >
           <span class="material-symbols-outlined text-[16px]">visibility</span>
           <span>Ver Tienda</span>
@@ -103,45 +103,45 @@ if (isSupabaseConfigured) {
 
     <!-- 4 KPI Cards // Retícula Ortogonal DESING.md -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-6 bg-[#141416] border border-[#201f1f] hover:border-[#4A4A4A] transition-all relative">
-        <div class="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mb-2">Ventas del Mes</div>
-        <div class="text-2xl md:text-3xl font-bold font-mono text-[#FAF9F6]">
+      <div class="p-6 bg-store-raised border border-store-border hover:border-store-border transition-all relative">
+        <div class="text-xs font-mono text-store-muted uppercase tracking-widest mb-2">Ventas del Mes</div>
+        <div class="text-2xl md:text-3xl font-bold font-mono text-store-text">
           Bs {totalVentasMes.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
         </div>
-        <div class="text-xs font-mono text-[#8F8F8C] mt-2 flex items-center gap-1">
+        <div class="text-xs font-mono text-store-muted mt-2 flex items-center gap-1">
           <span>{totalVentasMes > 0 ? 'Ventas facturadas en el mes' : 'Sin ventas registradas este mes'}</span>
         </div>
       </div>
 
-      <div class="p-6 bg-[#141416] border border-[#201f1f] hover:border-[#4A4A4A] transition-all relative">
-        <div class="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mb-2">Pedidos Pendientes</div>
-        <div class="text-2xl md:text-3xl font-bold font-mono text-[#FAF9F6]">{pedidosPendientesCount} Órdenes</div>
+      <div class="p-6 bg-store-raised border border-store-border hover:border-store-border transition-all relative">
+        <div class="text-xs font-mono text-store-muted uppercase tracking-widest mb-2">Pedidos Pendientes</div>
+        <div class="text-2xl md:text-3xl font-bold font-mono text-store-text">{pedidosPendientesCount} Órdenes</div>
         <div class="text-xs font-mono mt-2 flex items-center gap-1">
           {pedidosPendientesCount > 0 ? (
-            <span class="text-amber-400 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 bg-amber-400"></span>
+            <span class="text-store-accent flex items-center gap-1">
+              <span class="w-1.5 h-1.5 bg-store-action"></span>
               Requieren atención inmediata
             </span>
           ) : (
-            <span class="text-emerald-400">Al día: No hay pendientes</span>
+            <span class="text-store-accent">Al día: No hay pendientes</span>
           )}
         </div>
       </div>
 
-      <div class="p-6 bg-[#141416] border border-[#201f1f] hover:border-[#4A4A4A] transition-all relative">
-        <div class="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mb-2">Prendas en Stock</div>
-        <div class="text-2xl md:text-3xl font-bold font-mono text-[#FAF9F6]">{totalStockUds} uds</div>
-        <div class="text-xs font-mono text-[#8F8F8C] mt-2">
+      <div class="p-6 bg-store-raised border border-store-border hover:border-store-border transition-all relative">
+        <div class="text-xs font-mono text-store-muted uppercase tracking-widest mb-2">Prendas en Stock</div>
+        <div class="text-2xl md:text-3xl font-bold font-mono text-store-text">{totalStockUds} uds</div>
+        <div class="text-xs font-mono text-store-muted mt-2">
           <span>{skusActivos} SKUs activos en catálogo</span>
         </div>
       </div>
 
-      <div class="p-6 bg-[#141416] border border-[#201f1f] hover:border-[#4A4A4A] transition-all relative">
-        <div class="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest mb-2">Bajo Stock Crítico</div>
-        <div class={`text-2xl md:text-3xl font-bold font-mono ${bajoStockCount > 0 ? 'text-[#f87171]' : 'text-[#FAF9F6]'}`}>
+      <div class="p-6 bg-store-raised border border-store-border hover:border-store-border transition-all relative">
+        <div class="text-xs font-mono text-store-muted uppercase tracking-widest mb-2">Bajo Stock Crítico</div>
+        <div class={`text-2xl md:text-3xl font-bold font-mono ${bajoStockCount > 0 ? 'text-store-accent' : 'text-store-text'}`}>
           {bajoStockCount} Variantes
         </div>
-        <div class="text-xs font-mono text-[#8F8F8C] mt-2">
+        <div class="text-xs font-mono text-store-muted mt-2">
           <span>{alertaVarianteTexto}</span>
         </div>
       </div>
@@ -158,25 +158,25 @@ if (isSupabaseConfigured) {
       <div>
         <AlertasInventario client:only="react" />
       </div>
-      <div class="p-6 bg-[#141416] border border-[#201f1f] flex flex-col justify-between">
+      <div class="p-6 bg-store-raised border border-store-border flex flex-col justify-between">
         <div>
           <div class="flex items-center gap-2 mb-2">
-            <span class="w-1.5 h-1.5 bg-[#dc143c]"></span>
-            <span class="text-xs font-mono text-[#8F8F8C] uppercase tracking-widest">
+            <span class="w-1.5 h-1.5 bg-store-action"></span>
+            <span class="text-xs font-mono text-store-muted uppercase tracking-widest">
               REPORTES COMPLETOS
             </span>
           </div>
           <h3 class="text-base font-bold font-headline uppercase text-white mb-2">
             Métricas Comerciales & Exportación
           </h3>
-          <p class="text-xs font-mono text-[#8F8F8C] leading-relaxed">
+          <p class="text-xs font-mono text-store-muted leading-relaxed">
             Gráficos detallados por 1 Semana y 1 Mes, rankings por volumen y facturación, con exportación directa a CSV y PDF.
           </p>
         </div>
         <div class="pt-6">
           <a
             href="/admin/metricas"
-            class="w-full py-3 px-4 bg-[#1c1b1b] hover:bg-[#dc143c] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-2 border border-white/[0.08] hover:border-[#dc143c]"
+            class="w-full py-3 px-4 bg-store-panel hover:bg-store-action text-white font-mono text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-2 border border-white/[0.08] hover:border-store-edge"
           >
             <span class="material-symbols-outlined text-[16px]">monitoring</span>
             <span>Ver Métricas & Reportes</span>

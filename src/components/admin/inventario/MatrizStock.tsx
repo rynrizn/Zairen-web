@@ -74,37 +74,37 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
 
   const getStatus = (count: number) => {
     if (count === 0) {
-      return { text: 'Agotado', color: 'text-[#f87171] font-bold' };
+      return { text: 'Agotado', color: 'text-store-accent font-bold' };
     }
     if (count <= 3) {
-      return { text: 'Pocas uds', color: 'text-[#fbbf24]' };
+      return { text: 'Pocas uds', color: 'text-store-accent' };
     }
-    return { text: 'Disponible', color: 'text-emerald-400' };
+    return { text: 'Disponible', color: 'text-store-accent' };
   };
 
   return (
-    <div className="bg-[#141416] p-3.5 sm:p-4 rounded-none space-y-3.5 border border-white/[0.06] shadow-inner">
+    <div className="bg-store-raised p-3.5 sm:p-4 rounded-none space-y-3.5 border border-white/[0.06] shadow-inner">
       <div className="flex items-center justify-between pb-1.5 border-b border-white/[0.04]">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-none bg-[#dc143c] animate-pulse"></span>
-          <span className="font-mono text-xs text-[#dc143c] uppercase font-bold tracking-wider">
+          <span className="w-2 h-2 rounded-none bg-store-action animate-pulse"></span>
+          <span className="font-mono text-xs text-store-accent uppercase font-bold tracking-wider">
             Matriz de Stock x Talla
           </span>
         </div>
-        <span className="font-mono text-[10px] text-[#ac8888] uppercase">KARDEX EN VIVO</span>
+        <span className="font-mono text-[10px] text-store-muted uppercase">KARDEX EN VIVO</span>
       </div>
 
       {/* Selector de Chips de Tallas Disponibles para Agregar */}
       {!readOnly && (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] text-[#ac8888] uppercase tracking-wider">
+            <span className="font-mono text-[10px] text-store-muted uppercase tracking-wider">
               Tallas Rápidas // Click para activar:
             </span>
             <button
               type="button"
               onClick={() => setShowAddCustom(!showAddCustom)}
-              className="font-mono text-[10px] text-[#dc143c] hover:underline uppercase font-bold cursor-pointer"
+              className="font-mono text-[10px] text-store-accent hover:underline uppercase font-bold cursor-pointer"
             >
               {showAddCustom ? '✕ Cancelar' : '+ Talla especial'}
             </button>
@@ -120,8 +120,8 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
                   onClick={() => (!isAdded ? handleAddPresetSize(size) : handleRemoveSize(size))}
                   className={`px-2 py-1 font-mono text-xs rounded-none transition-all cursor-pointer border ${
                     isAdded
-                      ? 'bg-[#dc143c] text-white border-[#dc143c] font-bold'
-                      : 'bg-[#1c1b1b] text-[#ac8888] border-white/[0.08] hover:border-white/20 hover:text-white'
+                      ? 'bg-store-action text-white border-store-edge font-bold'
+                      : 'bg-store-panel text-store-muted border-white/[0.08] hover:border-white/20 hover:text-white'
                   }`}
                   title={isAdded ? `Talla ${size} activa (click para quitar)` : `Agregar talla ${size}`}
                 >
@@ -139,7 +139,7 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
                 value={customSizeInput}
                 onChange={(e) => setCustomSizeInput(e.target.value)}
                 placeholder="Ej: 4XL, ÚNICA, OVER..."
-                className="flex-1 bg-[#1c1b1b] text-white font-mono text-xs px-2.5 py-1.5 border border-[#dc143c] focus:outline-none uppercase"
+                className="flex-1 bg-store-panel text-white font-mono text-xs px-2.5 py-1.5 border border-store-edge focus:outline-none uppercase"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
@@ -150,7 +150,7 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
               <button
                 type="button"
                 onClick={() => handleAddCustomSize()}
-                className="px-3 py-1.5 bg-[#dc143c] hover:bg-[#ff2d55] text-white font-mono text-xs uppercase font-bold cursor-pointer"
+                className="px-3 py-1.5 bg-store-action hover:bg-store-action-hover text-white font-mono text-xs uppercase font-bold cursor-pointer"
               >
                 Agregar
               </button>
@@ -162,8 +162,8 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
       {/* Lista de Filas de Stock de Tallas Activas */}
       <div className="space-y-1.5 pt-1">
         {activeSizes.length === 0 ? (
-          <div className="p-3 text-center bg-[#1c1b1b] border border-white/[0.04]">
-            <p className="font-mono text-xs text-[#ac8888]">
+          <div className="p-3 text-center bg-store-panel border border-white/[0.04]">
+            <p className="font-mono text-xs text-store-muted">
               No hay tallas configuradas para esta prenda. Selecciona un chip arriba para empezar.
             </p>
           </div>
@@ -175,10 +175,10 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
             return (
               <div
                 key={size}
-                className="flex items-center justify-between bg-[#1c1b1b] hover:bg-[#201f1f] px-3 py-2 rounded-none border border-white/[0.04] transition-colors"
+                className="flex items-center justify-between bg-store-panel hover:bg-store-panel px-3 py-2 rounded-none border border-white/[0.04] transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-7 rounded-none bg-[#2a2a2a] font-mono text-xs font-bold text-white flex items-center justify-center border border-white/[0.06]">
+                  <span className="w-8 h-7 rounded-none bg-store-panel font-mono text-xs font-bold text-white flex items-center justify-center border border-white/[0.06]">
                     {size}
                   </span>
                   <span className={`font-mono text-[11px] ${status.color}`}>
@@ -192,7 +192,7 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
                       type="button"
                       onClick={() => handleUpdate(size, -1)}
                       disabled={count <= 0}
-                      className="w-7 h-7 rounded-none bg-[#2a2a2a] hover:bg-[#353534] disabled:opacity-30 disabled:pointer-events-none text-white flex items-center justify-center font-bold text-sm cursor-pointer transition-colors"
+                      className="w-7 h-7 rounded-none bg-store-panel hover:bg-[#353534] disabled:opacity-30 disabled:pointer-events-none text-white flex items-center justify-center font-bold text-sm cursor-pointer transition-colors"
                       aria-label={`Disminuir stock talla ${size}`}
                     >
                       −
@@ -205,12 +205,12 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
                         const val = parseInt(e.target.value, 10);
                         handleSetDirect(size, Number.isNaN(val) ? 0 : val);
                       }}
-                      className="w-12 text-center font-price text-sm bg-[#141416] text-white font-bold py-1 rounded-none border border-white/[0.08] focus:border-[#dc143c] focus:outline-none"
+                      className="w-12 text-center font-price text-sm bg-store-raised text-white font-bold py-1 rounded-none border border-white/[0.08] focus:border-store-edge focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => handleUpdate(size, 1)}
-                      className="w-7 h-7 rounded-none bg-[#2a2a2a] hover:bg-[#353534] text-white flex items-center justify-center font-bold text-sm cursor-pointer transition-colors"
+                      className="w-7 h-7 rounded-none bg-store-panel hover:bg-[#353534] text-white flex items-center justify-center font-bold text-sm cursor-pointer transition-colors"
                       aria-label={`Aumentar stock talla ${size}`}
                     >
                       +
@@ -218,14 +218,14 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
                     <button
                       type="button"
                       onClick={() => handleRemoveSize(size)}
-                      className="w-7 h-7 rounded-none bg-[#201f1f] hover:bg-red-950 hover:text-red-400 text-[#ac8888] flex items-center justify-center text-xs font-mono ml-1 cursor-pointer transition-colors"
+                      className="w-7 h-7 rounded-none bg-store-panel hover:bg-store-panel hover:text-store-accent text-store-muted flex items-center justify-center text-xs font-mono ml-1 cursor-pointer transition-colors"
                       title={`Quitar talla ${size}`}
                     >
                       ✕
                     </button>
                   </div>
                 ) : (
-                  <span className="font-price text-sm font-bold text-[#e5e2e1]">
+                  <span className="font-price text-sm font-bold text-store-text">
                     {count} uds
                   </span>
                 )}
@@ -236,7 +236,7 @@ export function MatrizStock({ stock, onChange, readOnly = false }: MatrizStockPr
       </div>
 
       <div className="pt-2 border-t border-white/[0.04] flex items-center justify-between font-mono text-xs">
-        <span className="text-[#ac8888] uppercase">Stock Total Prenda</span>
+        <span className="text-store-muted uppercase">Stock Total Prenda</span>
         <span className="font-bold text-white font-price">{total} UDS</span>
       </div>
     </div>

@@ -479,15 +479,15 @@ export function CuponesManager() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#dc143c]" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#ffb3b3]">
+            <span className="w-2 h-2 bg-store-action" />
+            <span className="font-mono text-[11px] uppercase tracking-widest text-store-accent">
               PROMOCIONES & DESCUENTOS // CONTROL TOTAL
             </span>
           </div>
           <h1 className="font-headline text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1">
             Gestión de Cupones
           </h1>
-          <p className="font-body text-xs text-[#8F8F8C] mt-1">
+          <p className="font-body text-xs text-store-muted mt-1">
             Genera códigos por lote o individuales con formato común, edita su duración y controla los cupones ya usados.
           </p>
         </div>
@@ -496,7 +496,7 @@ export function CuponesManager() {
           type="button"
           onClick={() => loadCupones()}
           disabled={loading}
-          className="px-4 py-2.5 rounded-none bg-[#1c1b1b] hover:bg-[#201f1f] border border-white/[0.08] text-xs font-mono uppercase tracking-wider text-white flex items-center gap-2 cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 rounded-none bg-store-panel hover:bg-store-panel border border-white/[0.08] text-xs font-mono uppercase tracking-wider text-white flex items-center gap-2 cursor-pointer self-start sm:self-auto"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Actualizar</span>
@@ -505,15 +505,15 @@ export function CuponesManager() {
 
       {/* Error de carga explícito */}
       {loadError && (
-        <div className="p-4 bg-[#93000a]/20 border border-[#dc143c]/50 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#ffb4ab]">
+        <div className="p-4 bg-store-action/20 border border-store-edge/50 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-store-accent">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-[#dc143c] shrink-0" />
+            <AlertCircle className="w-4 h-4 text-store-accent shrink-0" />
             <span>Error al cargar cupones: {loadError}</span>
           </div>
           <button
             type="button"
             onClick={() => loadCupones()}
-            className="px-3 py-1.5 bg-[#dc143c] text-white font-bold uppercase cursor-pointer"
+            className="px-3 py-1.5 bg-store-action text-white font-bold uppercase cursor-pointer"
           >
             Reintentar
           </button>
@@ -522,59 +522,59 @@ export function CuponesManager() {
 
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-[#141416] border border-[#201f1f] p-4 rounded-none">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
+        <div className="bg-store-raised border border-store-border p-4 rounded-none">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-store-muted">
             Disponibles
           </span>
-          <div className="font-price text-2xl font-bold text-emerald-400 mt-1">
+          <div className="font-price text-2xl font-bold text-store-accent mt-1">
             {stats.disponibles}
           </div>
         </div>
-        <div className="bg-[#141416] border border-[#201f1f] p-4 rounded-none">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
+        <div className="bg-store-raised border border-store-border p-4 rounded-none">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-store-muted">
             Cupones Usados
           </span>
-          <div className="font-price text-2xl font-bold text-amber-400 mt-1">
+          <div className="font-price text-2xl font-bold text-store-accent mt-1">
             {stats.usados}
           </div>
         </div>
-        <div className="bg-[#141416] border border-[#201f1f] p-4 rounded-none">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
+        <div className="bg-store-raised border border-store-border p-4 rounded-none">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-store-muted">
             Agotados (Límite)
           </span>
-          <div className="font-price text-2xl font-bold text-[#8F8F8C] mt-1">
+          <div className="font-price text-2xl font-bold text-store-muted mt-1">
             {stats.agotados}
           </div>
         </div>
-        <div className="bg-[#141416] border border-[#201f1f] p-4 rounded-none">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#ac8888]">
+        <div className="bg-store-raised border border-store-border p-4 rounded-none">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-store-muted">
             Canjes Totales
           </span>
-          <div className="font-price text-2xl font-bold text-[#dc143c] mt-1">
+          <div className="font-price text-2xl font-bold text-store-accent mt-1">
             {stats.totalUsos}
           </div>
         </div>
       </div>
 
       {/* Generador de Cupones */}
-      <section className="bg-[#141416] border border-[#201f1f] p-5 sm:p-6 rounded-none space-y-5">
+      <section className="bg-store-raised border border-store-border p-5 sm:p-6 rounded-none space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
-            <Sparkles className="w-4 h-4 text-[#dc143c]" />
+            <Sparkles className="w-4 h-4 text-store-accent" />
             <h2 className="font-headline text-base font-bold uppercase tracking-wide text-white">
               Generador de Cupones
             </h2>
           </div>
 
           {/* Selector de Modo */}
-          <div className="flex border border-[#201f1f] bg-[#0A0A0A]">
+          <div className="flex border border-store-border bg-store-surface">
             <button
               type="button"
               onClick={() => handleSwitchModo('lote')}
               className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider cursor-pointer transition-colors ${
                 modo === 'lote'
-                  ? 'bg-[#dc143c] text-white font-bold'
-                  : 'text-[#8F8F8C] hover:text-white'
+                  ? 'bg-store-action text-white font-bold'
+                  : 'text-store-muted hover:text-white'
               }`}
             >
               Generar por Lote
@@ -584,8 +584,8 @@ export function CuponesManager() {
               onClick={() => handleSwitchModo('individual')}
               className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider cursor-pointer transition-colors ${
                 modo === 'individual'
-                  ? 'bg-[#dc143c] text-white font-bold'
-                  : 'text-[#8F8F8C] hover:text-white'
+                  ? 'bg-store-action text-white font-bold'
+                  : 'text-store-muted hover:text-white'
               }`}
             >
               Individual (Formato Común)
@@ -597,7 +597,7 @@ export function CuponesManager() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Porcentaje de descuento */}
             <div className="space-y-1.5">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-store-muted">
                 Descuento (%)
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -608,8 +608,8 @@ export function CuponesManager() {
                     onClick={() => handleSelectPorcentaje(pct)}
                     className={`px-3 py-2 text-xs font-mono font-bold rounded-none border cursor-pointer transition-colors ${
                       porcentaje === pct
-                        ? 'bg-[#dc143c] text-white border-[#dc143c]'
-                        : 'bg-[#1c1b1b] text-[#FAF9F6] border-[#201f1f] hover:border-[#dc143c]'
+                        ? 'bg-store-action text-white border-store-edge'
+                        : 'bg-store-panel text-store-text border-store-border hover:border-store-edge'
                     }`}
                   >
                     {pct}%
@@ -624,7 +624,7 @@ export function CuponesManager() {
                     handleSelectPorcentaje(Math.min(100, Math.max(1, Number(e.target.value) || 1)))
                   }
                   aria-label="Porcentaje personalizado"
-                  className="w-16 px-2 py-2 text-xs font-mono text-center bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                  className="w-16 px-2 py-2 text-xs font-mono text-center bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                 />
               </div>
             </div>
@@ -633,7 +633,7 @@ export function CuponesManager() {
             {modo === 'lote' ? (
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1.5">
-                  <label htmlFor="cupon-cantidad" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+                  <label htmlFor="cupon-cantidad" className="block font-mono text-[11px] uppercase tracking-wider text-store-muted">
                     Cantidad (1-100)
                   </label>
                   <input
@@ -644,11 +644,11 @@ export function CuponesManager() {
                     required
                     value={cantidad}
                     onChange={(e) => setCantidad(Math.min(100, Math.max(1, Number(e.target.value) || 1)))}
-                    className="w-full px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                    className="w-full px-3 py-2 text-xs font-mono bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="cupon-prefijo" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+                  <label htmlFor="cupon-prefijo" className="block font-mono text-[11px] uppercase tracking-wider text-store-muted">
                     Formato Base
                   </label>
                   <input
@@ -658,14 +658,14 @@ export function CuponesManager() {
                     value={prefijo}
                     onChange={(e) => handleChangePrefijo(e.target.value)}
                     placeholder="ZRNXX"
-                    className="w-full px-3 py-2 text-xs font-mono uppercase bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                    className="w-full px-3 py-2 text-xs font-mono uppercase bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                   />
                 </div>
               </div>
             ) : (
               <div className="grid grid-cols-5 gap-2">
                 <div className="col-span-2 space-y-1.5">
-                  <label htmlFor="cupon-prefijo-ind" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+                  <label htmlFor="cupon-prefijo-ind" className="block font-mono text-[11px] uppercase tracking-wider text-store-muted">
                     Formato
                   </label>
                   <input
@@ -675,11 +675,11 @@ export function CuponesManager() {
                     value={prefijo}
                     onChange={(e) => handleChangePrefijo(e.target.value)}
                     placeholder="ZRNXX"
-                    className="w-full px-2.5 py-2 text-xs font-mono uppercase bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                    className="w-full px-2.5 py-2 text-xs font-mono uppercase bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                   />
                 </div>
                 <div className="col-span-3 space-y-1.5">
-                  <label htmlFor="cupon-codigo-manual" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+                  <label htmlFor="cupon-codigo-manual" className="block font-mono text-[11px] uppercase tracking-wider text-store-muted">
                     Código Único
                   </label>
                   <div className="flex gap-1">
@@ -692,7 +692,7 @@ export function CuponesManager() {
                       value={codigoIndividual}
                       onChange={(e) => setCodigoIndividual(e.target.value.toUpperCase())}
                       placeholder="Ej: ZRNXX-XXXXX"
-                      className="w-full px-2.5 py-2 text-xs font-mono uppercase bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                      className="w-full px-2.5 py-2 text-xs font-mono uppercase bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                     />
                     <button
                       type="button"
@@ -702,7 +702,7 @@ export function CuponesManager() {
                         )
                       }
                       title="Generar nuevo sufijo único manteniendo el formato común"
-                      className="px-2.5 py-2 bg-[#1c1b1b] hover:bg-[#dc143c] border border-[#201f1f] text-white cursor-pointer shrink-0"
+                      className="px-2.5 py-2 bg-store-panel hover:bg-store-action border border-store-border text-white cursor-pointer shrink-0"
                     >
                       <Dices className="w-3.5 h-3.5" />
                     </button>
@@ -713,7 +713,7 @@ export function CuponesManager() {
 
             {/* Fecha de expiración */}
             <div className="space-y-1.5">
-              <label htmlFor="cupon-expiracion" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+              <label htmlFor="cupon-expiracion" className="block font-mono text-[11px] uppercase tracking-wider text-store-muted">
                 Válido Hasta
               </label>
               <input
@@ -722,20 +722,20 @@ export function CuponesManager() {
                 required
                 value={fechaExpiracion}
                 onChange={(e) => setFechaExpiracion(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                className="w-full px-3 py-2 text-xs font-mono bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
               />
             </div>
 
             {/* Límite de usos */}
             <div className="space-y-1.5">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-store-muted">
                 Límite de Usos
               </label>
               <div className="flex gap-2">
                 <select
                   value={tipoUso}
                   onChange={(e) => setTipoUso(e.target.value as TipoUso)}
-                  className="flex-1 px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                  className="flex-1 px-3 py-2 text-xs font-mono bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                 >
                   <option value="unico">1 uso por código</option>
                   <option value="multiple">Múltiples usos</option>
@@ -748,7 +748,7 @@ export function CuponesManager() {
                     max={10000}
                     value={usosMultiples}
                     onChange={(e) => setUsosMultiples(Math.max(2, Number(e.target.value) || 2))}
-                    className="w-20 px-2 py-2 text-xs font-mono text-center bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                    className="w-20 px-2 py-2 text-xs font-mono text-center bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                   />
                 )}
               </div>
@@ -757,7 +757,7 @@ export function CuponesManager() {
 
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
             <div className="flex-1 space-y-1.5">
-              <label htmlFor="cupon-nota" className="block font-mono text-[11px] uppercase tracking-wider text-[#ac8888]">
+              <label htmlFor="cupon-nota" className="block font-mono text-[11px] uppercase tracking-wider text-store-muted">
                 Nota / Campaña (Opcional)
               </label>
               <input
@@ -767,14 +767,14 @@ export function CuponesManager() {
                 value={nota}
                 onChange={(e) => setNota(e.target.value)}
                 placeholder={`Ej: Cupón ${porcentaje}% campaña temporal`}
-                className="w-full px-3 py-2 text-xs font-body bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                className="w-full px-3 py-2 text-xs font-body bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
               />
             </div>
 
             <button
               type="submit"
               disabled={creating}
-              className="px-6 py-2.5 rounded-none bg-[#dc143c] hover:bg-[#b01030] disabled:opacity-60 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              className="px-6 py-2.5 rounded-none bg-store-action hover:bg-store-action disabled:opacity-60 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <Plus className="w-4 h-4" />
               <span>
@@ -790,9 +790,9 @@ export function CuponesManager() {
 
         {/* Resultados recién generados */}
         {recentGenerated.length > 0 && (
-          <div className="p-4 bg-[#0A0A0A] border border-emerald-700/40 space-y-3">
+          <div className="p-4 bg-store-surface border border-store-edge/40 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold uppercase text-emerald-400">
+              <span className="font-mono text-xs font-bold uppercase text-store-accent">
                 ✓ {recentGenerated.length} código(s) listos ({recentGenerated[0].porcentaje_descuento}% OFF hasta{' '}
                 {formatFechaCorta(recentGenerated[0].fecha_expiracion)})
               </span>
@@ -804,7 +804,7 @@ export function CuponesManager() {
                     `${recentGenerated.length} códigos`
                   )
                 }
-                className="px-3 py-1.5 text-[11px] font-mono font-bold uppercase bg-[#1c1b1b] hover:bg-[#dc143c] text-white border border-[#201f1f] flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 text-[11px] font-mono font-bold uppercase bg-store-panel hover:bg-store-action text-white border border-store-border flex items-center gap-1.5 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copiar Todos</span>
@@ -817,13 +817,13 @@ export function CuponesManager() {
                   key={c.id}
                   type="button"
                   onClick={() => handleCopyText(c.codigo, c.codigo)}
-                  className="px-2.5 py-1 text-xs font-mono font-bold bg-[#141416] hover:border-[#dc143c] border border-[#201f1f] text-white flex items-center gap-1.5 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-mono font-bold bg-store-raised hover:border-store-edge border border-store-border text-white flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>{c.codigo}</span>
                   {copiedCode === c.codigo ? (
-                    <Check className="w-3 h-3 text-emerald-400" />
+                    <Check className="w-3 h-3 text-store-accent" />
                   ) : (
-                    <Copy className="w-3 h-3 text-[#8F8F8C]" />
+                    <Copy className="w-3 h-3 text-store-muted" />
                   )}
                 </button>
               ))}
@@ -833,17 +833,17 @@ export function CuponesManager() {
       </section>
 
       {/* Sección Principal: Cupones Registrados vs Historial de Usados */}
-      <section className="bg-[#141416] border border-[#201f1f] p-5 sm:p-6 rounded-none space-y-4">
+      <section className="bg-store-raised border border-store-border p-5 sm:p-6 rounded-none space-y-4">
         {/* Selector de Vista + Buscador */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
-          <div className="flex border border-[#201f1f] bg-[#0A0A0A] self-start">
+          <div className="flex border border-store-border bg-store-surface self-start">
             <button
               type="button"
               onClick={() => setVista('cupones')}
               className={`px-4 py-2 text-xs font-mono uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors ${
                 vista === 'cupones'
-                  ? 'bg-[#dc143c] text-white font-bold'
-                  : 'text-[#8F8F8C] hover:text-white'
+                  ? 'bg-store-action text-white font-bold'
+                  : 'text-store-muted hover:text-white'
               }`}
             >
               <Ticket className="w-3.5 h-3.5" />
@@ -854,8 +854,8 @@ export function CuponesManager() {
               onClick={() => setVista('historial')}
               className={`px-4 py-2 text-xs font-mono uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors ${
                 vista === 'historial'
-                  ? 'bg-[#dc143c] text-white font-bold'
-                  : 'text-[#8F8F8C] hover:text-white'
+                  ? 'bg-store-action text-white font-bold'
+                  : 'text-store-muted hover:text-white'
               }`}
             >
               <History className="w-3.5 h-3.5" />
@@ -864,13 +864,13 @@ export function CuponesManager() {
           </div>
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#8F8F8C] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-store-muted absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={vista === 'cupones' ? 'Buscar código o nota...' : 'Buscar código, pedido o cliente...'}
-              className="pl-8 pr-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c] w-full sm:w-64"
+              className="pl-8 pr-3 py-2 text-xs font-mono bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge w-full sm:w-64"
             />
           </div>
         </div>
@@ -888,8 +888,8 @@ export function CuponesManager() {
                       onClick={() => setEstadoFiltro(est)}
                       className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider border cursor-pointer transition-colors ${
                         estadoFiltro === est
-                          ? 'bg-[#dc143c] text-white border-[#dc143c] font-bold'
-                          : 'bg-[#1c1b1b] text-[#8F8F8C] border-[#201f1f] hover:text-white'
+                          ? 'bg-store-action text-white border-store-edge font-bold'
+                          : 'bg-store-panel text-store-muted border-store-border hover:text-white'
                       }`}
                     >
                       {est}
@@ -904,7 +904,7 @@ export function CuponesManager() {
                   setPorcentajeFiltro(e.target.value === 'TODOS' ? 'TODOS' : Number(e.target.value))
                 }
                 aria-label="Filtrar por porcentaje"
-                className="px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c] self-start lg:self-auto"
+                className="px-3 py-2 text-xs font-mono bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge self-start lg:self-auto"
               >
                 <option value="TODOS">Todos los %</option>
                 {CUPON_PORCENTAJES_PRESET.map((p) => (
@@ -919,7 +919,7 @@ export function CuponesManager() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#201f1f] text-[10px] font-mono uppercase tracking-wider text-[#ac8888]">
+                  <tr className="border-b border-store-border text-[10px] font-mono uppercase tracking-wider text-store-muted">
                     <th className="py-3 px-3">Código</th>
                     <th className="py-3 px-3">Descuento</th>
                     <th className="py-3 px-3">Usos</th>
@@ -929,18 +929,18 @@ export function CuponesManager() {
                     <th className="py-3 px-3 text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#201f1f]/60 text-xs font-mono">
+                <tbody className="divide-y divide-store-border/60 text-xs font-mono">
                   {loading ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-[#8F8F8C]">
+                      <td colSpan={7} className="py-8 text-center text-store-muted">
                         Cargando cupones...
                       </td>
                     </tr>
                   ) : filteredCupones.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-10 text-center text-[#8F8F8C]">
+                      <td colSpan={7} className="py-10 text-center text-store-muted">
                         <div className="flex flex-col items-center gap-2">
-                          <Ticket className="w-6 h-6 text-[#dc143c]" />
+                          <Ticket className="w-6 h-6 text-store-accent" />
                           <span>No hay cupones que coincidan con el filtro actual.</span>
                         </div>
                       </td>
@@ -949,7 +949,7 @@ export function CuponesManager() {
                     filteredCupones.map((c) => {
                       const estado = getEstadoCupon(c);
                       return (
-                        <tr key={c.id} className="hover:bg-[#1c1b1b]/50 transition-colors">
+                        <tr key={c.id} className="hover:bg-store-panel/50 transition-colors">
                           <td className="py-3 px-3 font-bold text-white whitespace-nowrap">
                             <div className="flex items-center gap-2">
                               <span>{c.codigo}</span>
@@ -957,10 +957,10 @@ export function CuponesManager() {
                                 type="button"
                                 onClick={() => handleCopyText(c.codigo, c.codigo)}
                                 title="Copiar código"
-                                className="text-[#8F8F8C] hover:text-white cursor-pointer"
+                                className="text-store-muted hover:text-white cursor-pointer"
                               >
                                 {copiedCode === c.codigo ? (
-                                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                  <Check className="w-3.5 h-3.5 text-store-accent" />
                                 ) : (
                                   <Copy className="w-3.5 h-3.5" />
                                 )}
@@ -968,30 +968,30 @@ export function CuponesManager() {
                             </div>
                           </td>
                           <td className="py-3 px-3">
-                            <span className="px-2 py-0.5 bg-[#dc143c] text-white font-bold text-[11px]">
+                            <span className="px-2 py-0.5 bg-store-action text-white font-bold text-[11px]">
                               -{c.porcentaje_descuento}%
                             </span>
                           </td>
-                          <td className="py-3 px-3 text-[#FAF9F6] whitespace-nowrap">
+                          <td className="py-3 px-3 text-store-text whitespace-nowrap">
                             <div className="flex items-center gap-2">
                               <span>
                                 {c.usos_actuales} / {c.usos_maximos === null ? '∞' : c.usos_maximos}
                               </span>
                               {c.usos_actuales > 0 && (
-                                <span className="px-1.5 py-0.5 text-[9px] uppercase bg-amber-950/70 text-amber-300 border border-amber-700/40">
+                                <span className="px-1.5 py-0.5 text-[9px] uppercase bg-store-panel/70 text-store-accent border border-store-edge/40">
                                   Usado
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="py-3 px-3 text-[#ac8888] whitespace-nowrap">
+                          <td className="py-3 px-3 text-store-muted whitespace-nowrap">
                             <button
                               type="button"
                               onClick={() => openEditModal(c)}
                               title="Editar duración del cupón"
                               className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer underline decoration-dotted underline-offset-4"
                             >
-                              <Calendar className="w-3 h-3 text-[#dc143c]" />
+                              <Calendar className="w-3 h-3 text-store-accent" />
                               <span>
                                 {formatFechaCorta(c.fecha_inicio)} → {formatFechaCorta(c.fecha_expiracion)}
                               </span>
@@ -1001,16 +1001,16 @@ export function CuponesManager() {
                             <span
                               className={`px-2 py-0.5 text-[10px] font-bold uppercase border ${
                                 estado === 'DISPONIBLE'
-                                  ? 'bg-emerald-950/70 text-emerald-300 border-emerald-700/40'
+                                  ? 'bg-store-panel/70 text-store-accent border-store-edge/40'
                                   : estado === 'AGOTADO'
-                                  ? 'bg-amber-950/70 text-amber-300 border-amber-700/40'
-                                  : 'bg-[#1c1b1b] text-[#8F8F8C] border-[#201f1f]'
+                                  ? 'bg-store-panel/70 text-store-accent border-store-edge/40'
+                                  : 'bg-store-panel text-store-muted border-store-border'
                               }`}
                             >
                               {estado}
                             </span>
                           </td>
-                          <td className="py-3 px-3 text-[#8F8F8C] hidden md:table-cell max-w-[200px] truncate">
+                          <td className="py-3 px-3 text-store-muted hidden md:table-cell max-w-[200px] truncate">
                             {c.nota || '—'}
                           </td>
                           <td className="py-3 px-3 text-right whitespace-nowrap">
@@ -1019,7 +1019,7 @@ export function CuponesManager() {
                                 type="button"
                                 onClick={() => openEditModal(c)}
                                 title="Editar duración y límites"
-                                className="p-1.5 bg-[#1c1b1b] hover:bg-[#201f1f] border border-[#201f1f] text-[#ac8888] hover:text-white cursor-pointer"
+                                className="p-1.5 bg-store-panel hover:bg-store-panel border border-store-border text-store-muted hover:text-white cursor-pointer"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
                               </button>
@@ -1027,15 +1027,15 @@ export function CuponesManager() {
                                 type="button"
                                 onClick={() => handleToggleActivo(c)}
                                 title={c.activo ? 'Desactivar cupón' : 'Activar cupón'}
-                                className="p-1.5 bg-[#1c1b1b] hover:bg-[#201f1f] border border-[#201f1f] text-[#ac8888] hover:text-white cursor-pointer"
+                                className="p-1.5 bg-store-panel hover:bg-store-panel border border-store-border text-store-muted hover:text-white cursor-pointer"
                               >
-                                <Power className={`w-3.5 h-3.5 ${c.activo ? 'text-emerald-400' : ''}`} />
+                                <Power className={`w-3.5 h-3.5 ${c.activo ? 'text-store-accent' : ''}`} />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleDelete(c)}
                                 title="Eliminar cupón"
-                                className="p-1.5 bg-[#1c1b1b] hover:bg-[#dc143c] border border-[#201f1f] text-[#ac8888] hover:text-white cursor-pointer"
+                                className="p-1.5 bg-store-panel hover:bg-store-action border border-store-border text-store-muted hover:text-white cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -1054,7 +1054,7 @@ export function CuponesManager() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#201f1f] text-[10px] font-mono uppercase tracking-wider text-[#ac8888]">
+                <tr className="border-b border-store-border text-[10px] font-mono uppercase tracking-wider text-store-muted">
                   <th className="py-3 px-3">Cupón Usado</th>
                   <th className="py-3 px-3">Pedido</th>
                   <th className="py-3 px-3">Cliente</th>
@@ -1065,50 +1065,50 @@ export function CuponesManager() {
                   <th className="py-3 px-3">Estado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#201f1f]/60 text-xs font-mono">
+              <tbody className="divide-y divide-store-border/60 text-xs font-mono">
                 {loading ? (
                   <tr>
-                    <td colSpan={8} className="py-8 text-center text-[#8F8F8C]">
+                    <td colSpan={8} className="py-8 text-center text-store-muted">
                       Cargando historial de usos...
                     </td>
                   </tr>
                 ) : filteredHistorial.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-10 text-center text-[#8F8F8C]">
+                    <td colSpan={8} className="py-10 text-center text-store-muted">
                       <div className="flex flex-col items-center gap-2">
-                        <History className="w-6 h-6 text-[#dc143c]" />
+                        <History className="w-6 h-6 text-store-accent" />
                         <span>Todavía no se han canjeado cupones en pedidos.</span>
                       </div>
                     </td>
                   </tr>
                 ) : (
                   filteredHistorial.map((item) => (
-                    <tr key={item.id} className="hover:bg-[#1c1b1b]/50 transition-colors">
+                    <tr key={item.id} className="hover:bg-store-panel/50 transition-colors">
                       <td className="py-3 px-3 font-bold text-white whitespace-nowrap">
-                        <span className="px-2 py-0.5 bg-[#dc143c] text-white text-[11px]">
+                        <span className="px-2 py-0.5 bg-store-action text-white text-[11px]">
                           {item.cupon_codigo || 'CUPÓN'}
                         </span>
                       </td>
                       <td className="py-3 px-3 font-bold text-white whitespace-nowrap">
                         #{String(item.numero_orden || 0).padStart(4, '0')}
                       </td>
-                      <td className="py-3 px-3 text-[#FAF9F6] max-w-[180px] truncate">
+                      <td className="py-3 px-3 text-store-text max-w-[180px] truncate">
                         {item.cliente_nombre || 'Consulta Web'}
                       </td>
-                      <td className="py-3 px-3 text-[#ac8888] whitespace-nowrap">
+                      <td className="py-3 px-3 text-store-muted whitespace-nowrap">
                         {formatFechaHora(item.created_at)}
                       </td>
-                      <td className="py-3 px-3 text-[#8F8F8C] whitespace-nowrap">
+                      <td className="py-3 px-3 text-store-muted whitespace-nowrap">
                         Bs {Number(item.subtotal || 0).toFixed(2)}
                       </td>
-                      <td className="py-3 px-3 text-emerald-400 font-bold whitespace-nowrap">
+                      <td className="py-3 px-3 text-store-accent font-bold whitespace-nowrap">
                         -Bs {Number(item.descuento || 0).toFixed(2)}
                       </td>
                       <td className="py-3 px-3 text-white font-bold whitespace-nowrap">
                         Bs {Number(item.total || 0).toFixed(2)}
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <span className="px-2 py-0.5 text-[10px] uppercase bg-[#1c1b1b] border border-[#201f1f] text-[#ac8888]">
+                        <span className="px-2 py-0.5 text-[10px] uppercase bg-store-panel border border-store-border text-store-muted">
                           {item.estado}
                         </span>
                       </td>
@@ -1132,17 +1132,17 @@ export function CuponesManager() {
             onClick={() => setEditingCupon(null)}
           >
             <div
-              className="w-full max-w-lg bg-[#141416] border border-[#201f1f] p-6 rounded-none shadow-2xl space-y-5"
+              className="w-full max-w-lg bg-store-raised border border-store-border p-6 rounded-none shadow-2xl space-y-5"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#ffb3b3]">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-store-accent">
                     EDITAR DURACIÓN Y CONTROL
                   </span>
                   <h3 className="font-headline text-lg font-bold text-white mt-0.5">
                     {editingCupon.codigo}{' '}
-                    <span className="text-[#dc143c] font-mono text-sm">
+                    <span className="text-store-accent font-mono text-sm">
                       (-{editingCupon.porcentaje_descuento}%)
                     </span>
                   </h3>
@@ -1151,7 +1151,7 @@ export function CuponesManager() {
                   type="button"
                   onClick={() => setEditingCupon(null)}
                   aria-label="Cerrar modal"
-                  className="w-8 h-8 flex items-center justify-center text-[#8F8F8C] hover:text-white border border-[#201f1f] cursor-pointer"
+                  className="w-8 h-8 flex items-center justify-center text-store-muted hover:text-white border border-store-border cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1160,7 +1160,7 @@ export function CuponesManager() {
               <form onSubmit={handleSaveEdit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="edit-inicio" className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                    <label htmlFor="edit-inicio" className="block font-mono text-[11px] uppercase text-store-muted">
                       Válido Desde
                     </label>
                     <input
@@ -1169,11 +1169,11 @@ export function CuponesManager() {
                       required
                       value={editFechaInicio}
                       onChange={(e) => setEditFechaInicio(e.target.value)}
-                      className="w-full px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                      className="w-full px-3 py-2 text-xs font-mono bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="edit-exp" className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                    <label htmlFor="edit-exp" className="block font-mono text-[11px] uppercase text-store-muted">
                       Válido Hasta
                     </label>
                     <input
@@ -1182,34 +1182,34 @@ export function CuponesManager() {
                       required
                       value={editFechaExp}
                       onChange={(e) => setEditFechaExp(e.target.value)}
-                      className="w-full px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                      className="w-full px-3 py-2 text-xs font-mono bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                     />
                   </div>
                 </div>
 
                 {/* Atajos rápidos de duración */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10px] uppercase text-[#8F8F8C]">
+                  <span className="font-mono text-[10px] uppercase text-store-muted">
                     Atajos duración:
                   </span>
                   <button
                     type="button"
                     onClick={() => setEditFechaExp(addDaysFromTodayBolivia(7))}
-                    className="px-2.5 py-1 text-[11px] font-mono bg-[#1c1b1b] hover:bg-[#dc143c] text-white border border-[#201f1f] cursor-pointer"
+                    className="px-2.5 py-1 text-[11px] font-mono bg-store-panel hover:bg-store-action text-white border border-store-border cursor-pointer"
                   >
                     +7 días
                   </button>
                   <button
                     type="button"
                     onClick={() => setEditFechaExp(addDaysFromTodayBolivia(30))}
-                    className="px-2.5 py-1 text-[11px] font-mono bg-[#1c1b1b] hover:bg-[#dc143c] text-white border border-[#201f1f] cursor-pointer"
+                    className="px-2.5 py-1 text-[11px] font-mono bg-store-panel hover:bg-store-action text-white border border-store-border cursor-pointer"
                   >
                     +30 días
                   </button>
                   <button
                     type="button"
                     onClick={() => setEditFechaExp(DEFAULT_CUPON_EXPIRACION_DATE)}
-                    className="px-2.5 py-1 text-[11px] font-mono bg-[#1c1b1b] hover:bg-[#dc143c] text-white border border-[#201f1f] cursor-pointer"
+                    className="px-2.5 py-1 text-[11px] font-mono bg-store-panel hover:bg-store-action text-white border border-store-border cursor-pointer"
                   >
                     31/12/2026
                   </button>
@@ -1217,14 +1217,14 @@ export function CuponesManager() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                    <label className="block font-mono text-[11px] uppercase text-store-muted">
                       Límite de Usos (Usados: {editingCupon.usos_actuales})
                     </label>
                     <div className="flex gap-2">
                       <select
                         value={editTipoUso}
                         onChange={(e) => setEditTipoUso(e.target.value as TipoUso)}
-                        className="flex-1 px-3 py-2 text-xs font-mono bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                        className="flex-1 px-3 py-2 text-xs font-mono bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                       >
                         {editingCupon.usos_actuales <= 1 && (
                           <option value="unico">1 uso (único)</option>
@@ -1243,22 +1243,22 @@ export function CuponesManager() {
                               Math.max(editingCupon.usos_actuales || 2, Number(e.target.value) || 2)
                             )
                           }
-                          className="w-20 px-2 py-2 text-xs font-mono text-center bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                          className="w-20 px-2 py-2 text-xs font-mono text-center bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                         />
                       )}
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                    <label className="block font-mono text-[11px] uppercase text-store-muted">
                       Estado
                     </label>
-                    <label className="flex items-center gap-2.5 px-3 py-2 bg-[#0A0A0A] border border-[#201f1f] cursor-pointer">
+                    <label className="flex items-center gap-2.5 px-3 py-2 bg-store-surface border border-store-border cursor-pointer">
                       <input
                         type="checkbox"
                         checked={editActivo}
                         onChange={(e) => setEditActivo(e.target.checked)}
-                        className="w-4 h-4 accent-[#dc143c] cursor-pointer"
+                        className="w-4 h-4 accent-store-action cursor-pointer"
                       />
                       <span className="text-xs font-mono text-white">
                         {editActivo ? 'Cupón Activo' : 'Cupón Desactivado'}
@@ -1268,7 +1268,7 @@ export function CuponesManager() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="edit-nota" className="block font-mono text-[11px] uppercase text-[#ac8888]">
+                  <label htmlFor="edit-nota" className="block font-mono text-[11px] uppercase text-store-muted">
                     Nota
                   </label>
                   <input
@@ -1277,7 +1277,7 @@ export function CuponesManager() {
                     maxLength={120}
                     value={editNota}
                     onChange={(e) => setEditNota(e.target.value)}
-                    className="w-full px-3 py-2 text-xs font-body bg-[#0A0A0A] border border-[#201f1f] text-white rounded-none focus:outline-none focus:border-[#dc143c]"
+                    className="w-full px-3 py-2 text-xs font-body bg-store-surface border border-store-border text-white rounded-none focus:outline-none focus:border-store-edge"
                   />
                 </div>
 
@@ -1285,14 +1285,14 @@ export function CuponesManager() {
                   <button
                     type="button"
                     onClick={() => setEditingCupon(null)}
-                    className="px-4 py-2 text-xs font-mono uppercase bg-[#1c1b1b] text-[#8F8F8C] hover:text-white border border-[#201f1f] cursor-pointer"
+                    className="px-4 py-2 text-xs font-mono uppercase bg-store-panel text-store-muted hover:text-white border border-store-border cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={savingEdit}
-                    className="px-5 py-2 text-xs font-mono font-bold uppercase bg-[#dc143c] hover:bg-[#b01030] text-white cursor-pointer disabled:opacity-60"
+                    className="px-5 py-2 text-xs font-mono font-bold uppercase bg-store-action hover:bg-store-action text-white cursor-pointer disabled:opacity-60"
                   >
                     {savingEdit ? 'Guardando...' : 'Guardar Cambios'}
                   </button>
