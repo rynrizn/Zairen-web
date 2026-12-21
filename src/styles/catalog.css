@@ -1,0 +1,109 @@
+.catalog-mast, .catalog-index, .catalog-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.catalog-mast { margin: 1rem 0 2rem; }
+.catalog-mast h1 {
+  font: 700 clamp(2.5rem, 6.5vw, 6rem)/1.12 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.055em;
+}
+.catalog-mast h1 .catalog-kana {
+  color: var(--color-store-heritage);
+  font: 700 clamp(.75rem, 1.2vw, 1.1rem)/1 sans-serif;
+  letter-spacing: .08em;
+  margin-left: .8rem;
+  vertical-align: top;
+  display: inline-block;
+  margin-top: .6em;
+}
+.catalog-mast a, .catalog-guide, .catalog-index button, .catalog-density button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  font-weight: 500;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.catalog-mast a { border-bottom: 1px solid var(--store-edge); }
+.catalog-tools {
+  display: grid;
+  grid-template-columns: minmax(16rem, 2fr) minmax(13rem, 1fr) 14rem auto;
+  gap: .75rem;
+  align-items: center;
+}
+.catalog-tools > * { min-width: 0; }
+.catalog-search, .catalog-tools > select, .catalog-tools [aria-haspopup="listbox"] {
+  display: flex;
+  align-items: center;
+  height: 3rem;
+  padding: 0 .9rem;
+  gap: .75rem;
+  font: inherit;
+  font-size: .9375rem;
+  color: var(--store-text);
+  background: var(--store-raised);
+  border: 1px solid var(--store-border);
+  box-shadow: none;
+}
+.catalog-search input { min-width: 0; width: 100%; height: 100%; }
+.catalog-search :is(button, svg) { flex-shrink: 0; }
+.catalog-search input::placeholder { color: var(--store-muted); }
+.catalog-search button { padding: .5rem; cursor: pointer; }
+.catalog-search:focus-within { outline: 2px solid var(--store-accent); outline-offset: 2px; }
+.storefront .catalog-search input:focus-visible { outline: none; }
+.catalog-guide { padding: 0 1rem; }
+.catalog-index {
+  margin-top: 1rem;
+  color: var(--store-muted);
+  border-bottom: 1px solid var(--store-border);
+}
+.catalog-filters { display: flex; flex-wrap: wrap; column-gap: clamp(.875rem, 2vw, 2rem); }
+.catalog-filters button { border-bottom: 2px solid transparent; }
+.catalog-filters button[aria-pressed="true"] { color: var(--store-text); border-color: var(--store-edge); }
+.catalog-filters span, .catalog-section small {
+  font: 500 .8rem var(--font-code);
+  color: var(--store-muted);
+}
+.catalog-filters [aria-pressed="true"] span, .catalog-mast a:hover, .catalog-tools button:hover,
+.catalog-index button:hover, .catalog-section:hover { color: var(--store-accent); }
+.catalog-section {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  padding-block: 1.625rem 1.125rem;
+  flex-wrap: nowrap;
+}
+.catalog-section span {
+  font: 600 clamp(1.125rem, 2vw, 1.625rem)/1.2 var(--font-display);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.catalog-section small { margin-right: auto; white-space: nowrap; }
+.catalog-section svg { flex-shrink: 0; }
+.section-collapsible { scroll-margin-top: 6rem; }
+.section-collapsible + .section-collapsible { border-top: 1px solid var(--store-border); }
+@media (max-width: 62rem) {
+  .catalog-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .catalog-search { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) { .catalog-mast { padding-top: 1.25rem; } }
+@media (max-width: 639px) {
+  .catalog-mast { margin: 1.5rem 0 1.25rem; gap: .25rem; }
+  .catalog-mast a { min-height: 2.25rem; font-size: .8125rem; }
+  .catalog-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .catalog-tools > select, .catalog-tools [aria-haspopup="listbox"] { font-size: .8125rem; padding-inline: .5rem; }
+  .catalog-tools input { font-size: 1rem; }
+  .catalog-guide { justify-self: start; padding: 0; }
+  .catalog-density { justify-self: end; }
+  .catalog-density button { width: 2.75rem; color: var(--store-muted); }
+  .catalog-density [aria-pressed="true"] { background: var(--store-panel); color: var(--store-accent); }
+  .catalog-index { gap: 0; margin-top: .25rem; }
+  .catalog-index button { font-size: .8125rem; gap: .25rem; }
+  .catalog-section { padding-block: 1.125rem .875rem; }
+}
