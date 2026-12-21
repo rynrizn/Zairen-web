@@ -8,9 +8,9 @@ const NECK_BREAK = .72;
 const NECK_H = 100;
 const links = [
   { href: '/', label: 'Inicio' },
-  { href: '/catalogo', label: 'Catálogo' },
   { href: '/#colecciones', label: 'Colecciones' },
   { href: '/#preguntas', label: 'FAQ' },
+  { href: '/catalogo', label: 'Catálogo' },
 ];
 
 // two concave curves pinching toward the middle, drawn in the gap the tiles leave
@@ -99,28 +99,32 @@ export function GooeyNav({ currentPath }: { currentPath: string }) {
   const [compact, setCompact] = useState(false);
   useEffect(() => {
     const media = matchMedia('(max-width: 760px)');
-    const resize = () => setCompact(media.matches);
-    const update = () => {
-      setSection(location.hash);
-      setPreview(null);
-    };
-    const sections = [...document.querySelectorAll('.lab-landing > section')];
+    const anchors = ['colecciones', 'preguntas']
+      .map(id => document.getElementById(id))
+      .filter((node): node is HTMLElement => node !== null);
     const syncSection = () => {
-      const marker = window.innerHeight * .44;
-      const visible = sections.find(node => node.getBoundingClientRect().bottom > marker);
-      const id = visible?.id;
-      setSection(id === 'colecciones' || id === 'preguntas' ? '#' + id : '');
+      const marker = Math.max(window.innerHeight * .44, 150);
+      const reached = anchors.filter(node => node.getBoundingClientRect().top <= marker);
+      const current = reached.at(-1);
+      setSection(current ? '#' + current.id : '');
     };
-    if (sections.length) window.addEventListener('scroll', syncSection, { passive: true });
+    const resize = () => {
+      setCompact(media.matches);
+      syncSection();
+    };
+    const update = () => {
+      setPreview(null);
+      syncSection();
+    };
+    if (anchors.length) window.addEventListener('scroll', syncSection, { passive: true });
+    window.addEventListener('resize', resize);
     resize();
-    update();
-    media.addEventListener('change', resize);
     window.addEventListener('hashchange', update);
     window.addEventListener('popstate', update);
     document.addEventListener('astro:page-load', update);
     return () => {
       window.removeEventListener('scroll', syncSection);
-      media.removeEventListener('change', resize);
+      window.removeEventListener('resize', resize);
       window.removeEventListener('hashchange', update);
       window.removeEventListener('popstate', update);
       document.removeEventListener('astro:page-load', update);

@@ -17,6 +17,18 @@ const sample = (e: PointerEvent): Sample => ({ x: e.clientX, y: e.clientY, time:
 export function Zary() {
   const [pose, setPose] = useState<Pose>('idle');
   const reduced = useReducedMotion();
+  const [ink, setInk] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setInk(document.documentElement.classList.contains('light'));
+    sync();
+    window.addEventListener('zairen-theme-change', sync);
+    window.addEventListener('pageshow', sync);
+    return () => {
+      window.removeEventListener('zairen-theme-change', sync);
+      window.removeEventListener('pageshow', sync);
+    };
+  }, []);
   const button = useRef<HTMLButtonElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const timer = useRef(0);
@@ -160,7 +172,7 @@ export function Zary() {
       onPointerLeave={() => { if (pose === 'hover') show('idle'); }}
       onClick={e => { if (!e.detail && !gesture.current) nextCorner(); }}
       onContextMenu={e => e.preventDefault()}>
-      <img src={'/brand/zary/' + sprite + '.svg'} alt="" draggable={false} width="52" height="52" />
+      <img src={'/brand/zary/' + sprite + '.svg' + (ink ? '#ink' : '')} alt="" draggable={false} width="52" height="52" />
     </motion.button>
   );
 }

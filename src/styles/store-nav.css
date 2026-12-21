@@ -24,12 +24,11 @@
   border: none;
   border-radius: 50%;
   color: var(--store-text);
-  background: color-mix(in srgb, var(--store-surface) 94%, transparent);
+  background: transparent;
 }
 .store-actions > astro-island > button:hover { background: var(--store-panel); }
 .store-actions > astro-island > button svg { width: 18px; height: 18px; }
 .store-nav {
-  --nav-tile: color-mix(in srgb, var(--store-text) 9%, var(--store-surface));
   justify-self: center;
 }
 .store-nav li { transition: background-color .2s; }
@@ -45,27 +44,51 @@
 .store-nav a[data-active="true"] { color: var(--color-store-ink); }
 .storefront .store-nav a:focus-visible { outline-offset: -4px; outline-color: currentColor; }
 .store-logo { color: var(--store-text); }
-.navbar-header::before {
+/* Each group floats independently, keeping the animated gaps transparent. */
+.navbar-header { padding-top: env(safe-area-inset-top); }
+.store-nav {
+  --nav-tile: color-mix(in srgb, var(--store-panel) 95%, transparent);
+  filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--color-store-ink) 14%, transparent));
+}
+.store-nav li {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--store-text) 7%, transparent);
+}
+.store-actions {
+  padding: .2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--store-raised) 94%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--color-store-ink) 12%, transparent);
+}
+.store-logo {
+  position: relative;
+  isolation: isolate;
+}
+.store-logo::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -.4rem -.6rem;
+  background: var(--store-surface);
   z-index: -1;
-  background: color-mix(in srgb, var(--store-surface) 94%, transparent);
-  backdrop-filter: blur(18px);
+  opacity: .95;
+  filter: blur(7px);
+  pointer-events: none;
 }
+html:has(.has-promo-banner) { scroll-padding-top: 8rem; }
 @media (max-width: 760px) {
   .store-masthead { grid-template-columns: 1fr auto; row-gap: .6rem; padding-block: .65rem; }
   .store-nav { grid-area: 2 / 1 / auto / -1; }
   .store-nav a { min-height: 39px; padding: 0 clamp(.55rem, 3vw, 1.15rem); font-size: clamp(.7rem, 3.15vw, .82rem); }
   .store-logo .navbar-logo-text { display: inline; font-size: .85rem; }
   .store-logo { gap: .45rem; }
-  .store-actions { gap: .1rem; }
+  .store-actions { gap: 0; padding: .08rem; }
+  html:has(.has-promo-banner) { scroll-padding-top: 10rem; }
   .store-actions > astro-island > button { width: 2.3rem; height: 2.3rem; }
   html:has(.navbar-header) { scroll-padding-top: 8rem; }
 }
 @media (max-width: 355px) {
   .store-logo .navbar-logo-text { display: none; }
-  .store-nav a { padding-inline: .5rem; }
+  .store-nav a { padding-inline: .45rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .store-nav li { transition: none; }
