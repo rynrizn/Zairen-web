@@ -1,3 +1,4 @@
+import '../../styles/garment-card.css';
 import { GarmentImage } from './GarmentImage';
 import { OptionPicker } from '../ui/OptionPicker';
 import React, { useState, useEffect } from 'react';
@@ -200,21 +201,10 @@ export function TarjetaPolera({
   };
 
   const productUrl = `/producto/${slug || id}`;
-  const selectedTallaStock = getStockForTalla(selectedTalla);
 
   return (
-    <article
-      className={`group relative flex flex-col bg-store-raised border transition-all duration-300 ease-out p-3 shadow-lg hover:-translate-y-1.5 overflow-hidden ${
-        isSoldOut
-          ? 'border-store-border opacity-70 grayscale-[25%]'
-          : 'border-store-border hover:border-store-edge/60 hover:shadow-[0_16px_36px_rgba(184,149,79,0.20)]'
-      }`}
-    >
-      {/* Micro-línea de acento dorado Zen en la base al hacer hover */}
-      <div className="absolute bottom-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-store-action via-store-action-hover to-store-action group-hover:w-full transition-all duration-500 ease-out pointer-events-none z-20" />
-
-      {/* Contenedor Fotográfico Orthogonal 4:5 con ajuste neutral para no recortar mangas */}
-      <div className="relative w-full aspect-[4/5] bg-store-surface overflow-hidden group/img">
+    <article className="garment-card">
+      <div className="garment-photo">
         <a
           href={productUrl}
           onClick={handleCardClick}
@@ -234,7 +224,7 @@ export function TarjetaPolera({
             decoding={priority ? 'sync' : 'async'}
             {...(priority ? { fetchPriority: 'high' } : {})}
             style={{ viewTransitionName: `prod-img-${id}` }}
-            className="w-full h-full object-contain p-2.5 filter contrast-[1.03] transition-transform duration-500 ease-out group-hover/img:scale-105"
+            className="w-full h-full object-contain"
           />
         </a>
 
@@ -250,7 +240,7 @@ export function TarjetaPolera({
                 setActiveImgIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
               }}
               aria-label="Ver imagen anterior"
-              className="absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/75 hover:bg-store-action text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-20 cursor-pointer rounded-none border border-white/10"
+              className="garment-prev"
             >
               <span className="text-xs">‹</span>
             </button>
@@ -264,13 +254,13 @@ export function TarjetaPolera({
                 setActiveImgIndex((prev) => (prev + 1) % allImages.length);
               }}
               aria-label="Ver imagen siguiente"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/75 hover:bg-store-action text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-20 cursor-pointer rounded-none border border-white/10"
+              className="garment-next"
             >
               <span className="text-xs">›</span>
             </button>
 
             {/* Indicadores de mini-puntos en la base de la foto */}
-            <div className="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 z-20 pointer-events-auto">
+            <div className="garment-slides">
               {allImages.map((_, idx) => (
                 <button
                   key={idx}
@@ -281,55 +271,25 @@ export function TarjetaPolera({
                     setActiveImgIndex(idx);
                   }}
                   aria-label={`Ver foto ${idx + 1}`}
-                  className={`h-1 transition-all cursor-pointer rounded-none ${
-                    activeImgIndex === idx
-                      ? 'w-4 bg-store-action'
-                      : 'w-1.5 bg-white/40 hover:bg-white/80'
-                  }`}
+                  aria-pressed={activeImgIndex === idx}
                 />
               ))}
             </div>
           </>
         )}
 
-        {/* Badges de Disponibilidad y Estado Comercial (Cuadrados / Ortogonales) */}
-        <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5 z-10 max-w-[90%]">
-          {isSoldOut ? (
-            <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-ink text-store-paper border border-store-action">
-              SOLD OUT
-            </span>
-          ) : (
+        <div className="garment-status">
+          {isSoldOut ? 'Agotado' : (
             <>
-              {estadoComercial === 'preventa' && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-ink text-store-paper border border-store-action">
-                  PRE-ORDER
-                </span>
-              )}
-              {estadoComercial === 'promocion' && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-action text-store-ink border border-store-edge">
-                  PROMO
-                </span>
-              )}
-              {estadoComercial === 'oferta' && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-ink text-store-paper border border-store-action">
-                  OFERTA
-                </span>
-              )}
-              {estadoComercial === 'nuevo' && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-raised text-store-accent border border-store-edge/60">
-                  NUEVO
-                </span>
-              )}
-              {(estadoComercial === 'ninguno' || estadoComercial === 'disponible') && (
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-store-raised/90 text-store-text border border-white/20 backdrop-blur-sm">
-                  DISPONIBLE
-                </span>
-              )}
+              {estadoComercial === 'preventa' && 'Preventa'}
+              {estadoComercial === 'promocion' && 'Promoción'}
+              {estadoComercial === 'oferta' && 'Oferta'}
+              {estadoComercial === 'nuevo' && 'Nuevo'}
+              {(estadoComercial === 'ninguno' || estadoComercial === 'disponible') && 'Disponible'}
             </>
           )}
         </div>
 
-        {/* Botón de Favorito Ortogonal Zen */}
         <button
           type="button"
           onClick={(e) => {
@@ -339,101 +299,69 @@ export function TarjetaPolera({
           }}
           aria-label={isFav ? `Quitar ${nombre} de favoritos` : `Guardar ${nombre} en favoritos`}
           title={isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}
-          className={`absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-none border flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm ${
-            isFav
-              ? 'bg-store-action border-store-edge text-store-ink shadow-[0_0_12px_rgba(184,149,79,0.6)]'
-              : 'bg-store-raised/80 hover:bg-store-raised text-store-muted hover:text-white border-white/20 hover:border-store-edge'
-          }`}
+          className="garment-heart"
+          aria-pressed={isFav}
         >
-          <Heart className={`w-4 h-4 ${isFav ? 'fill-current text-store-text' : ''}`} />
+          <Heart size={17} fill={isFav ? 'currentColor' : 'none'} />
         </button>
       </div>
 
-      {/* Ficha Inferior con Información de Prenda */}
-      <div className="flex flex-col flex-1 justify-between gap-3 pt-3 px-1">
-        <div>
-          <span className="text-[10px] font-mono text-store-accent uppercase tracking-widest block font-bold">
-            {coleccion}
-          </span>
-          <a href={productUrl} onClick={handleCardClick} className="block mt-0.5">
-            <h3 className="font-display text-sm md:text-base font-bold text-store-text uppercase tracking-tight line-clamp-1 group-hover:text-store-accent transition-colors">
-              {nombre}
-            </h3>
-          </a>
-          <p className="text-xs font-body text-store-muted line-clamp-1 mt-0.5">
-            {subtitulo}
-          </p>
-        </div>
+      <div className="garment-caption">
+        <h3><a href={productUrl} onClick={handleCardClick}>{nombre}</a></h3>
+        <strong>{formatCurrency(precio)}</strong>
+        {subtitulo && <p>{subtitulo}</p>}
+      </div>
 
-        <div className="pt-2 flex flex-col gap-2.5 border-t border-store-border">
-          {/* Selector de Tallas Cuadrado / Ortogonal */}
-          <OptionPicker options={tallas} value={selectedTalla} onChange={setSelectedTalla}
-            isDisabled={talla => isSoldOut || getStockForTalla(talla) <= 0} />
+      <div className="garment-order">
+        <OptionPicker options={tallas} value={selectedTalla} onChange={setSelectedTalla}
+          isDisabled={talla => isSoldOut || getStockForTalla(talla) <= 0} />
 
-          {/* Precio y Botón Agregar Carrito Cuadrado / Ortogonal */}
-          <div className="flex flex-wrap gap-y-1 items-center justify-between pt-1">
-            <div className="flex flex-col">
-              <span className="text-[9px] font-mono text-store-muted uppercase tracking-wider">
-                PRECIO
-              </span>
-              <span className="font-mono text-base md:text-lg font-bold text-store-text tracking-tight">
-                {formatCurrency(precio)}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5">{priorityChannel && (
-              <a
-                href={
-                  priorityChannel.type === 'whatsapp'
-                    ? generateWhatsAppProductUrl({
-                        nombre,
-                        talla: selectedTalla,
-                        url: typeof window !== 'undefined' ? `${window.location.origin}${productUrl}` : productUrl,
-                      })
-                    : buildChannelActionUrl(priorityChannel, {
-                        nombre,
-                        precio,
-                        moneda: 'Bs',
-                        url: typeof window !== 'undefined' ? `${window.location.origin}${productUrl}` : productUrl,
-                      })
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                title={`Consultar por ${priorityChannel.name}`}
-                aria-label={`Consultar ${nombre} por ${priorityChannel.name}`}
-                className="w-9 h-9 shrink-0 flex items-center justify-center font-bold transition-all border bg-store-raised hover:bg-store-panel text-store-muted hover:text-store-accent border-store-border hover:border-store-edge cursor-pointer active:scale-95 mr-1.5 rounded-none"
-              >
-                {priorityChannel.type === 'whatsapp' ? (
-                  <MessageCircle className="w-4 h-4 text-store-accent" />
-                ) : (
-                  <AtSign className="w-4 h-4 text-store-muted" />
-                )}
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              disabled={isSoldOut}
-              aria-label={`Añadir ${nombre} al carrito`}
-              title="Añadir a la bolsa"
-              className={`w-9 h-9 shrink-0 flex items-center justify-center font-bold transition-all cursor-pointer border active:scale-95 ${
-                isSoldOut
-                  ? 'bg-store-panel text-store-muted border-store-border cursor-not-allowed'
-                  : isAdded
-                  ? 'bg-[#047857] text-store-text border-[#10b981]'
-                  : 'bg-store-action hover:bg-store-action text-store-ink hover:text-store-ink border-[#FAF9F6] hover:border-store-edge'
-              }`}
+        <div className="garment-actions">
+          {priorityChannel && (
+            <a
+              href={
+                priorityChannel.type === 'whatsapp'
+                  ? generateWhatsAppProductUrl({
+                      nombre,
+                      talla: selectedTalla,
+                      url: typeof window !== 'undefined' ? `${window.location.origin}${productUrl}` : productUrl,
+                    })
+                  : buildChannelActionUrl(priorityChannel, {
+                      nombre,
+                      precio,
+                      moneda: 'Bs',
+                      url: typeof window !== 'undefined' ? `${window.location.origin}${productUrl}` : productUrl,
+                    })
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              title={`Consultar por ${priorityChannel.name}`}
+              aria-label={`Consultar ${nombre} por ${priorityChannel.name}`}
+              className="garment-inquiry"
             >
-              <MorphIcon
-                state={isAdded ? 'B' : 'A'}
-                IconA={PlusIcon}
-                IconB={CheckIcon}
-                className="w-5 h-5"
-              />
-            </button>
-            </div>
-          </div>
+              {priorityChannel.type === 'whatsapp' ? (
+                <MessageCircle className="w-4 h-4 text-store-accent" />
+              ) : (
+                <AtSign className="w-4 h-4 text-store-muted" />
+              )}
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            disabled={isSoldOut}
+            aria-label={`Añadir ${nombre} al carrito`}
+            title="Añadir a la bolsa"
+            className="garment-add" data-added={isAdded}
+          >
+            <MorphIcon
+              state={isAdded ? 'B' : 'A'}
+              IconA={PlusIcon}
+              IconB={CheckIcon}
+              className="w-5 h-5"
+            />
+          </button>
         </div>
       </div>
     </article>
