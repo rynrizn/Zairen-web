@@ -19,11 +19,6 @@
 .zary:active { cursor: grabbing; }
 .zary img { width: 100%; height: 100%; pointer-events: none; }
 .zary:focus-visible { outline: 2px solid var(--store-accent); outline-offset: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .zary:not([data-pose="idle"]) img {
-    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-store-action) 52%, transparent));
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .zary:not([data-pose="idle"]) img { filter: brightness(1.15); }
+  .zary:not([data-pose="idle"]) img { opacity: .85; }
 }
