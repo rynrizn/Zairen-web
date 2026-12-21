@@ -388,13 +388,13 @@ export function DetalleProducto({
         {/* ===== BOX 2: NOMBRE, SECCIÓN & ACCIONES CABECERA ===== */}
         <div className="bento-cell bento-description">
           <div className="flex items-start justify-between gap-4">
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <div className="bento-section-tag">
                 <span className="tag-crimson">{seccionTexto}</span>
                 <span className="tag-sep"></span>
                 <span className="tag-muted">{tipoSeguro}</span>
               </div>
-              <h1 className="bento-title"><Shuffle key={safeNombre} text={safeNombre} /></h1>
+              <h1 className="bento-title break-words"><Shuffle key={safeNombre} text={safeNombre} /></h1>
             </div>
 
             {/* Botones Cabecera: Compartir en Redes (Sin QR) + Favoritos (Ortogonales) */}
@@ -404,13 +404,14 @@ export function DetalleProducto({
                 onClick={handleToggleFavorite}
                 title={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
                 aria-label="Favorito"
+                aria-pressed={isFavorite}
                 className={`w-9 h-9 rounded-none border flex items-center justify-center transition-all cursor-pointer ${
                   isFavorite
-                    ? 'bg-store-action border-store-edge text-store-ink shadow-[0_0_12px_rgba(184,149,79,0.6)]'
-                    : 'bg-white/5 border-white/10 text-store-text hover:border-store-edge hover:text-store-accent'
+                    ? 'bg-store-action border-store-edge text-store-ink'
+                    : 'bg-store-raised border-store-border text-store-text hover:border-store-edge hover:text-store-accent'
                 }`}
               >
-                <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current text-store-text' : ''}`} />
+                <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
               </button>
 
               <button
@@ -418,7 +419,7 @@ export function DetalleProducto({
                 onClick={() => setShowShareModal(true)}
                 title="Compartir prenda en redes"
                 aria-label="Compartir"
-                className="w-9 h-9 rounded-none bg-white/5 hover:bg-white/10 text-store-text border border-white/10 flex items-center justify-center transition-all cursor-pointer hover:border-store-edge hover:text-store-accent"
+                className="w-9 h-9 rounded-none bg-store-raised hover:bg-store-panel text-store-text border border-store-border flex items-center justify-center transition-all cursor-pointer hover:border-store-edge hover:text-store-accent"
               >
                 <Share2 className="w-4 h-4" />
               </button>
@@ -426,7 +427,7 @@ export function DetalleProducto({
           </div>
 
           <div className="bento-footer-row">
-            <span className="bento-id">ID: {safeSlug}</span>
+            <span className="bento-id">Ref. {safeSlug}</span>
           </div>
         </div>
 
@@ -438,7 +439,7 @@ export function DetalleProducto({
               ? descripcion
               : subtitulo && subtitulo.trim() !== ''
               ? subtitulo
-              : '100% Algodón Calidad Premium'}
+              : 'Consulta los detalles de esta prenda con Zairen.'}
           </p>
         </div>
 
@@ -464,7 +465,7 @@ export function DetalleProducto({
             isDisabled={talla => isSoldOut || getStockForTalla(talla) <= 0} />
 
           {selectedSizeSpecs && (
-            <div className="bento-size-specs mt-3 pt-3 border-t border-white/[0.08] grid grid-cols-2 gap-1.5 text-[10px] font-mono">
+            <div className="bento-size-specs mt-3 pt-3 border-t border-store-border grid grid-cols-2 gap-1.5 text-[10px] font-mono">
               <div className="flex items-center justify-between px-2 py-1 bg-white/[0.03] border border-white/[0.06]">
                 <span className="text-store-muted">X Ancho</span>
                 <strong className="text-store-text">{selectedSizeSpecs.ancho}</strong>

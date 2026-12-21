@@ -29,19 +29,19 @@
 
 /* Celda Vidrio (Glass Card Ortogonal) */
 .bento-cell {
-  background: rgba(20, 20, 22, 0.75);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--store-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--store-border);
   border-radius: 0px !important;
   overflow: hidden;
   position: relative;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
 }
 
 .bento-cell:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--store-border);
 }
 
 /* === BOX 1: Hero Image === */
@@ -207,8 +207,8 @@
   font-size: 26px;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--store-text, #faf9f6);
-  letter-spacing: -0.02em;
+  color: var(--store-text);
+  letter-spacing: -.035em;
   margin: 0 0 12px 0;
   text-transform: uppercase;
 }
@@ -355,24 +355,25 @@
   flex: 1;
   height: 48px;
   border-radius: 0px !important;
-  background: #25D366;
-  color: #fff;
+  background: var(--store-raised);
+  color: var(--store-text);
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+  box-shadow: none;
   text-decoration: none;
+  border: 1px solid var(--store-border);
 }
 
 .bento-btn-wsp:hover {
-  background: #20ba59;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  background: var(--store-panel);
+  transform: none;
+  box-shadow: none;
+  border: 1px solid var(--store-border);
 }
 
 .bento-btn-cart {
@@ -384,7 +385,7 @@
   height: 48px;
   border-radius: 0px !important;
   background: var(--bento-action, #dc143c);
-  color: #fff;
+  color: var(--bento-action-text);
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
   font-weight: 700;
@@ -393,18 +394,18 @@
   border: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgb(var(--bento-accent-rgb, 220 20 60) / 0.4);
+  box-shadow: none;
 }
 
 .bento-btn-cart:hover {
   background: var(--bento-action-hover, #ff2d55);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgb(var(--bento-accent-rgb, 220 20 60) / 0.6);
+  transform: none;
+  box-shadow: none;
 }
 
 .bento-btn-disabled {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #737373 !important;
+  background: var(--store-panel) !important;
+  color: var(--store-muted) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
   box-shadow: none !important;
   cursor: not-allowed !important;
@@ -477,13 +478,13 @@
 /* ☀️ MODO CLARO PARA PRODUCT DETAIL BENTO GRID                */
 /* ============================================================ */
 html.light .bento-cell {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05) !important;
+  background: var(--store-surface);
+  border-color: var(--store-border);
+  box-shadow: none;
 }
 
 html.light .bento-cell:hover {
-  border-color: rgba(0, 0, 0, 0.16) !important;
+  border-color: var(--store-border);
 }
 
 html.light .bento-image {
