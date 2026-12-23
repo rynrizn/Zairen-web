@@ -289,7 +289,7 @@ export function DetalleProducto({
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <a
             href="/catalogo"
-            className="inline-flex items-center gap-2.5 px-4 py-2 text-xs font-mono uppercase tracking-wider font-bold text-store-text bg-store-raised hover:bg-store-action hover:text-store-ink border border-store-border hover:border-store-edge transition-all cursor-pointer group shadow-sm rounded-none"
+            className="inline-flex items-center gap-2.5 px-4 py-2 text-xs font-mono uppercase tracking-wider font-bold text-store-text bg-store-raised hover:bg-store-action hover:text-store-ink border border-store-border hover:border-store-edge transition-colors cursor-pointer group shadow-sm rounded-none"
           >
             <span className="transform group-hover:-translate-x-1 transition-transform">←</span>
             <span>Volver al Catálogo</span>
@@ -318,7 +318,7 @@ export function DetalleProducto({
               key={activeImageIndex}
               src={getOptimizedImageUrl(currentImage, 1000, 1250)}
               alt={`${safeNombre} - Vista ${activeImageIndex + 1}`}
-              className="w-full h-full object-contain p-2.5 sm:p-4 bento-image-active transition-transform duration-500 ease-out hover:scale-[1.03]"
+              className="w-full h-full object-contain bento-image-active transition-transform duration-500 ease-out hover:scale-[1.03]"
             />
 
             {/* Badge de Estado con Color Dinámico */}
@@ -348,7 +348,7 @@ export function DetalleProducto({
                   type="button"
                   onClick={handlePrevImage}
                   aria-label="Imagen anterior"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-none bg-[#0e0e10]/85 hover:bg-store-action text-store-text hover:text-store-ink flex items-center justify-center border border-white/10 hover:border-store-edge transition-all cursor-pointer z-20 backdrop-blur-md shadow-lg"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-none bg-store-raised hover:bg-store-action text-store-text hover:text-store-ink flex items-center justify-center border border-white/10 hover:border-store-edge transition-colors cursor-pointer z-20 backdrop-blur-md shadow-lg"
                 >
                   <svg className="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="15 18 9 12 15 6" />
@@ -358,7 +358,7 @@ export function DetalleProducto({
                   type="button"
                   onClick={handleNextImage}
                   aria-label="Imagen siguiente"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-none bg-[#0e0e10]/85 hover:bg-store-action text-store-text hover:text-store-ink flex items-center justify-center border border-white/10 hover:border-store-edge transition-all cursor-pointer z-20 backdrop-blur-md shadow-lg"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-none bg-store-raised hover:bg-store-action text-store-text hover:text-store-ink flex items-center justify-center border border-white/10 hover:border-store-edge transition-colors cursor-pointer z-20 backdrop-blur-md shadow-lg"
                 >
                   <svg className="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="9 18 15 12 9 6" />
@@ -405,7 +405,7 @@ export function DetalleProducto({
                 title={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
                 aria-label="Favorito"
                 aria-pressed={isFavorite}
-                className={`w-9 h-9 rounded-none border flex items-center justify-center transition-all cursor-pointer ${
+                className={`w-9 h-9 rounded-none border flex items-center justify-center transition-colors cursor-pointer ${
                   isFavorite
                     ? 'bg-store-action border-store-edge text-store-ink'
                     : 'bg-store-raised border-store-border text-store-text hover:border-store-edge hover:text-store-accent'
@@ -419,7 +419,7 @@ export function DetalleProducto({
                 onClick={() => setShowShareModal(true)}
                 title="Compartir prenda en redes"
                 aria-label="Compartir"
-                className="w-9 h-9 rounded-none bg-store-raised hover:bg-store-panel text-store-text border border-store-border flex items-center justify-center transition-all cursor-pointer hover:border-store-edge hover:text-store-accent"
+                className="w-9 h-9 rounded-none bg-store-raised hover:bg-store-panel text-store-text border border-store-border flex items-center justify-center transition-colors cursor-pointer hover:border-store-edge hover:text-store-accent"
               >
                 <Share2 className="w-4 h-4" />
               </button>
@@ -568,7 +568,7 @@ export function DetalleProducto({
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 bg-store-panel hover:bg-store-panel border border-white/[0.08] hover:border-store-edge flex items-center justify-between transition-all group"
+                    className="p-3 bg-store-panel hover:bg-store-panel border border-white/[0.08] hover:border-store-edge flex items-center justify-between transition-colors group"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="w-2 h-2 rounded-none bg-emerald-400 shrink-0"></span>

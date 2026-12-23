@@ -259,7 +259,7 @@ export function GuiaTallasModal({ isOpen, onClose, initialSize }: GuiaTallasModa
                       onClick={() => setSelectedSize(row.size)}
                       className={`h-10 rounded-none font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border ${
                         isActive
-                          ? 'bg-store-action text-store-ink border-store-edge shadow-[0_0_12px_rgba(184,149,79,0.35)]'
+                          ? 'bg-store-action text-store-ink border-store-edge'
                           : 'bg-store-panel text-store-text border-white/[0.08] hover:border-store-edge'
                       }`}
                     >

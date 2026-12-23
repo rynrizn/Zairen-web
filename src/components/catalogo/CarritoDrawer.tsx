@@ -415,7 +415,7 @@ export function CarritoDrawer() {
                   type="checkbox"
                   checked={requiresDelivery}
                   onChange={(e) => setRequiresDelivery(e.target.checked)}
-                  className="w-4 h-4 rounded-none bg-store-raised border border-store-border text-store-accent focus:ring-0 focus:outline-none accent-store-action cursor-pointer"
+                  className="w-4 h-4 rounded-none bg-store-raised border border-store-border text-store-accent focus-visible:outline-2 focus-visible:outline-store-accent accent-store-action cursor-pointer"
                 />
                 <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-store-text">
                   <Truck className="w-3.5 h-3.5 text-store-accent" />
@@ -456,7 +456,7 @@ export function CarritoDrawer() {
                   type="checkbox"
                   checked={hasCoupon}
                   onChange={(e) => handleToggleCouponCheck(e.target.checked)}
-                  className="w-4 h-4 rounded-none bg-store-raised border border-store-border text-store-accent focus:ring-0 focus:outline-none accent-store-action cursor-pointer"
+                  className="w-4 h-4 rounded-none bg-store-raised border border-store-border text-store-accent focus-visible:outline-2 focus-visible:outline-store-accent accent-store-action cursor-pointer"
                 />
                 <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-store-text">
                   <Ticket className="w-3.5 h-3.5 text-store-accent" />
