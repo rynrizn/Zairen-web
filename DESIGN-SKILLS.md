@@ -15,8 +15,8 @@ Los agentes que admitan skills locales pueden abrir cada `SKILL.md` directamente
 | --- | --- | --- | --- |
 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | f86bda73 · CLI 1.0.5 | `.agents/skills/modern-web-guidance/SKILL.md` | Fases 1 y 2 · carga de la fotografía, estabilidad visual y reducción de movimiento |
 | [Impeccable](https://github.com/pbakaus/impeccable) | 4.5.1 | `.agents/skills/impeccable/SKILL.md` | Fases 1 y 2 · jerarquía editorial, espacio y animación del hero |
-| [Unslop](https://github.com/heydamir/unslop) | 7b01aa91 | `.agents/skills/unslop/SKILL.md` | Instalada en fase 1 · revisión visual prevista para la fase 5 |
-| [Unslop Anything](https://github.com/erkamyaman/unslop-anything) | 790064ca | `.agents/skills/unslop-anything/SKILL.md` | Instalada en fase 1 · segunda revisión prevista para la fase 5 |
+| [Unslop](https://github.com/heydamir/unslop) | 7b01aa91 | `.agents/skills/unslop/SKILL.md` | Fase 5 · revisión visual de superficies, jerarquía y fotografía |
+| [Unslop Anything](https://github.com/erkamyaman/unslop-anything) | 790064ca | `.agents/skills/unslop-anything/SKILL.md` | Fase 5 · revisión de interacción, accesibilidad y estados |
 
 ## Consultas reproducibles
 
@@ -27,3 +27,7 @@ pnpm dlx impeccable@4.5.1 detect src/components/landing
 ```
 
 Impeccable también admite una URL local con el servidor en marcha. En Windows su lanzador del proyecto es `.agents/skills/impeccable/scripts/impeccable.cmd`. Para revisar las interacciones, usa las capturas de ambos temas junto con la navegación por teclado y la preferencia de movimiento reducido.
+
+## Revisión final
+
+Unslop identificó franjas alrededor de fotografías cuadradas y controles visualmente recargados. Se ajustaron las proporciones de las fichas y se simplificaron los acentos. Unslop Anything revisó navegación, filtros y tallas. Se conservaron los controles y sus rutas, se mejoró el foco y se evitó que Zary tape nombres en el catálogo. La revisión de controles conservó 9 enlaces, 5 campos y 92 manejadores.

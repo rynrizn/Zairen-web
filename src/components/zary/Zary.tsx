@@ -33,6 +33,7 @@ export function Zary() {
   const gesture = useRef<Gesture | null>(null);
   const timer = useRef(0);
   const lastTap = useRef(-Infinity);
+  const docked = useRef<boolean | null>(null);
   const bounds = useRef({ x: 0, y: 0 });
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -44,6 +45,7 @@ export function Zary() {
   }
 
   function settle(target: Point) {
+    docked.current = false;
     if (reduced) {
       x.set(target.x);
       y.set(target.y);
@@ -62,6 +64,7 @@ export function Zary() {
   useEffect(() => {
     const node = button.current;
     if (!node) return;
+    docked.current ??= Boolean(document.getElementById('catalogo-search-input'));
     const header = document.querySelector('.navbar-header');
     const resize = () => {
       if (header) node.style.top = Math.ceil(header.getBoundingClientRect().bottom + 12) + 'px';
@@ -77,6 +80,15 @@ export function Zary() {
         x: current.x ? max.x * x.get() / current.x : 0,
         y: current.y ? max.y * y.get() / current.y : max.y,
       }, [], max);
+      // En la tienda, reservar el hueco entre el logo y los controles hasta
+      // que la persona decida mover a Zary. Las fichas quedan libres al hacer scroll.
+      const logo = header?.querySelector('.store-logo')?.getBoundingClientRect();
+      const neighbor = header?.querySelector(matchMedia('(max-width: 760px)').matches
+        ? '.store-actions' : '.store-nav')?.getBoundingClientRect();
+      if (docked.current && logo && neighbor && neighbor.left - logo.right >= node.offsetWidth + 8) {
+        next.x = (logo.right + neighbor.left - node.offsetWidth) / 2 - parseFloat(style.left);
+        next.y = logo.top + (logo.height - node.offsetHeight) / 2 - parseFloat(style.top);
+      }
       bounds.current = max;
       x.set(next.x);
       y.set(next.y);
@@ -130,6 +142,7 @@ export function Zary() {
     const dy = e.clientY - drag.start.y;
     if (!drag.moved) {
       if (Math.hypot(dx, dy) < 5) return;
+      docked.current = false;
       drag.moved = true;
       show('drag');
     }
