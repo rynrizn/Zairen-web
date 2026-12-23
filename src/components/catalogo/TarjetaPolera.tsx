@@ -214,12 +214,12 @@ export function TarjetaPolera({
           {/* Imagen Activa con object-contain para no recortar mangas ni laterales */}
           <GarmentImage name={nombre}
             key={activeImgIndex}
-            src={getOptimizedImageUrl(activeImage, 600, 750)}
+            src={getOptimizedImageUrl(activeImage, 600, 600)}
             srcSet={getResponsiveSrcSet(activeImage)}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             alt={`${nombre} - Imagen ${activeImgIndex + 1}`}
             width={400}
-            height={500}
+            height={400}
             loading={priority ? 'eager' : 'lazy'}
             decoding={priority ? 'sync' : 'async'}
             {...(priority ? { fetchPriority: 'high' } : {})}

@@ -59,7 +59,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 480px;
+  min-height: 0;
   overflow: hidden;
   background: var(--store-surface, #0e0f11);
   display: flex;
@@ -199,7 +199,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ac8888;
+  color: var(--store-muted);
 }
 
 .bento-title {
@@ -223,7 +223,7 @@
 .bento-id {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
-  color: #737373;
+  color: var(--store-muted);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -241,7 +241,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ac8888;
+  color: var(--store-muted);
   display: block;
   margin-bottom: 12px;
 }
@@ -432,9 +432,9 @@
     gap: 12px;
   }
   .bento-image        {
-    min-height: 380px;
+    min-height: 0;
     height: auto;
-    aspect-ratio: 4/5;
+    aspect-ratio: 1;
     max-height: 540px;
     grid-row: 1;
     background: var(--store-surface, #0e0f11);
@@ -509,7 +509,7 @@ html.light .tag-sep {
 }
 
 html.light .bento-id {
-  color: #76767B !important;
+  color: var(--store-muted) !important;
 }
 
 html.light .talla-btn {

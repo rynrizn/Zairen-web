@@ -94,7 +94,7 @@ export async function loadCatalog(headers: Headers) {
             coleccionSlug: p.coleccion_slug || (p.coleccion ? p.coleccion.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'general'),
             idColeccion: p.id_coleccion,
             descripcion: p.descripcion || '',
-            subtitulo: p.descripcion || '100% Algodón Calidad Premium',
+            subtitulo: p.descripcion || '',
             imagen: finalImages[0],
             imagenDorsal: finalImages[1] || p.imagen_dorsal,
             imagenes: finalImages,

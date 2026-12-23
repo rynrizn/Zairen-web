@@ -1,7 +1,7 @@
 .garment-card { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
 .garment-photo {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   overflow: hidden;
   isolation: isolate;
   background: var(--store-raised);

@@ -139,11 +139,13 @@ export function ColeccionCombobox({
         aria-activedescendant={highlightedIndex >= 0 ? `${listboxId}-opt-${highlightedIndex}` : undefined}
         aria-label="Seleccionar colección de prendas"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full justify-between cursor-pointer"
+        className="w-full justify-between cursor-pointer" title={activeCollection.nombre}
       >
         <div className="flex items-center gap-2 min-w-0 pr-2">
           <span className="truncate">
-            {activeCollection.nombre}
+            {activeCollection.slug === 'todas' ? (
+              <>Todas<span className="hidden sm:inline"> las colecciones</span></>
+            ) : activeCollection.nombre}
           </span>
         </div>
 
@@ -191,7 +193,7 @@ export function ColeccionCombobox({
               onChange={(e) => setFilterText(e.target.value)}
               placeholder="Buscar colección..."
               aria-label="Filtrar colecciones por nombre"
-              className="w-full bg-transparent text-store-text font-mono text-xs placeholder:text-[#666] focus:outline-none"
+              className="w-full bg-transparent text-store-text font-mono text-xs placeholder:text-store-muted"
             />
             {filterText && (
               <button
@@ -232,7 +234,7 @@ export function ColeccionCombobox({
                       {isSelected && (
                         <span className="w-1.5 h-1.5 rounded-full bg-store-action shrink-0"></span>
                       )}
-                      <span className="uppercase font-bold truncate text-[11px] sm:text-xs">
+                      <span className="truncate text-sm">
                         {col.nombre}
                       </span>
                     </div>

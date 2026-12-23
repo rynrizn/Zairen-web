@@ -257,7 +257,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
         if (sortBy === 'nombre-desc') return b.nombre.localeCompare(a.nombre);
         return 0;
       });
-  }, [initialProducts, selectedCollection, commercialFilter, searchQuery, sortBy, collections]);
+  }, [initialProducts, selectedCollection, commercialFilter, searchQuery, sortBy, collections, favorites]);
 
   // Agrupación por colecciones con prendas agotadas al final de cada sección
   const sections = useMemo(() => {
@@ -411,7 +411,7 @@ export function CatalogoGrid({ initialProducts, collections }: CatalogoGridProps
         {sections.length > 1 && (
           <button type="button" onClick={toggleAllSections} className="catalog-toggle">
             {areAllCollapsed ? <Plus size={16} /> : <Minus size={16} />}
-            {areAllCollapsed ? 'Expandir todo' : 'Contraer todo'}
+            <span>{areAllCollapsed ? 'Expandir todo' : 'Contraer todo'}</span>
           </button>
         )}
       </div>

@@ -86,7 +86,7 @@ html:has(.has-promo-banner) { scroll-padding-top: 8rem; }
   .store-actions > astro-island > button { width: 2.3rem; height: 2.3rem; }
   html:has(.navbar-header) { scroll-padding-top: 8rem; }
 }
-@media (max-width: 355px) {
+@media (max-width: 375px) {
   .store-logo .navbar-logo-text { display: none; }
   .store-nav a { padding-inline: .45rem; }
 }
